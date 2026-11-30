@@ -192,9 +192,10 @@
 		}
 	}
 
-	/* Vaga sem jogo: visual de desabilitado do tema. */
+	/* Vaga sem jogo: visual de desabilitado do tema, com borda tracejada de "vaga". */
 	.soon {
 		justify-content: center;
+		border-style: dashed;
 		background: var(--bg);
 		color: var(--ink-soft);
 	}
