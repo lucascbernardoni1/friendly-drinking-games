@@ -1,0 +1,100 @@
+{
+	"questions": [
+		{
+			"category": "Ciência",
+			"question": "Qual é o maior planeta do Sistema Solar?",
+			"options": ["Júpiter", "Saturno", "Netuno", "Terra"],
+			"answer": 0
+		},
+		{
+			"category": "Matemática",
+			"question": "Quantos lados tem um hexágono?",
+			"options": ["5", "6", "7", "8"],
+			"answer": 1
+		},
+		{
+			"category": "Geografia",
+			"question": "Qual é a capital da Austrália?",
+			"options": ["Sydney", "Melbourne", "Canberra", "Perth"],
+			"answer": 2
+		},
+		{
+			"category": "Arte",
+			"question": "Quem pintou a Mona Lisa?",
+			"options": ["Michelangelo", "Leonardo da Vinci", "Rafael", "Van Gogh"],
+			"answer": 1
+		},
+		{
+			"category": "Ciência",
+			"question": "Qual é o símbolo químico do ouro?",
+			"options": ["Ag", "Go", "Or", "Au"],
+			"answer": 3
+		},
+		{
+			"category": "História",
+			"question": "Em que ano o ser humano pisou na Lua pela primeira vez?",
+			"options": ["1959", "1965", "1969", "1972"],
+			"answer": 2
+		},
+		{
+			"category": "Geografia",
+			"question": "Qual é o maior oceano da Terra?",
+			"options": ["Pacífico", "Atlântico", "Índico", "Ártico"],
+			"answer": 0
+		},
+		{
+			"category": "Corpo humano",
+			"question": "Quantos ossos tem o corpo humano adulto?",
+			"options": ["186", "206", "226", "256"],
+			"answer": 1
+		},
+		{
+			"category": "Geografia",
+			"question": "Qual é o menor país do mundo em área?",
+			"options": ["Mônaco", "San Marino", "Vaticano", "Liechtenstein"],
+			"answer": 2
+		},
+		{
+			"category": "Ciência",
+			"question": "Qual gás as plantas absorvem do ar para fazer fotossíntese?",
+			"options": ["Oxigênio", "Nitrogênio", "Hidrogênio", "Gás carbônico"],
+			"answer": 3
+		},
+		{
+			"category": "Literatura",
+			"question": "Quem escreveu \"Dom Casmurro\"?",
+			"options": ["Machado de Assis", "José de Alencar", "Clarice Lispector", "Jorge Amado"],
+			"answer": 0
+		},
+		{
+			"category": "Geografia",
+			"question": "Qual é o maior rio do mundo em volume de água?",
+			"options": ["Nilo", "Amazonas", "Mississippi", "Yangtzé"],
+			"answer": 1
+		},
+		{
+			"category": "Brasil",
+			"question": "Quantos estados tem o Brasil, sem contar o Distrito Federal?",
+			"options": ["24", "25", "26", "27"],
+			"answer": 2
+		},
+		{
+			"category": "Corpo humano",
+			"question": "Qual é o osso mais longo do corpo humano?",
+			"options": ["Tíbia", "Úmero", "Fíbula", "Fêmur"],
+			"answer": 3
+		},
+		{
+			"category": "Mundo",
+			"question": "Qual é a moeda oficial do Japão?",
+			"options": ["Iene", "Yuan", "Won", "Rupia"],
+			"answer": 0
+		},
+		{
+			"category": "Geografia",
+			"question": "Qual é a montanha mais alta do mundo acima do nível do mar?",
+			"options": ["K2", "Everest", "Aconcágua", "Kilimanjaro"],
+			"answer": 1
+		}
+	]
+}
