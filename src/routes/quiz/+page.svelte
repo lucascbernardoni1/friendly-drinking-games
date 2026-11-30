@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { fly } from 'svelte/transition';
 	import Button from '#lib/components/Button.svelte';
 	import Card from '#lib/components/Card.svelte';
@@ -9,12 +10,22 @@
 	import PlayerSetup from '#lib/components/PlayerSetup.svelte';
 	import { getGame } from '#lib/games/index.ts';
 	import { QuizGame } from '#lib/games/quiz/game.svelte.ts';
+	import { roster } from '#lib/players.svelte.ts';
 	import { pageTitle } from '#lib/site.ts';
 	import { ms, screenIn, screenOut } from '#lib/utils/motion.ts';
 
 	const info = getGame('quiz');
 	const game = new QuizGame();
 	const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+	// A lista global só existe no navegador: o setup aparece depois de carregá-la.
+	onMount(() => roster.load());
+
+	function start(names: string[]) {
+		roster.save(names);
+		game.start(names);
+	}
+
 	/** Muda quando a tela deve trocar com transição (pergunta → feedback fica na mesma tela). */
 	const screen = $derived.by(() => {
 		switch (game.phase) {
@@ -48,13 +59,15 @@
 	{#key screen}
 		<div class="screen" in:screenIn out:screenOut>
 			{#if game.phase === 'setup'}
-				<PlayerSetup
-					minPlayers={info.minPlayers}
-					maxPlayers={info.maxPlayers}
-					initialNames={game.playerNames}
-					startLabel="Bora"
-					onstart={(names) => game.start(names)}
-				/>
+				{#if roster.loaded}
+					<PlayerSetup
+						minPlayers={info.minPlayers}
+						maxPlayers={info.maxPlayers}
+						initialNames={game.players.length > 0 ? game.playerNames : roster.names}
+						startLabel="Bora"
+						onstart={start}
+					/>
+				{/if}
 			{:else if game.phase === 'pass' && game.player}
 				<PassDevice
 					playerName={game.player.name}

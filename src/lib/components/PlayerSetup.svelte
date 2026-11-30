@@ -35,9 +35,16 @@
 	const isFull = $derived(names.length >= maxPlayers);
 	const canAdd = $derived(trimmed !== '' && !isDuplicate && !isFull);
 	const missing = $derived(Math.max(0, minPlayers - names.length));
+	/** Gente a mais (a lista global pode ter vindo de um jogo com máximo maior). */
+	const over = $derived(Math.max(0, names.length - maxPlayers));
 
 	const hint = $derived.by(() => {
 		if (isDuplicate) return 'Esse nome já tá na lista.';
+		if (over > 0) {
+			return over === 1
+				? 'Lotou: tira 1 pessoa pra começar.'
+				: `Lotou: tira ${over} pessoas pra começar.`;
+		}
 		if (isFull) return `Lotou: no máximo ${maxPlayers} pessoas.`;
 		if (missing > 0) return missing === 1 ? 'Falta mais 1 pessoa.' : `Faltam mais ${missing} pessoas.`;
 		return `${names.length} de até ${maxPlayers}. Já dá pra começar.`;
@@ -83,7 +90,7 @@
 	</form>
 
 	<p id="player-hint" class="hint" aria-live="polite">
-		{#if isDuplicate}
+		{#if isDuplicate || over > 0}
 			<Chip color="orange">{hint}</Chip>
 		{:else}
 			{hint}
@@ -108,7 +115,9 @@
 	{/if}
 
 	<div class="actions">
-		<Button block disabled={missing > 0} onclick={() => onstart([...names])}>{startLabel}</Button>
+		<Button block disabled={missing > 0 || over > 0} onclick={() => onstart([...names])}>
+			{startLabel}
+		</Button>
 	</div>
 </section>
 
