@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
+	import { MAX_NAME_LENGTH } from '#lib/players.svelte.ts';
 	import { listItem } from '#lib/utils/motion.ts';
 	import Button from './Button.svelte';
 	import Chip from './Chip.svelte';
@@ -20,8 +21,6 @@
 		startLabel = 'Bora',
 		onstart
 	}: Props = $props();
-
-	const MAX_NAME_LENGTH = 20;
 
 	// Valor inicial apenas: depois disso a lista é estado local do componente.
 	let names = $state(untrack(() => [...initialNames]));

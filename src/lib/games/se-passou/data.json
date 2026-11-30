@@ -26,11 +26,6 @@
 			"unit": "m"
 		},
 		{
-			"question": "Qual a altura da Torre Eiffel, em metros?",
-			"answer": 330,
-			"unit": "m"
-		},
-		{
 			"question": "Qual a altura da Estátua da Liberdade, do chão até a ponta da tocha, em metros?",
 			"answer": 93,
 			"unit": "m"
@@ -61,11 +56,6 @@
 			"unit": "ossos"
 		},
 		{
-			"question": "Quantos dentes tem um adulto, contando os sisos?",
-			"answer": 32,
-			"unit": "dentes"
-		},
-		{
 			"question": "Quantos anos durou a Guerra dos Cem Anos?",
 			"answer": 116,
 			"unit": "anos"
@@ -84,16 +74,6 @@
 			"question": "Qual a velocidade da luz no vácuo, em quilômetros por segundo?",
 			"answer": 299792,
 			"unit": "km/s"
-		},
-		{
-			"question": "Qual foi a velocidade máxima do Usain Bolt na corrida do recorde mundial dos 100 m, em km/h?",
-			"answer": 44.72,
-			"unit": "km/h"
-		},
-		{
-			"question": "Qual o recorde mundial masculino dos 100 m rasos, em segundos?",
-			"answer": 9.58,
-			"unit": "s"
 		},
 		{
 			"question": "Qual o comprimento da Ponte Rio-Niterói, em quilômetros?",
@@ -136,16 +116,6 @@
 			"unit": "minutos"
 		},
 		{
-			"question": "Quantos minutos tem uma semana?",
-			"answer": 10080,
-			"unit": "minutos"
-		},
-		{
-			"question": "Quantos segundos tem um dia?",
-			"answer": 86400,
-			"unit": "segundos"
-		},
-		{
 			"question": "Em que ano a cidade de São Paulo foi fundada?",
 			"answer": 1554
 		},
@@ -179,11 +149,6 @@
 			"unit": "caracteres"
 		},
 		{
-			"question": "Quantos quadradinhos coloridos tem um cubo mágico 3×3, somando todas as faces?",
-			"answer": 54,
-			"unit": "quadradinhos"
-		},
-		{
 			"question": "Quantas peças tem um jogo de dominó padrão?",
 			"answer": 28,
 			"unit": "peças"
@@ -214,19 +179,9 @@
 			"unit": "países"
 		},
 		{
-			"question": "Quantos metros tem uma maratona?",
-			"answer": 42195,
-			"unit": "m"
-		},
-		{
 			"question": "Segundo o Censo 2022, quantos milhões de pessoas vivem no Brasil?",
 			"answer": 203,
 			"unit": "milhões"
-		},
-		{
-			"question": "Quantos idiomas oficiais tem a Suíça?",
-			"answer": 4,
-			"unit": "idiomas"
 		},
 		{
 			"question": "Quantos minutos dura o tempo regulamentar de um jogo da NBA?",
@@ -239,9 +194,49 @@
 			"unit": "anos"
 		},
 		{
-			"question": "Quantos anos durou a ditadura militar no Brasil?",
-			"answer": 21,
-			"unit": "anos"
+			"question": "Quantos países da África são membros da ONU?",
+			"answer": 54,
+			"unit": "países"
+		},
+		{
+			"question": "Em que ano o Google foi fundado?",
+			"answer": 1998
+		},
+		{
+			"question": "Em que ano foi lançado o primeiro Toy Story?",
+			"answer": 1995
+		},
+		{
+			"question": "Em que ano o Maracanã foi inaugurado?",
+			"answer": 1950
+		},
+		{
+			"question": "Em que ano a Apple foi fundada?",
+			"answer": 1976
+		},
+		{
+			"question": "Em que ano o 14-Bis de Santos Dumont fez seu primeiro voo?",
+			"answer": 1906
+		},
+		{
+			"question": "Quantos jogos teve a Copa do Mundo de 2022, no Catar?",
+			"answer": 64,
+			"unit": "jogos"
+		},
+		{
+			"question": "Quantos gols foram marcados na Copa do Mundo de 2022, no Catar?",
+			"answer": 172,
+			"unit": "gols"
+		},
+		{
+			"question": "Quantas vértebras tem o pescoço de uma girafa?",
+			"answer": 7,
+			"unit": "vértebras"
+		},
+		{
+			"question": "Quantos litros cabem num barril de petróleo, arredondando?",
+			"answer": 159,
+			"unit": "litros"
 		}
 	]
 }
