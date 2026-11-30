@@ -28,6 +28,16 @@ export const games = [
 		minPlayers: 2,
 		maxPlayers: 8,
 		route: 'quiz/'
+	},
+	{
+		id: 'se-passou',
+		name: 'Se passou',
+		description: 'Cada um chuta mais alto que o anterior. Passou da conta, perdeu vida.',
+		emoji: '📈',
+		color: 'blue',
+		minPlayers: 3,
+		maxPlayers: 12,
+		route: 'se-passou/'
 	}
 ] as const satisfies readonly GameInfo[];
 

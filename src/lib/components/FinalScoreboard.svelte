@@ -9,12 +9,14 @@
 		entries: readonly ScoreEntry[];
 		/** Pontuação máxima possível, para exibir "3/5". Omitido: mostra só os pontos. */
 		maxScore?: number;
+		/** Texto da coluna de pontos, quando "pontos" não faz sentido no jogo (ex.: "saiu na rodada 5"). */
+		formatScore?: (entry: ScoreEntry) => string;
 		onplayagain: () => void;
 		/** Se informado, mostra o botão para voltar ao setup de jogadores. */
 		onchangeplayers?: () => void;
 	}
 
-	let { entries, maxScore, onplayagain, onchangeplayers }: Props = $props();
+	let { entries, maxScore, formatScore, onplayagain, onchangeplayers }: Props = $props();
 
 	const ranked = $derived(rankEntries(entries));
 	const winners = $derived(ranked.filter((entry) => entry.rank === 1));
@@ -35,7 +37,9 @@
 		return `${items.slice(0, -1).join(', ')} e ${items.at(-1)}`;
 	}
 
-	function formatScore(score: number): string {
+	function scoreText(entry: ScoreEntry): string {
+		if (formatScore) return formatScore(entry);
+		const { score } = entry;
 		if (maxScore !== undefined) return `${score}/${maxScore}`;
 		return `${score} ${score === 1 ? 'ponto' : 'pontos'}`;
 	}
@@ -57,7 +61,7 @@
 						<span class="visually-hidden">{entry.rank}º lugar:</span>
 					</span>
 					<span class="name">{entry.name}</span>
-					<span class="score">{formatScore(entry.score)}</span>
+					<span class="score">{scoreText(entry)}</span>
 				</div>
 				{#if lastRank > 1 && entry.rank === lastRank}
 					<Chip color="orange">paga a pizza 🍕</Chip>
