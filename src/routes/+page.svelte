@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import Card from '#lib/components/Card.svelte';
+	import heroLogo from '#lib/assets/friendly-drinking-games.webp';
 	import Chip from '#lib/components/Chip.svelte';
 	import { formatPlayerRange, games } from '#lib/games/index.ts';
-	import { SITE_NAME, pageTitle } from '#lib/site.ts';
+	import { pageTitle } from '#lib/site.ts';
 
 	/** A grade tem 2 linhas de 3; o que sobrar depois dos jogos vira "Em breve". */
 	const GRID_SLOTS = 6;
@@ -14,17 +14,10 @@
 	<title>{pageTitle()}</title>
 </svelte:head>
 
-<header class="site-header">
-	<span class="logo">{SITE_NAME}.</span>
-</header>
-
-<Card as="section" color="yellow" padding="xl" aria-labelledby="hero-title">
-	<div class="hero">
-		<span class="sticker"><Chip color="pink">passa o celular</Chip></span>
-		<h1 id="hero-title">Quem perder paga a pizza.</h1>
-		<p>Sem cadastro, é só mandar o link.</p>
-	</div>
-</Card>
+<!-- Logo em imagem (rótulos coloridos com borda e sombra próprias, fundo transparente). -->
+<h1 class="hero">
+	<img src={heroLogo} alt="Friendly drinking games" width="991" height="923" fetchpriority="high" />
+</h1>
 
 <section class="games-section" aria-labelledby="games-title">
 	<h2 id="games-title">Escolhe o jogo</h2>
@@ -60,41 +53,16 @@
 </section>
 
 <style>
-	.site-header {
-		display: flex;
-		align-items: center;
-		min-height: var(--tap-size);
-	}
-
-	.logo {
-		font-size: var(--text-xl);
-		font-weight: 700;
-		letter-spacing: -0.04em;
-		line-height: 1;
-	}
-
 	.hero {
-		display: grid;
-		justify-items: start;
-		gap: var(--space-4);
+		display: flex;
+		justify-content: center;
 	}
 
-	/* Etiqueta torta, tipo adesivo (estática: não é animação). */
-	.sticker {
-		display: inline-flex;
-		transform: rotate(-3deg);
-	}
-
-	h1 {
-		max-width: 14ch;
-		font-size: var(--text-display);
-		line-height: 0.95;
-		letter-spacing: -0.035em;
-	}
-
-	.hero p {
-		font-size: var(--text-lg);
-		font-weight: 500;
+	.hero img {
+		display: block;
+		width: 100%;
+		max-width: 26rem;
+		height: auto;
 	}
 
 	.games-section {
