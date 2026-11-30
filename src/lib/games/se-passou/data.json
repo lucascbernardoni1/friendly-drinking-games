@@ -1,0 +1,247 @@
+{
+	"questions": [
+		{
+			"question": "Qual a velocidade máxima de um galgo correndo, em km/h?",
+			"answer": 72,
+			"unit": "km/h"
+		},
+		{
+			"question": "Qual a altura do Cristo Redentor, contando o pedestal, em metros?",
+			"answer": 38,
+			"unit": "m"
+		},
+		{
+			"question": "Qual a altitude do Monte Everest, em metros?",
+			"answer": 8849,
+			"unit": "m"
+		},
+		{
+			"question": "Qual a altura do Burj Khalifa, o prédio mais alto do mundo, em metros?",
+			"answer": 828,
+			"unit": "m"
+		},
+		{
+			"question": "Qual a altura do Pão de Açúcar, em metros?",
+			"answer": 396,
+			"unit": "m"
+		},
+		{
+			"question": "Qual a altura da Torre Eiffel, em metros?",
+			"answer": 330,
+			"unit": "m"
+		},
+		{
+			"question": "Qual a altura da Estátua da Liberdade, do chão até a ponta da tocha, em metros?",
+			"answer": 93,
+			"unit": "m"
+		},
+		{
+			"question": "Quantas teclas tem um piano padrão?",
+			"answer": 88,
+			"unit": "teclas"
+		},
+		{
+			"question": "Quantas teclas pretas tem um piano padrão?",
+			"answer": 36,
+			"unit": "teclas"
+		},
+		{
+			"question": "Quantas cordas tem uma harpa de concerto?",
+			"answer": 47,
+			"unit": "cordas"
+		},
+		{
+			"question": "Quantos ossos tem uma mão humana, contando o punho?",
+			"answer": 27,
+			"unit": "ossos"
+		},
+		{
+			"question": "Quantos ossos tem o corpo humano adulto?",
+			"answer": 206,
+			"unit": "ossos"
+		},
+		{
+			"question": "Quantos dentes tem um adulto, contando os sisos?",
+			"answer": 32,
+			"unit": "dentes"
+		},
+		{
+			"question": "Quantos anos durou a Guerra dos Cem Anos?",
+			"answer": 116,
+			"unit": "anos"
+		},
+		{
+			"question": "Qual a distância média da Terra até a Lua, em quilômetros?",
+			"answer": 384400,
+			"unit": "km"
+		},
+		{
+			"question": "Qual a velocidade do som no ar a 20 °C, em metros por segundo?",
+			"answer": 343,
+			"unit": "m/s"
+		},
+		{
+			"question": "Qual a velocidade da luz no vácuo, em quilômetros por segundo?",
+			"answer": 299792,
+			"unit": "km/s"
+		},
+		{
+			"question": "Qual foi a velocidade máxima do Usain Bolt na corrida do recorde mundial dos 100 m, em km/h?",
+			"answer": 44.72,
+			"unit": "km/h"
+		},
+		{
+			"question": "Qual o recorde mundial masculino dos 100 m rasos, em segundos?",
+			"answer": 9.58,
+			"unit": "s"
+		},
+		{
+			"question": "Qual o comprimento da Ponte Rio-Niterói, em quilômetros?",
+			"answer": 13.29,
+			"unit": "km"
+		},
+		{
+			"question": "Somando todos os trechos, quantos quilômetros tem a Muralha da China (levantamento oficial de 2012)?",
+			"answer": 21196,
+			"unit": "km"
+		},
+		{
+			"question": "Quantos países são membros da ONU?",
+			"answer": 193,
+			"unit": "países"
+		},
+		{
+			"question": "Quantas estrelas tem a bandeira do Brasil?",
+			"answer": 27,
+			"unit": "estrelas"
+		},
+		{
+			"question": "Quantas listras tem a bandeira dos Estados Unidos?",
+			"answer": 13,
+			"unit": "listras"
+		},
+		{
+			"question": "Quantas pessoas já pisaram na Lua?",
+			"answer": 12,
+			"unit": "pessoas"
+		},
+		{
+			"question": "Quantos episódios tem Friends, somando todas as temporadas?",
+			"answer": 236,
+			"unit": "episódios"
+		},
+		{
+			"question": "Quantos minutos dura o filme Titanic, de 1997?",
+			"answer": 194,
+			"unit": "minutos"
+		},
+		{
+			"question": "Quantos minutos tem uma semana?",
+			"answer": 10080,
+			"unit": "minutos"
+		},
+		{
+			"question": "Quantos segundos tem um dia?",
+			"answer": 86400,
+			"unit": "segundos"
+		},
+		{
+			"question": "Em que ano a cidade de São Paulo foi fundada?",
+			"answer": 1554
+		},
+		{
+			"question": "Em que ano foi assinada a Lei Áurea?",
+			"answer": 1888
+		},
+		{
+			"question": "Em que ano o Cristo Redentor foi inaugurado?",
+			"answer": 1931
+		},
+		{
+			"question": "Em que ano o Titanic afundou?",
+			"answer": 1912
+		},
+		{
+			"question": "Em que ano aconteceu a primeira Copa do Mundo de futebol?",
+			"answer": 1930
+		},
+		{
+			"question": "Em que ano caiu o Muro de Berlim?",
+			"answer": 1989
+		},
+		{
+			"question": "Em que ano foi lançado o primeiro iPhone?",
+			"answer": 2007
+		},
+		{
+			"question": "Quantos caracteres cabiam num tweet quando o Twitter foi lançado?",
+			"answer": 140,
+			"unit": "caracteres"
+		},
+		{
+			"question": "Quantos quadradinhos coloridos tem um cubo mágico 3×3, somando todas as faces?",
+			"answer": 54,
+			"unit": "quadradinhos"
+		},
+		{
+			"question": "Quantas peças tem um jogo de dominó padrão?",
+			"answer": 28,
+			"unit": "peças"
+		},
+		{
+			"question": "Quantos corações tem um polvo?",
+			"answer": 3,
+			"unit": "corações"
+		},
+		{
+			"question": "Qual a velocidade recorde de um falcão-peregrino mergulhando, em km/h?",
+			"answer": 389,
+			"unit": "km/h"
+		},
+		{
+			"question": "Por quantos anos Elizabeth II foi rainha do Reino Unido?",
+			"answer": 70,
+			"unit": "anos"
+		},
+		{
+			"question": "Qual a circunferência da Terra na linha do Equador, em quilômetros?",
+			"answer": 40075,
+			"unit": "km"
+		},
+		{
+			"question": "Com quantos países o Brasil faz fronteira?",
+			"answer": 10,
+			"unit": "países"
+		},
+		{
+			"question": "Quantos metros tem uma maratona?",
+			"answer": 42195,
+			"unit": "m"
+		},
+		{
+			"question": "Segundo o Censo 2022, quantos milhões de pessoas vivem no Brasil?",
+			"answer": 203,
+			"unit": "milhões"
+		},
+		{
+			"question": "Quantos idiomas oficiais tem a Suíça?",
+			"answer": 4,
+			"unit": "idiomas"
+		},
+		{
+			"question": "Quantos minutos dura o tempo regulamentar de um jogo da NBA?",
+			"answer": 48,
+			"unit": "minutos"
+		},
+		{
+			"question": "Quantos anos tinha o Pelé quando ganhou a Copa de 1958?",
+			"answer": 17,
+			"unit": "anos"
+		},
+		{
+			"question": "Quantos anos durou a ditadura militar no Brasil?",
+			"answer": 21,
+			"unit": "anos"
+		}
+	]
+}
