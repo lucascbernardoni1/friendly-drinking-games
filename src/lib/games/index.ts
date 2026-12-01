@@ -38,6 +38,16 @@ export const games = [
 		minPlayers: 3,
 		maxPlayers: 12,
 		route: 'se-passou/'
+	},
+	{
+		id: 'impostor',
+		name: 'Impostor',
+		description: 'Todo mundo tem a mesma palavra. Menos um, que nem sabe disso.',
+		emoji: '🕵️',
+		color: 'yellow',
+		minPlayers: 3,
+		maxPlayers: 12,
+		route: 'impostor/'
 	}
 ] as const satisfies readonly GameInfo[];
 

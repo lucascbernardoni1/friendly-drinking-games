@@ -10,14 +10,22 @@
 		color: AccentColor;
 		/** Pede confirmação antes de sair (ex.: partida em andamento). */
 		confirmLeave?: boolean;
+		/** Texto da confirmação de saída (o padrão fala do placar). */
+		leaveMessage?: string;
 		/** Conteúdo opcional à direita (ex.: <Chip> com a rodada). */
 		children?: Snippet;
 	}
 
-	let { title, color, confirmLeave = false, children }: Props = $props();
+	let {
+		title,
+		color,
+		confirmLeave = false,
+		leaveMessage = 'Vai sair mesmo? O placar dessa partida se perde.',
+		children
+	}: Props = $props();
 
 	function handleBack(event: MouseEvent) {
-		if (confirmLeave && !confirm('Vai sair mesmo? O placar dessa partida se perde.')) {
+		if (confirmLeave && !confirm(leaveMessage)) {
 			event.preventDefault();
 		}
 	}
