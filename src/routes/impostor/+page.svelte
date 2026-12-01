@@ -6,8 +6,9 @@
 	import GameHeader from '#lib/components/GameHeader.svelte';
 	import PassDevice from '#lib/components/PassDevice.svelte';
 	import PlayerSetup from '#lib/components/PlayerSetup.svelte';
+	import { MAX_WORD_LENGTH, sameWord } from '#lib/games/impostor/deal.ts';
 	import { ImpostorGame } from '#lib/games/impostor/game.svelte.ts';
-	import type { ImpostorPhase } from '#lib/games/impostor/types.ts';
+	import type { ImpostorPhase, OrientedPair } from '#lib/games/impostor/types.ts';
 	import { getGame } from '#lib/games/index.ts';
 	import { roster } from '#lib/players.svelte.ts';
 	import { pageTitle } from '#lib/site.ts';
@@ -43,7 +44,37 @@
 	/** "Revelar impostor" pede confirmação; vale só para a tela em que foi tocado. */
 	let confirmingOn = $state<string | null>(null);
 	const confirming = $derived(confirmingOn === screen);
+
+	// Par escrito pela pessoa de fora.
+	let realDraft = $state('');
+	let fakeDraft = $state('');
+	const draftsFilled = $derived(realDraft.trim() !== '' && fakeDraft.trim() !== '');
+	const draftsSame = $derived(draftsFilled && sameWord(realDraft, fakeDraft));
+
+	function writeOwn() {
+		realDraft = '';
+		fakeDraft = '';
+		game.writeOwn();
+	}
+
+	function submitCustom(event: SubmitEvent) {
+		event.preventDefault();
+		game.submitCustom(realDraft, fakeDraft);
+	}
 </script>
+
+{#snippet wordPair(pair: OrientedPair)}
+	<dl class="words">
+		<div class="word-row">
+			<dt class="label">Palavra da galera</dt>
+			<dd class="word">{pair.real}</dd>
+		</div>
+		<div class="word-row">
+			<dt class="label">Palavra do impostor</dt>
+			<dd class="word">{pair.fake}</dd>
+		</div>
+	</dl>
+{/snippet}
 
 <svelte:head>
 	<title>{pageTitle(info.name)}</title>
@@ -99,6 +130,107 @@
 						</Button>
 					</div>
 				</section>
+			{:else if game.phase === 'pick-out'}
+				<section class="flow">
+					<div class="intro">
+						<h2 class="title">Quem fica de fora?</h2>
+						<p class="soft">Essa pessoa vê as palavras e não joga a rodada.</p>
+					</div>
+					<ul class="pick-list">
+						{#each game.players as name (name)}
+							<li>
+								<button type="button" class="pick" onclick={() => game.setOut(name)}>{name}</button>
+							</li>
+						{/each}
+					</ul>
+					<Button block variant="white" onclick={() => game.cancelOut()}>Cancelar</Button>
+				</section>
+			{:else if game.phase === 'pass-out' && game.outName}
+				<!-- Quem tocou em "Alguém fica de fora" pode não ser quem fica: o par só aparece depois. -->
+				<section class="flow grow-flow">
+					<PassDevice
+						playerName={game.outName}
+						color={info.color}
+						context={`Rodada ${game.round} · fica de fora`}
+						oncontinue={() => game.showPair()}
+					/>
+					<Button block variant="white" onclick={() => game.cancelOut()}>Cancelar</Button>
+				</section>
+			{:else if game.phase === 'preview' && game.pair}
+				<section class="flow">
+					<Card color={info.color} padding="xl">
+						<div class="centered">
+							<h2 class="title">Esse par serve?</h2>
+							<p>Só você tá vendo. Se for ruim, troca.</p>
+						</div>
+						{@render wordPair(game.pair)}
+					</Card>
+					<div class="actions">
+						<Button block onclick={() => game.acceptPair()}>Usar esse par</Button>
+						<Button block variant="white" onclick={() => game.nextPair()}>Outro par</Button>
+						<Button block variant="white" onclick={writeOwn}>Escrever o meu</Button>
+						<Button block variant="white" onclick={() => game.cancelOut()}>Cancelar</Button>
+					</div>
+				</section>
+			{:else if game.phase === 'custom'}
+				<section class="flow">
+					<div class="intro">
+						<h2 class="title">Escreve o par</h2>
+						<p class="soft">Parecidas, mas não iguais. Tipo Messi e CR7.</p>
+					</div>
+					<form class="actions" onsubmit={submitCustom}>
+						<label class="field">
+							<span class="label">Palavra da galera</span>
+							<input type="text" bind:value={realDraft} maxlength={MAX_WORD_LENGTH} autocomplete="off" />
+						</label>
+						<label class="field">
+							<span class="label">Palavra do impostor</span>
+							<input type="text" bind:value={fakeDraft} maxlength={MAX_WORD_LENGTH} autocomplete="off" />
+						</label>
+						{#if draftsSame}
+							<p class="soft" role="status">As duas palavras estão iguais.</p>
+						{/if}
+						<Button block type="submit" disabled={!draftsFilled || draftsSame}>Continuar</Button>
+					</form>
+					<Button block variant="white" onclick={() => game.cancelOut()}>Cancelar</Button>
+				</section>
+			{:else if game.phase === 'pick-impostor'}
+				<section class="flow">
+					<div class="intro">
+						<h2 class="title">Quem vai ser o impostor?</h2>
+						<p class="soft">Sorteia ou escolhe alguém.</p>
+					</div>
+					<Button
+						block
+						variant={game.selectedImpostor ? 'white' : 'pink'}
+						onclick={() => game.pickImpostor(null)}
+					>
+						Sortear
+					</Button>
+					<ul class="pick-list">
+						{#each game.receivers as name (name)}
+							{@const selected = game.selectedImpostor === name}
+							<li>
+								<button
+									type="button"
+									class="pick"
+									class:selected
+									aria-pressed={selected}
+									onclick={() => game.selectImpostor(name)}
+								>
+									{name}
+								</button>
+							</li>
+						{/each}
+					</ul>
+					{#if game.selectedImpostor}
+						{@const chosen = game.selectedImpostor}
+						<Button block onclick={() => game.pickImpostor(chosen)}>
+							Começar com {chosen} de impostor
+						</Button>
+					{/if}
+					<Button block variant="white" onclick={() => game.cancelOut()}>Cancelar</Button>
+				</section>
 			{:else if game.phase === 'pass' && game.hand && game.deal}
 				<PassDevice
 					playerName={game.hand.name}
@@ -148,16 +280,7 @@
 							<p class="label">O impostor era</p>
 							<p class="big">{game.deal.impostor}</p>
 						</div>
-						<dl class="words">
-							<div class="word-row">
-								<dt class="label">Palavra da galera</dt>
-								<dd class="word">{game.deal.real}</dd>
-							</div>
-							<div class="word-row">
-								<dt class="label">Palavra do impostor</dt>
-								<dd class="word">{game.deal.fake}</dd>
-							</div>
-						</dl>
+						{@render wordPair(game.deal)}
 					</Card>
 					<Button block onclick={() => game.nextRound()}>Próxima rodada</Button>
 				</section>
@@ -265,5 +388,101 @@
 		font-weight: 700;
 		line-height: 1.1;
 		overflow-wrap: anywhere;
+	}
+
+	.intro {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	/* Texto secundário sobre o fundo da página. */
+	.soft {
+		color: var(--ink-soft);
+		font-size: var(--text-sm);
+	}
+
+	/* A tela de passar o celular ocupa o espaço livre; o "Cancelar" fica embaixo. */
+	.grow-flow {
+		flex: 1;
+	}
+
+	.pick-list {
+		display: grid;
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* Mesmo padrão do Button / jogadores selecionáveis do Se passou. */
+	.pick {
+		width: 100%;
+		min-height: var(--tap-size);
+		padding: var(--space-2) var(--space-4);
+		overflow: hidden;
+		background: var(--white);
+		border: var(--border);
+		border-radius: var(--radius);
+		box-shadow: var(--shadow-sm);
+		color: var(--ink);
+		font-size: var(--text-base);
+		font-weight: 500;
+		text-align: left;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		cursor: pointer;
+		touch-action: manipulation;
+		transition:
+			transform 120ms ease-out,
+			box-shadow 120ms ease-out,
+			background-color 150ms ease-out;
+	}
+
+	.pick.selected {
+		background: var(--yellow);
+		font-weight: 700;
+	}
+
+	@media (hover: hover) {
+		.pick:hover {
+			box-shadow: var(--shadow-md);
+		}
+	}
+
+	.pick:active {
+		box-shadow: none;
+	}
+
+	@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+		.pick:hover {
+			transform: translate(-1px, -1px);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.pick:active {
+			transform: translate(2px, 2px);
+		}
+	}
+
+	.field {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.field input {
+		min-width: 0;
+		min-height: var(--tap-size);
+		padding: var(--space-3) var(--space-4);
+		background: var(--white);
+		border: var(--border);
+		border-radius: var(--radius);
+		color: var(--ink);
+		font-size: var(--text-base);
+	}
+
+	.field input:focus-visible {
+		outline: 3px solid var(--blue);
+		outline-offset: 3px;
 	}
 </style>
