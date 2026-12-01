@@ -4,9 +4,9 @@ import { impostorData } from './logic.ts';
 import type { Deal, Hand, ImpostorPair, ImpostorPhase, OrientedPair } from './types.ts';
 
 /**
- * Toques logo depois de uma troca de tela são ignorados. Durante a transição o "Bora"
- * do próximo jogador aparece onde estava o "Já vi, esconder": sem isso, um toque duplo
- * mostraria a palavra do próximo para quem ainda está com o celular.
+ * Toques logo depois de uma troca de tela são ignorados. A tela nova aparece por cima da
+ * antiga com botões nos mesmos lugares: sem isso, um toque duplo em "Já vi, esconder"
+ * mostraria a palavra do próximo, e um em "Revelar" pularia a revelação.
  */
 export const TAP_GUARD_MS = 500;
 
@@ -22,7 +22,8 @@ export interface ImpostorGameOptions {
  * reativos (runes), então a UI só lê propriedades e chama métodos.
  *
  * O app só sorteia, distribui as palavras e revela. Perguntas e votação são ao vivo.
- * Cada método ignora a chamada fora da fase em que faz sentido.
+ * Cada método ignora a chamada fora da fase em que faz sentido e, se trocar de tela,
+ * também logo depois da última troca (TAP_GUARD_MS).
  */
 export class ImpostorGame {
 	phase = $state<ImpostorPhase>('setup');
@@ -66,23 +67,23 @@ export class ImpostorGame {
 	}
 
 	startRound() {
-		if (this.phase !== 'lobby') return;
+		if (!this.#ready('lobby')) return;
 		this.#startDeal({ players: this.players, ...orientPair(this.#draw(), this.#rng) });
 	}
 
 	chooseOut() {
-		if (this.phase === 'lobby' && this.canSitOut) this.#go('pick-out');
+		if (this.#ready('lobby') && this.canSitOut) this.#go('pick-out');
 	}
 
 	setOut(name: string) {
-		if (this.phase !== 'pick-out' || !this.players.includes(name)) return;
+		if (!this.#ready('pick-out') || !this.players.includes(name)) return;
 		this.outName = name;
 		this.#go('pass-out');
 	}
 
 	/** A pessoa de fora pegou o celular: mostra um par sorteado. */
 	showPair() {
-		if (this.phase !== 'pass-out' || !this.#settled()) return;
+		if (!this.#ready('pass-out')) return;
 		this.pair = orientPair(this.#draw(), this.#rng);
 		this.#go('preview');
 	}
@@ -93,18 +94,18 @@ export class ImpostorGame {
 	}
 
 	acceptPair() {
-		if (this.phase !== 'preview') return;
+		if (!this.#ready('preview')) return;
 		this.selectedImpostor = null;
 		this.#go('pick-impostor');
 	}
 
 	writeOwn() {
-		if (this.phase === 'preview') this.#go('custom');
+		if (this.#ready('preview')) this.#go('custom');
 	}
 
 	/** Par escrito pela pessoa de fora. Devolve false (e não muda nada) se for inválido. */
 	submitCustom(real: string, fake: string): boolean {
-		if (this.phase !== 'custom') return false;
+		if (!this.#ready('custom')) return false;
 		const pair = { real: real.trim(), fake: fake.trim() };
 		const valid =
 			pair.real !== '' &&
@@ -127,25 +128,25 @@ export class ImpostorGame {
 
 	/** `null` sorteia o impostor entre quem recebe palavra. */
 	pickImpostor(name: string | null) {
-		if (this.phase !== 'pick-impostor' || !this.pair) return;
+		if (!this.#ready('pick-impostor') || !this.pair) return;
 		if (name !== null && !this.receivers.includes(name)) return;
 		this.#startDeal({ players: this.receivers, ...this.pair, impostor: name ?? undefined });
 	}
 
 	cancelOut() {
 		const outPhases: ImpostorPhase[] = ['pick-out', 'pass-out', 'preview', 'custom', 'pick-impostor'];
-		if (!outPhases.includes(this.phase)) return;
+		if (!outPhases.includes(this.phase) || !this.#settled()) return;
 		this.#clearRound();
 		this.#go('lobby');
 	}
 
 	/** O jogador da vez pegou o celular. */
 	showWord() {
-		if (this.phase === 'pass' && this.#settled()) this.#go('word');
+		if (this.#ready('pass')) this.#go('word');
 	}
 
 	hideWord() {
-		if (this.phase !== 'word' || !this.deal || !this.#settled()) return;
+		if (!this.#ready('word') || !this.deal) return;
 		if (this.handIndex < this.deal.hands.length - 1) {
 			this.handIndex += 1;
 			this.#go('pass');
@@ -155,18 +156,18 @@ export class ImpostorGame {
 	}
 
 	reveal() {
-		if (this.phase === 'discuss') this.#go('reveal');
+		if (this.#ready('discuss')) this.#go('reveal');
 	}
 
 	nextRound() {
-		if (this.phase !== 'reveal') return;
+		if (!this.#ready('reveal')) return;
 		this.round += 1;
 		this.#clearRound();
 		this.#go('lobby');
 	}
 
 	changePlayers() {
-		if (this.phase === 'lobby') this.#go('setup');
+		if (this.#ready('lobby')) this.#go('setup');
 	}
 
 	#startDeal(input: Parameters<typeof dealRound>[0]) {
@@ -190,6 +191,11 @@ export class ImpostorGame {
 
 	#settled(): boolean {
 		return this.#now() - this.#changedAt >= TAP_GUARD_MS;
+	}
+
+	/** Na fase pedida e longe o bastante da última troca de tela. */
+	#ready(phase: ImpostorPhase): boolean {
+		return this.phase === phase && this.#settled();
 	}
 
 	#draw(): ImpostorPair {
