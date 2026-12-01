@@ -30,9 +30,14 @@ jobs:
 
       - run: npm run check
 
-      - run: npm run build
+      # Antes do build: a saída base_path diz em que caminho o Pages serve o site
+      # ("/friendly-drinking-games" num project site, "" com domínio próprio).
+      - id: pages
+        uses: actions/configure-pages@v6
 
-      - uses: actions/configure-pages@v6
+      - run: npm run build
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - uses: actions/upload-pages-artifact@v5
         with:

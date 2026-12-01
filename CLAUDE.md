@@ -1,11 +1,11 @@
 # CLAUDE.md
 
-Site estático de mini games para jogar com amigos passando o celular. Hospedado no GitHub Pages na raiz do domínio (repo `<org>.github.io`, sem base path).
+Site estático de mini games para jogar com amigos passando o celular. Hospedado no GitHub Pages como project site, em `/friendly-drinking-games/`. O base path vem da variável `BASE_PATH` (no CI, da saída `base_path` do `actions/configure-pages`; vazia em dev). Nunca escreva caminhos absolutos à mão (`"/..."`): use `resolve` para links e `import` para assets.
 
 ## Stack
 
 - **SvelteKit 3** + **Svelte 5** + **TypeScript** (estrito, com `noUncheckedIndexedAccess`)
-- **Vite 8**. A configuração do SvelteKit (adapter, compilerOptions) fica em `vite.config.ts`, dentro de `sveltekit({ ... })`. Não crie `svelte.config.js`
+- **Vite 8**. A configuração do SvelteKit (adapter, compilerOptions, paths) fica em `vite.config.ts`, dentro de `sveltekit({ ... })`. Não crie `svelte.config.js`
 - **@sveltejs/adapter-static**: gera `build/` com um HTML por rota (`pages` e `assets` = `build`, fallback `404.html`)
 - **Node ≥ 22.17**, versão fixada em `.nvmrc` (24). O CI usa o mesmo arquivo
 - Sem bibliotecas de UI. CSS próprio; os tokens (cores, bordas, sombras, espaçamentos, raios, tipografia) ficam em `src/app.css` como variáveis CSS

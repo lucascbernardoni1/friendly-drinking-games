@@ -24,7 +24,9 @@ npm run preview  # serve o build/ localmente
 
 O deploy é automático no GitHub Pages. A cada push na `main`, o workflow `.github/workflows/deploy.yml` roda `npm ci`, `npm run check` e `npm run build`, e publica a pasta `build/` com as actions oficiais do Pages.
 
-O site fica na raiz do domínio (repo `<org>.github.io`), sem base path. Cada rota é pré-renderizada como `<rota>/index.html` e caminhos desconhecidos caem no `404.html`.
+O site é um project site do GitHub Pages, servido em `https://lucascbernardoni1.github.io/friendly-drinking-games/`. O base path (`/friendly-drinking-games`) vem do próprio Pages no CI e é passado ao build pela variável `BASE_PATH`; localmente ela fica vazia e o site roda na raiz. Cada rota é pré-renderizada como `<rota>/index.html` e caminhos desconhecidos caem no `404.html`.
+
+Para testar localmente com o base path: `BASE_PATH=/friendly-drinking-games npm run build && BASE_PATH=/friendly-drinking-games npm run preview`.
 
 Configuração única no GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
