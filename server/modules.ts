@@ -4,10 +4,12 @@ import { createCaoModule } from '#lib/games/cao/module.ts';
 import { createChutometroModule } from '#lib/games/chutometro/module.ts';
 import { impostorData } from '#lib/games/impostor/logic.ts';
 import { createImpostorModule } from '#lib/games/impostor/module.ts';
-import { PALETA_FIGURAS } from '#lib/games/paleta/catalog.ts';
-import { createPaletaModule } from '#lib/games/paleta/module.ts';
 import { meiaPalavraData } from '#lib/games/meia-palavra/logic.ts';
 import { createMeiaPalavraModule } from '#lib/games/meia-palavra/module.ts';
+import { PALETA_FIGURAS } from '#lib/games/paleta/catalog.ts';
+import { createPaletaModule } from '#lib/games/paleta/module.ts';
+import { quemDaRodaData } from '#lib/games/quem-da-roda/logic.ts';
+import { createQuemDaRodaModule } from '#lib/games/quem-da-roda/module.ts';
 import { sePassouData } from '#lib/games/se-passou/logic.ts';
 import { sintoniaData } from '#lib/games/sintonia/logic.ts';
 import { createSintoniaModule } from '#lib/games/sintonia/module.ts';
@@ -20,5 +22,6 @@ export const MODULES: Record<RoomGameId, AnyGameModule> = {
 	paleta: createPaletaModule(PALETA_FIGURAS),
 	sintonia: createSintoniaModule(sintoniaData),
 	cao: createCaoModule(caoData),
-	'meia-palavra': createMeiaPalavraModule(meiaPalavraData)
+	'meia-palavra': createMeiaPalavraModule(meiaPalavraData),
+	'quem-da-roda': createQuemDaRodaModule(quemDaRodaData)
 };

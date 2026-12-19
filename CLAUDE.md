@@ -24,7 +24,7 @@ npm run check    # svelte-check (tipos + diagnósticos Svelte)
 npm run build    # gera build/
 npm run preview  # serve build/ localmente
 
-npm run sala:test     # testes da sala e dos módulos do Chutômetro, do Impostor, do Paleta, do Sintonia, do Caô e do Meia palavra (node --test)
+npm run sala:test     # testes da sala e dos módulos do Chutômetro, do Impostor, do Paleta, do Sintonia, do Caô, do Meia palavra e do Quem da roda? (node --test)
 npm run server:dev    # servidor de salas local (wrangler dev, porta 8787, aceita a rede de casa)
 npm run server:check  # tipos do servidor (tsc com server/tsconfig.json)
 npm run server:types  # regenera server/worker-configuration.d.ts depois de mudar wrangler.jsonc
@@ -194,6 +194,12 @@ src/
         module.ts             # createMeiaPalavraModule(data): GameModule usado pelo servidor
         OptionPicker.svelte   # escolha em botões (rodadas, tempo)
         RoundList.svelte      # respostas e pontos da revelação, com Aceitar/Recusar do anfitrião
+      quem-da-roda/           # jogo de sala: apontar alguém da mesa em segredo; fora da maioria perde vida
+        types.ts              # níveis (leve/picante), estado, ações e visão
+        data.json             # perguntas separadas em De boa e Picante
+        rules.ts              # apuração da maioria com júri dos eliminados, sorteio por clima e placar
+        logic.ts              # validação em build do data.json
+        module.ts             # createQuemDaRodaModule(data): GameModule usado pelo servidor
   routes/
     +layout.ts                # prerender + trailingSlash
     +layout.svelte            # importa app.css, contêiner da página
@@ -206,6 +212,7 @@ src/
     sintonia/+page.svelte     # página do Sintonia (sala no servidor)
     cao/+page.svelte          # página do Caô (sala no servidor)
     meia-palavra/+page.svelte # página do Meia palavra (sala no servidor)
+    quem-da-roda/+page.svelte # página do Quem da roda? (sala no servidor)
 server/                       # Worker do servidor de salas
   index.ts                    # confere origem e código, entrega a conexão ao Durable Object
   sala.ts                     # Durable Object Sala: guarda o estado, chama room.ts, manda snapshots
@@ -216,7 +223,7 @@ scripts/sala/smoke.ts         # teste de ponta a ponta do servidor
 static/
   .nojekyll                   # GitHub Pages não processa com Jekyll
 tests/previews/               # roteiros das prévias e conteúdo conferido contra cada data.json (node --test)
-tests/sala/, tests/chutometro/, tests/impostor/, tests/sintonia/, tests/cao/, tests/meia-palavra/  # sala e módulos
+tests/sala/, tests/chutometro/, tests/impostor/, tests/sintonia/, tests/cao/, tests/meia-palavra/, tests/quem-da-roda/  # sala e módulos
                               #   de jogo (npm run sala:test, com tests/utils/ e tests/paleta/module.test.ts)
 .github/workflows/deploy.yml  # servidor (Cloudflare) e depois site (Pages) a cada push na main
 ```

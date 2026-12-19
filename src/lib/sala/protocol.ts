@@ -8,7 +8,7 @@ export const MAX_MEMBERS = 12;
 /** Tamanho máximo de um nome (o cadastro de jogadores usa o mesmo limite). */
 export const MAX_NAME_LENGTH = 20;
 
-const ROOM_GAME_IDS = ['chutometro', 'impostor', 'paleta', 'sintonia', 'cao', 'meia-palavra'] as const;
+const ROOM_GAME_IDS = ['chutometro', 'impostor', 'paleta', 'sintonia', 'cao', 'meia-palavra', 'quem-da-roda'] as const;
 /** Jogos que rodam em sala no servidor. */
 export type RoomGameId = (typeof ROOM_GAME_IDS)[number];
 
