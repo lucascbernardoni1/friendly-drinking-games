@@ -370,7 +370,7 @@
 						<ul class="rows">
 							{#if guide && !guide.left}
 								<li class={['row', { sent: view.clue !== null }]}>
-									<span class="status" aria-hidden="true">📡</span>
+									<img class="status" src={info.icon} alt="" />
 									<span class="name">{guide.name}</span>
 									<span class="visually-hidden">
 										{view.clue !== null ? 'já mandou a dica' : 'escrevendo a dica'}
@@ -465,7 +465,9 @@
 					{#if !result.guideLeft}
 						<Card color={pointsColor(result.guidePoints)} padding="md">
 							<div class="result-row">
-								<span class="rank-badge guide" aria-hidden="true">📡</span>
+								<span class="rank-badge" aria-hidden="true">
+									<img class="badge-icon" src={info.icon} alt="" />
+								</span>
 								<div class="result-info">
 									<p class="result-name">
 										<span>{result.guideName}</span>
@@ -725,8 +727,9 @@
 		border: var(--border);
 	}
 
-	.rank-badge.guide {
-		font-size: var(--text-base);
+	.badge-icon {
+		width: 78%;
+		height: 78%;
 	}
 
 	.result-info {

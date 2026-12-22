@@ -10,6 +10,7 @@ import quizIcon from './quiz/icon.webp';
 import relampagoIcon from './relampago/icon.webp';
 import sePassouIcon from './se-passou/icon.webp';
 import sintoniaIcon from './sintonia/icon.webp';
+import tarjaPretaIcon from './tarja-preta/icon.webp';
 import vaiNaOndaIcon from './vai-na-onda/icon.webp';
 
 /** Metadados de um jogo, usados pela home e pela própria página do jogo. */
@@ -19,10 +20,8 @@ export interface GameInfo {
 	name: string;
 	/** Uma frase curta exibida no card da home. */
 	description: string;
-	/** Ícone do card da home quando o jogo não tem `icon`. */
-	emoji: string;
-	/** Ícone do card da home: imagem importada de `<id>/icon.webp` (128×128, fundo transparente). */
-	icon?: string;
+	/** Ícone do jogo: imagem importada de `<id>/icon.webp` (128×128, fundo transparente). */
+	icon: string;
 	/** Cor do jogo: fundo do card na home, do título no cabeçalho e da tela de passar o celular. */
 	color: AccentColor;
 	minPlayers: number;
@@ -39,10 +38,20 @@ export interface GameInfo {
 /** Registro central de jogos. A home lista exatamente esta ordem. */
 export const games = [
 	{
+		id: 'tarja-preta',
+		name: 'Tarja preta',
+		description: 'Censure a pista com tarjas pretas. Quem deixar menos palavras manda pro Detetive.',
+		icon: tarjaPretaIcon,
+		color: 'blue',
+		minPlayers: 3,
+		maxPlayers: 12,
+		route: 'tarja-preta/',
+		isNew: true
+	},
+	{
 		id: 'vai-na-onda',
 		name: 'Vai na onda',
 		description: 'Escreva o que a galera vai escrever. Pensou igual, pontua.',
-		emoji: '🌊',
 		icon: vaiNaOndaIcon,
 		color: 'blue',
 		minPlayers: 3,
@@ -54,7 +63,6 @@ export const games = [
 		id: 'relampago',
 		name: 'Relâmpago',
 		description: 'Provas de reflexo de poucos segundos. O mais lento perde um copinho.',
-		emoji: '⚡',
 		icon: relampagoIcon,
 		color: 'yellow',
 		minPlayers: 2,
@@ -66,7 +74,6 @@ export const games = [
 		id: 'se-passou',
 		name: 'Se passou',
 		description: 'Cada um chuta mais alto que o anterior. Passou da conta, perdeu vida.',
-		emoji: '📈',
 		icon: sePassouIcon,
 		color: 'blue',
 		minPlayers: 2,
@@ -77,7 +84,6 @@ export const games = [
 		id: 'impostor',
 		name: 'Impostor',
 		description: 'Todo mundo tem a mesma palavra. Menos um, que nem sabe disso.',
-		emoji: '🕵️',
 		icon: impostorIcon,
 		color: 'yellow',
 		minPlayers: 3,
@@ -88,7 +94,6 @@ export const games = [
 		id: 'paleta',
 		name: 'Paleta',
 		description: 'Refaça a cor de acordo com a categoria.',
-		emoji: '🎨',
 		icon: paletaIcon,
 		color: 'teal',
 		minPlayers: 1,
@@ -99,7 +104,6 @@ export const games = [
 		id: 'chutometro',
 		name: 'Chutômetro',
 		description: 'Todo mundo chuta um número. Quem ficar mais longe perde vida.',
-		emoji: '🎯',
 		icon: chutometroIcon,
 		color: 'pink',
 		minPlayers: 2,
@@ -110,7 +114,6 @@ export const games = [
 		id: 'sintonia',
 		name: 'Sintonia',
 		description: 'Um dá a dica num espectro, o resto tenta acertar o ponto.',
-		emoji: '📡',
 		icon: sintoniaIcon,
 		color: 'blue',
 		minPlayers: 2,
@@ -121,7 +124,6 @@ export const games = [
 		id: 'cao',
 		name: 'Caô',
 		description: 'Invente uma mentira convincente e tente descobrir qual opção é verdade.',
-		emoji: '🤥',
 		icon: caoIcon,
 		color: 'yellow',
 		minPlayers: 2,
@@ -132,7 +134,6 @@ export const games = [
 		id: 'meia-palavra',
 		name: 'Meia palavra',
 		description: 'A frase começa, você termina. Ditado, filme, meme e mais.',
-		emoji: '💬',
 		icon: meiaPalavraIcon,
 		color: 'teal',
 		minPlayers: 2,
@@ -143,7 +144,6 @@ export const games = [
 		id: 'quem-da-roda',
 		name: 'Quem da roda?',
 		description: 'Todo mundo aponta alguém em segredo. Quem votar fora da maioria perde vida.',
-		emoji: '🫵',
 		icon: quemDaRodaIcon,
 		color: 'yellow',
 		minPlayers: 3,
@@ -151,21 +151,9 @@ export const games = [
 		route: 'quem-da-roda/'
 	},
 	{
-		id: 'tarja-preta',
-		name: 'Tarja preta',
-		description: 'Censure a pista com tarjas pretas. Quem deixar menos palavras manda pro Detetive.',
-		emoji: '🗂️',
-		color: 'blue',
-		minPlayers: 3,
-		maxPlayers: 12,
-		route: 'tarja-preta/',
-		isNew: true
-	},
-	{
 		id: 'quiz',
 		name: 'Quiz',
 		description: 'Perguntas de conhecimentos gerais. Vale tudo, menos jogar no Google.',
-		emoji: '🧠',
 		icon: quizIcon,
 		color: 'pink',
 		minPlayers: 2,

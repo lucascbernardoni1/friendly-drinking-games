@@ -56,14 +56,10 @@
 	};
 </script>
 
-<!-- Ícone do jogo: a imagem do registro ou, sem ela, o emoji. Decorativo: o nome vem logo ao lado. -->
+<!-- Ícone do jogo. Decorativo: o nome vem logo ao lado. -->
 {#snippet icon()}
 	<span class="icon" aria-hidden="true">
-		{#if game.icon}
-			<img src={game.icon} alt="" width="128" height="128" />
-		{:else}
-			{game.emoji}
-		{/if}
+		<img src={game.icon} alt="" width="128" height="128" />
 	</span>
 {/snippet}
 

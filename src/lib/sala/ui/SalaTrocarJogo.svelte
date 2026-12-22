@@ -74,7 +74,9 @@
 						{@const minPlayers = minForRoom(game)}
 						<li>
 							<button type="button" class={['game-btn', game.color]} onclick={() => choose(game.id)}>
-								<span class="emoji" aria-hidden="true">{game.emoji}</span>
+								<span class="icon" aria-hidden="true">
+									<img src={game.icon} alt="" width="128" height="128" />
+								</span>
 								<span class="info">
 									<span class="name">{game.name}</span>
 									<span class="desc">{game.description}</span>
@@ -218,7 +220,7 @@
 		}
 	}
 
-	.emoji {
+	.icon {
 		display: grid;
 		place-items: center;
 		flex-shrink: 0;
@@ -227,8 +229,12 @@
 		background: var(--white);
 		border: var(--border-thin);
 		border-radius: var(--radius);
-		font-size: var(--text-xl);
-		line-height: 1;
+	}
+
+	.icon img {
+		width: 78%;
+		height: 78%;
+		object-fit: contain;
 	}
 
 	.info {

@@ -127,7 +127,7 @@ src/
       previews.ts             # prévia de cada jogo na home (só a home importa; jogo sem prévia quebra o check)
       <id>/preview.ts         # roteiro e conteúdo fixo da prévia do jogo (puro, testado em tests/previews/)
       <id>/Preview.svelte     # cena da prévia na home (decorativa, aria-hidden)
-      <id>/icon.webp          # ícone do card da home (128×128, fundo transparente); sem ele, o emoji do registro
+      <id>/icon.webp          # ícone do jogo (128×128, fundo transparente)
       quiz/
         types.ts              # interfaces de data.json e do estado
         data.json             # perguntas
@@ -304,8 +304,7 @@ Exemplo com um jogo de id `mimica`.
    	id: 'mimica',
    	name: 'Mímica',
    	description: 'Faça mímica e seu time adivinha.',
-   	emoji: '🎭',
-   	icon: mimicaIcon, // import mimicaIcon from './mimica/icon.webp' (opcional)
+   	icon: mimicaIcon, // import mimicaIcon from './mimica/icon.webp'
    	color: 'blue',
    	minPlayers: 4,
    	maxPlayers: 12,
@@ -314,7 +313,7 @@ Exemplo com um jogo de id `mimica`.
    ```
    `icon` é o desenho do card da home: PNG com fundo transparente, cortado rente ao desenho, centralizado num
    quadrado e salvo como WebP 128×128 em `src/lib/games/mimica/icon.webp`. A folga até a borda da caixa vem do
-   CSS do `GameCard`. Sem `icon`, o card mostra o `emoji`.
+   CSS do `GameCard`. `icon` é obrigatório: não use emoji como ícone de jogo.
 
    `color` é uma das cores de destaque (`pink | yellow | blue | teal | orange`) e pinta o card na home, o título no cabeçalho e a tela de passar o celular. Varie entre jogos vizinhos e evite `orange` (no tema ele significa erro). `route` é tipado pelas rotas existentes: a rota precisa existir (passo 2) ou o `npm run check` falha. Na página, pegue os metadados com `getGame('mimica')`.
 

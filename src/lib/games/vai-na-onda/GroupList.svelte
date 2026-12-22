@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Button from '#lib/components/Button.svelte';
 	import Chip from '#lib/components/Chip.svelte';
+	import icon from './icon.webp';
 	import type { VaiNaOndaGroupView } from './types.ts';
 
 	// Revelação: os grupos do maior para o menor e quem não respondeu. A anfitriã junta grupos que o app separou
@@ -24,7 +25,7 @@
 	const pointsText = (group: VaiNaOndaGroupView) => (group.points > 0 ? `+${group.points} cada` : '0');
 
 	function sizeText(group: VaiNaOndaGroupView): string {
-		if (group.wave) return '🌊 A onda';
+		if (group.wave) return 'A onda';
 		return group.members.length === 1 ? 'ninguém igual' : `${group.members.length} pessoas`;
 	}
 
@@ -43,7 +44,10 @@
 		{@const isPicked = picked?.id === group.id}
 		<li class={['group', { wave: group.wave && !picked, picked: isPicked }]}>
 			<div class="top">
-				<span class={['size', { alone: group.members.length === 1 && !isPicked }]}>{sizeText(group)}</span>
+				<span class={['size', { alone: group.members.length === 1 && !isPicked }]}>
+					{#if group.wave}<img class="wave-icon" src={icon} alt="" />{/if}
+					{sizeText(group)}
+				</span>
 				<span class="points">{pointsText(group)}<span class="visually-hidden"> pra cada um</span></span>
 			</div>
 			<p class="label">{group.label}</p>
@@ -155,6 +159,12 @@
 		border-radius: var(--radius-pill);
 		font-size: var(--text-sm);
 		font-weight: 500;
+	}
+
+	.wave-icon {
+		width: 1.25em;
+		height: 1.25em;
+		vertical-align: middle;
 	}
 
 	.size.alone {
