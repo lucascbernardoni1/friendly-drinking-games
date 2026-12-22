@@ -1,26 +1,33 @@
 <script lang="ts">
-	// Uma escolha da partida em botões (rodadas, tempo). Só o anfitrião vê.
+	// Uma escolha da partida em botões (rodadas, voltas, tempo). Só o anfitrião vê.
 	interface Props {
 		label: string;
 		options: readonly { value: number; text: string }[];
 		value: number;
+		disabled?: boolean;
 		onchange: (value: number) => void;
 	}
 
-	let { label, options, value, onchange }: Props = $props();
+	let { label, options, value, disabled = false, onchange }: Props = $props();
 
 	const labelId = $props.id();
 </script>
 
 <div class="field">
 	<p class="label" id={labelId}>{label}</p>
-	<div class="options" role="radiogroup" aria-labelledby={labelId}>
+	<div
+		class="options"
+		style:--cols={options.length}
+		role="radiogroup"
+		aria-labelledby={labelId}
+	>
 		{#each options as option (option.value)}
 			<button
 				type="button"
 				class={['option', { selected: option.value === value }]}
 				role="radio"
 				aria-checked={option.value === value}
+				{disabled}
 				onclick={() => onchange(option.value)}
 			>
 				{option.text}
@@ -45,7 +52,7 @@
 
 	.options {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
 		gap: var(--space-2);
 	}
 
@@ -65,7 +72,14 @@
 		background: var(--yellow);
 	}
 
-	.option:active {
+	.option:disabled {
+		background: var(--bg);
+		box-shadow: none;
+		color: var(--ink-soft);
+		cursor: not-allowed;
+	}
+
+	.option:active:not(:disabled) {
 		box-shadow: none;
 	}
 
@@ -77,13 +91,13 @@
 		}
 
 		@media (hover: hover) {
-			.option:hover {
+			.option:hover:not(:disabled) {
 				transform: translate(-1px, -1px);
 				box-shadow: var(--shadow-md);
 			}
 		}
 
-		.option:active {
+		.option:active:not(:disabled) {
 			transform: translate(2px, 2px);
 			box-shadow: none;
 		}

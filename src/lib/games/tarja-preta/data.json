@@ -1,0 +1,764 @@
+{
+	"categories": [
+		{ "id": "filmes-series", "name": "Filmes e séries", "color": "blue" },
+		{ "id": "personagens", "name": "Personagens", "color": "yellow" },
+		{ "id": "comidas", "name": "Comidas e bebidas", "color": "lime" },
+		{ "id": "lugares", "name": "Lugares e monumentos", "color": "cyan" },
+		{ "id": "famosos", "name": "Personalidades", "color": "pink" },
+		{ "id": "musica", "name": "Música e artistas", "color": "lilac" },
+		{ "id": "esportes-jogos", "name": "Esportes e jogos", "color": "teal" },
+		{ "id": "cotidiano", "name": "Coisas e conceitos", "color": "tan" }
+	],
+	"items": [
+		{
+			"id": "titanic",
+			"category": "filmes-series",
+			"answer": "Titanic",
+			"clue": "Romance proibido num navio luxuoso que afunda após bater num iceberg no Atlântico Norte."
+		},
+		{
+			"id": "cidade-de-deus",
+			"category": "filmes-series",
+			"answer": "Cidade de Deus",
+			"clue": "Fotógrafo jovem registra a ascensão de Zé Pequeno numa favela carioca marcada pelo tráfico."
+		},
+		{
+			"id": "auto-da-compadecida",
+			"category": "filmes-series",
+			"answer": "O Auto da Compadecida",
+			"clue": "Dois sertanejos espertões enganam padre, padeiro e cangaceiros até encarar o julgamento divino."
+		},
+		{
+			"id": "matrix",
+			"category": "filmes-series",
+			"answer": "Matrix",
+			"clue": "Programador escolhe a pílula vermelha e descobre que a humanidade vive presa numa simulação."
+		},
+		{
+			"id": "tropa-de-elite",
+			"category": "filmes-series",
+			"answer": "Tropa de Elite",
+			"clue": "Capitão Nascimento procura um substituto no BOPE antes do nascimento do filho no Rio."
+		},
+		{
+			"id": "breaking-bad",
+			"category": "filmes-series",
+			"answer": "Breaking Bad",
+			"clue": "Professor de química diagnosticado com câncer passa a cozinhar metanfetamina azul num trailer."
+		},
+		{
+			"id": "round-6",
+			"category": "filmes-series",
+			"answer": "Round 6",
+			"accept": ["Squid Game"],
+			"clue": "Endividados competem em brincadeiras infantis coreanas mortais por um prêmio bilionário numa ilha."
+		},
+		{
+			"id": "la-casa-de-papel",
+			"category": "filmes-series",
+			"answer": "La Casa de Papel",
+			"clue": "Assaltantes com macacão vermelho, máscara de Dalí e nomes de cidades invadem a casa da moeda."
+		},
+		{
+			"id": "rei-leao",
+			"category": "filmes-series",
+			"answer": "O Rei Leão",
+			"clue": "Filhote exilado na savana africana cresce com suricato e javali antes de enfrentar o tio."
+		},
+		{
+			"id": "toy-story",
+			"category": "filmes-series",
+			"answer": "Toy Story",
+			"clue": "Boneco caubói sente ciúmes do patrulheiro espacial novo que ganha vida no quarto infantil."
+		},
+		{
+			"id": "friends",
+			"category": "filmes-series",
+			"answer": "Friends",
+			"clue": "Seis jovens nova-iorquinos passam o dia num sofá laranja de cafeteria dividindo romances e aluguel."
+		},
+		{
+			"id": "jurassic-park",
+			"category": "filmes-series",
+			"answer": "Jurassic Park",
+			"accept": ["Parque dos Dinossauros"],
+			"clue": "Bilionário clona dinossauros a partir de âmbar numa ilha tropical onde as cercas elétricas falham."
+		},
+		{
+			"id": "senhor-dos-aneis",
+			"category": "filmes-series",
+			"answer": "O Senhor dos Anéis",
+			"clue": "Hobbit atravessa a Terra-média com elfo, anão e mago para destruir uma joia num vulcão."
+		},
+		{
+			"id": "stranger-things",
+			"category": "filmes-series",
+			"answer": "Stranger Things",
+			"clue": "Crianças dos anos oitenta enfrentam monstros do Mundo Invertido com ajuda de garota telecinética."
+		},
+		{
+			"id": "parasita",
+			"category": "filmes-series",
+			"answer": "Parasita",
+			"clue": "Família pobre coreana se infiltra aos poucos como empregada na mansão minimalista de milionários."
+		},
+		{
+			"id": "chaves",
+			"category": "personagens",
+			"answer": "Chaves",
+			"accept": ["El Chavo"],
+			"clue": "Garoto órfão que mora num barril numa vila mexicana e sonha com sanduíche de presunto."
+		},
+		{
+			"id": "batman",
+			"category": "personagens",
+			"answer": "Batman",
+			"accept": ["Homem-Morcego"],
+			"clue": "Bilionário órfão veste capa preta de morcego e patrulha Gotham sem ter superpoderes."
+		},
+		{
+			"id": "homem-aranha",
+			"category": "personagens",
+			"answer": "Homem-Aranha",
+			"accept": ["Spider-Man"],
+			"clue": "Fotógrafo adolescente picado por inseto radioativo escala paredes e balança em teias por Nova York."
+		},
+		{
+			"id": "shrek",
+			"category": "personagens",
+			"answer": "Shrek",
+			"clue": "Ogro verde rabugento tenta recuperar a paz do pântano acompanhado de um burro tagarela."
+		},
+		{
+			"id": "pikachu",
+			"category": "personagens",
+			"answer": "Pikachu",
+			"clue": "Criatura amarela de bochechas vermelhas e cauda em raio que recusa ficar na pokébola."
+		},
+		{
+			"id": "monica",
+			"category": "personagens",
+			"answer": "Mônica",
+			"clue": "Menina baixinha, dentuça e fortíssima que corre atrás dos amigos rodando um coelho azul."
+		},
+		{
+			"id": "darth-vader",
+			"category": "personagens",
+			"answer": "Darth Vader",
+			"clue": "Vilão espacial de armadura preta, respiração mecânica e sabre vermelho que revela paternidade chocante."
+		},
+		{
+			"id": "harry-potter",
+			"category": "personagens",
+			"answer": "Harry Potter",
+			"clue": "Bruxo adolescente com cicatriz de raio na testa e óculos redondos estuda em Hogwarts."
+		},
+		{
+			"id": "homer-simpson",
+			"category": "personagens",
+			"answer": "Homer Simpson",
+			"clue": "Pai amarelo careca que trabalha numa usina nuclear em Springfield e adora rosquinhas e cerveja."
+		},
+		{
+			"id": "super-mario",
+			"category": "personagens",
+			"answer": "Mario",
+			"accept": ["Super Mario"],
+			"clue": "Encanador italiano de bigode e macacão vermelho que salta sobre tartarugas e come cogumelos."
+		},
+		{
+			"id": "bob-esponja",
+			"category": "personagens",
+			"answer": "Bob Esponja",
+			"clue": "Cozinheiro quadrado amarelo que mora num abacaxi no fundo do mar e frita hambúrguer de siri."
+		},
+		{
+			"id": "goku",
+			"category": "personagens",
+			"answer": "Goku",
+			"clue": "Guerreiro alienígena de cabelo espetado que fica loiro nas lutas e dispara energia pelas mãos."
+		},
+		{
+			"id": "coringa",
+			"category": "personagens",
+			"answer": "Coringa",
+			"accept": ["Joker"],
+			"clue": "Palhaço anarquista de cabelo verde, sorriso cortado e risada histérica que aterroriza Gotham."
+		},
+		{
+			"id": "sherlock-holmes",
+			"category": "personagens",
+			"answer": "Sherlock Holmes",
+			"clue": "Investigador britânico excêntrico de cachimbo e violino que desvenda crimes impossíveis em Londres."
+		},
+		{
+			"id": "cinderela",
+			"category": "personagens",
+			"answer": "Cinderela",
+			"clue": "Jovem maltratada pela madrasta vai ao baile numa abóbora mágica e perde o sapato de cristal."
+		},
+		{
+			"id": "feijoada",
+			"category": "comidas",
+			"answer": "Feijoada",
+			"clue": "Prato brasileiro de sábado com grãos pretos, carnes de porco, couve refogada, farofa e laranja."
+		},
+		{
+			"id": "pao-de-queijo",
+			"category": "comidas",
+			"answer": "Pão de queijo",
+			"clue": "Bolinha mineira quentinha feita de polvilho assado, crocante por fora e puxenta por dentro."
+		},
+		{
+			"id": "brigadeiro",
+			"category": "comidas",
+			"answer": "Brigadeiro",
+			"clue": "Doce de festa infantil enrolado no granulado, feito na panela com leite condensado e chocolate."
+		},
+		{
+			"id": "caipirinha",
+			"category": "comidas",
+			"answer": "Caipirinha",
+			"clue": "Drinque brasileiro de copo baixo preparado com limão macerado, açúcar, bastante gelo e cachaça."
+		},
+		{
+			"id": "coxinha",
+			"category": "comidas",
+			"answer": "Coxinha",
+			"clue": "Salgado frito em formato de gota com massa de batata recheada de frango desfiado e catupiry."
+		},
+		{
+			"id": "acai",
+			"category": "comidas",
+			"answer": "Açaí",
+			"clue": "Creme roxo gelado de fruta amazônica servido na tigela com granola, banana e leite em pó."
+		},
+		{
+			"id": "pizza",
+			"category": "comidas",
+			"answer": "Pizza",
+			"clue": "Disco de massa italiana assado no forno a lenha com molho de tomate, queijo e orégano."
+		},
+		{
+			"id": "sushi",
+			"category": "comidas",
+			"answer": "Sushi",
+			"clue": "Bolinho japonês de arroz temperado acompanhado de peixe cru, alga escura, shoyu e wasabi."
+		},
+		{
+			"id": "churrasco",
+			"category": "comidas",
+			"answer": "Churrasco",
+			"clue": "Festa de domingo com carvão em brasa, picanha no sal grosso, pão de alho e vinagrete."
+		},
+		{
+			"id": "pastel",
+			"category": "comidas",
+			"answer": "Pastel",
+			"clue": "Massa fina retangular cheia de bolhas frita na hora na feira livre, acompanhada de caldo de cana."
+		},
+		{
+			"id": "strogonoff",
+			"category": "comidas",
+			"answer": "Strogonoff",
+			"accept": ["Estrogonofe"],
+			"clue": "Cubinhos de carne ou frango num molho cremoso rosado servido com arroz branco e batata palha."
+		},
+		{
+			"id": "tapioca",
+			"category": "comidas",
+			"answer": "Tapioca",
+			"clue": "Panqueca branca nordestina feita na frigideira seca com goma hidratada de mandioca e recheio variado."
+		},
+		{
+			"id": "pipoca",
+			"category": "comidas",
+			"answer": "Pipoca",
+			"clue": "Grão de milho que estoura na panela quente com manteiga e perfuma corredores de cinema."
+		},
+		{
+			"id": "cafe",
+			"category": "comidas",
+			"answer": "Café",
+			"accept": ["Cafezinho"],
+			"clue": "Bebida escura amarga coada de manhã a partir de grãos torrados para espantar o sono."
+		},
+		{
+			"id": "acaraje",
+			"category": "comidas",
+			"answer": "Acarajé",
+			"clue": "Bolinho baiano de feijão-fradinho frito no azeite de dendê e recheado com vatapá e camarão."
+		},
+		{
+			"id": "cristo-redentor",
+			"category": "lugares",
+			"answer": "Cristo Redentor",
+			"clue": "Estátua gigantesca de braços abertos no topo do Corcovado olhando a baía carioca."
+		},
+		{
+			"id": "torre-eiffel",
+			"category": "lugares",
+			"answer": "Torre Eiffel",
+			"clue": "Estrutura metálica treliçada que brilha toda noite no coração de Paris desde a exposição mundial."
+		},
+		{
+			"id": "muralha-da-china",
+			"category": "lugares",
+			"answer": "Muralha da China",
+			"accept": ["Grande Muralha"],
+			"clue": "Fortificação milenar de pedra que serpenteia por milhares de quilômetros sobre montanhas asiáticas."
+		},
+		{
+			"id": "machu-picchu",
+			"category": "lugares",
+			"answer": "Machu Picchu",
+			"clue": "Cidade perdida construída pelos incas no alto dos Andes peruanos, cercada por névoa e lhamas."
+		},
+		{
+			"id": "coliseu",
+			"category": "lugares",
+			"answer": "Coliseu",
+			"clue": "Anfiteatro romano antigo de pedra onde gladiadores lutavam sob os gritos de milhares de cidadãos."
+		},
+		{
+			"id": "estatua-da-liberdade",
+			"category": "lugares",
+			"answer": "Estátua da Liberdade",
+			"clue": "Monumento de cobre esverdeado presenteado pela França erguendo uma tocha na entrada de Nova York."
+		},
+		{
+			"id": "piramides-do-egito",
+			"category": "lugares",
+			"answer": "Pirâmides do Egito",
+			"accept": ["Pirâmides de Gizé", "Pirâmides"],
+			"clue": "Tumbas triangulares colossais erguidas no deserto para faraós ao lado da grande esfinge."
+		},
+		{
+			"id": "cataratas-do-iguacu",
+			"category": "lugares",
+			"answer": "Cataratas do Iguaçu",
+			"clue": "Conjunto estrondoso de centenas de quedas d'água cercadas por mata e quatis na fronteira argentina."
+		},
+		{
+			"id": "fernando-de-noronha",
+			"category": "lugares",
+			"answer": "Fernando de Noronha",
+			"accept": ["Noronha"],
+			"clue": "Arquipélago vulcânico pernambucano de águas cristalinas, golfinhos saltando e entrada controlada por taxa."
+		},
+		{
+			"id": "avenida-paulista",
+			"category": "lugares",
+			"answer": "Avenida Paulista",
+			"clue": "Corredor financeiro cheio de prédios, museu suspenso vermelho e fechada para pedestres aos domingos."
+		},
+		{
+			"id": "maracana",
+			"category": "lugares",
+			"answer": "Maracanã",
+			"clue": "Templo carioca do futebol que sediou duas finais de Copa e recebeu o milésimo gol."
+		},
+		{
+			"id": "taj-mahal",
+			"category": "lugares",
+			"answer": "Taj Mahal",
+			"clue": "Mausoléu indiano de mármore branco com cúpulas e espelho d'água erguido por um imperador apaixonado."
+		},
+		{
+			"id": "amazonia",
+			"category": "lugares",
+			"answer": "Amazônia",
+			"accept": ["Floresta Amazônica"],
+			"clue": "Maior floresta tropical do planeta, cortada por rios imensos, vitórias-régias e botos cor-de-rosa."
+		},
+		{
+			"id": "disney",
+			"category": "lugares",
+			"answer": "Disney",
+			"accept": ["Disneylândia", "Walt Disney World"],
+			"clue": "Complexo de parques temáticos na Flórida com castelo de conto de fadas, fogos e orelhas de rato."
+		},
+		{
+			"id": "saara",
+			"category": "lugares",
+			"answer": "Deserto do Saara",
+			"accept": ["Saara"],
+			"clue": "Imensidão escaldante de dunas douradas, camelos e oásis que domina o norte do continente africano."
+		},
+		{
+			"id": "silvio-santos",
+			"category": "famosos",
+			"answer": "Silvio Santos",
+			"clue": "Apresentador brasileiro de microfone no peito que jogava aviõezinhos de dinheiro nos domingos de TV."
+		},
+		{
+			"id": "pele",
+			"category": "famosos",
+			"answer": "Pelé",
+			"clue": "Camisa dez santista tricampeão mundial que parou uma guerra e passou de mil gols."
+		},
+		{
+			"id": "ayrton-senna",
+			"category": "famosos",
+			"answer": "Ayrton Senna",
+			"accept": ["Senna"],
+			"clue": "Piloto paulistano de capacete amarelo invencível na chuva que erguia a bandeira brasileira nas vitórias."
+		},
+		{
+			"id": "albert-einstein",
+			"category": "famosos",
+			"answer": "Albert Einstein",
+			"accept": ["Einstein"],
+			"clue": "Físico alemão de cabelo bagunçado e língua de fora que formulou a teoria da relatividade."
+		},
+		{
+			"id": "xuxa",
+			"category": "famosos",
+			"answer": "Xuxa",
+			"clue": "Apresentadora loira de botas brancas que descia de nave espacial cercada por paquitas e baixinhos."
+		},
+		{
+			"id": "faustao",
+			"category": "famosos",
+			"answer": "Faustão",
+			"accept": ["Fausto Silva"],
+			"clue": "Apresentador falante de relógios gigantes que anunciava videocassetadas, churrasqueira pegando fogo e quem sabe faz ao vivo."
+		},
+		{
+			"id": "neymar",
+			"category": "famosos",
+			"answer": "Neymar",
+			"clue": "Atacante brasileiro de dribles ousados que brilhou no Santos, Barcelona, Paris e coleciona polêmicas fora de campo."
+		},
+		{
+			"id": "ana-maria-braga",
+			"category": "famosos",
+			"answer": "Ana Maria Braga",
+			"clue": "Apresentadora matinal que cozinha receitas ao vivo conversando com um papagaio de fantoche na bancada."
+		},
+		{
+			"id": "leonardo-da-vinci",
+			"category": "famosos",
+			"answer": "Leonardo da Vinci",
+			"accept": ["Da Vinci"],
+			"clue": "Gênio renascentista italiano que projetou máquinas voadoras e pintou o sorriso mais famoso do Louvre."
+		},
+		{
+			"id": "santos-dumont",
+			"category": "famosos",
+			"answer": "Santos Dumont",
+			"clue": "Inventor mineiro de chapéu panamá e bigode fino que decolou sem catapulta em Paris no 14-Bis."
+		},
+		{
+			"id": "cleopatra",
+			"category": "famosos",
+			"answer": "Cleópatra",
+			"clue": "Última rainha do Egito antigo famosa pela inteligência diplomática, banhos de leite e alianças com Roma."
+		},
+		{
+			"id": "elon-musk",
+			"category": "famosos",
+			"answer": "Elon Musk",
+			"clue": "Bilionário excêntrico dono de carros elétricos, foguetes reutilizáveis e da rede social que mudou de passarinho para X."
+		},
+		{
+			"id": "fernanda-montenegro",
+			"category": "famosos",
+			"answer": "Fernanda Montenegro",
+			"clue": "Dama do teatro brasileiro indicada ao Oscar pelo papel de Dora escrevendo cartas na estação ferroviária."
+		},
+		{
+			"id": "frida-kahlo",
+			"category": "famosos",
+			"answer": "Frida Kahlo",
+			"clue": "Pintora mexicana de sobrancelha marcante e flores na cabeça famosa pelos autorretratos dolorosos e coloridos."
+		},
+		{
+			"id": "machado-de-assis",
+			"category": "famosos",
+			"answer": "Machado de Assis",
+			"clue": "Escritor carioca fundador da Academia Brasileira de Letras que criou Capitu e um defunto autor."
+		},
+		{
+			"id": "michael-jackson",
+			"category": "musica",
+			"answer": "Michael Jackson",
+			"clue": "Cantor pop americano de luva brilhante e passos para trás que revolucionou clipes com zumbis dançando."
+		},
+		{
+			"id": "anitta",
+			"category": "musica",
+			"answer": "Anitta",
+			"clue": "Cantora carioca que saiu do funk de Honório Gurgel para o topo mundial e festivais internacionais."
+		},
+		{
+			"id": "roberto-carlos",
+			"category": "musica",
+			"answer": "Roberto Carlos",
+			"clue": "Cantor romântico de terno azul e branco que distribui rosas vermelhas todo fim de ano na televisão."
+		},
+		{
+			"id": "queen",
+			"category": "musica",
+			"answer": "Queen",
+			"clue": "Banda britânica liderada por vocalista de bigode famosa pela ópera rock de seis minutos e palmas no estádio."
+		},
+		{
+			"id": "beatles",
+			"category": "musica",
+			"answer": "Beatles",
+			"accept": ["The Beatles"],
+			"clue": "Quarteto de Liverpool de cabelo tigelinha que atravessou a faixa de pedestres e mudou o rock."
+		},
+		{
+			"id": "ivete-sangalo",
+			"category": "musica",
+			"answer": "Ivete Sangalo",
+			"accept": ["Ivete"],
+			"clue": "Cantora baiana cheia de energia que arrasta multidões no trio elétrico mandando tirar o pé do chão."
+		},
+		{
+			"id": "evidencias",
+			"category": "musica",
+			"answer": "Evidências",
+			"clue": "Hino sertanejo não oficial do karaokê brasileiro sobre negar aparências e disfarçar o amor."
+		},
+		{
+			"id": "raca-negra",
+			"category": "musica",
+			"answer": "Raça Negra",
+			"clue": "Grupo paulista de pagode romântico imortalizado pelo refrão cheio de saudade pedindo didididiê."
+		},
+		{
+			"id": "mamonas-assassinas",
+			"category": "musica",
+			"answer": "Mamonas Assassinas",
+			"clue": "Banda irreverente de Guarulhos que misturava rock, fantasias absurdas, Brasília amarela e humor escrachado."
+		},
+		{
+			"id": "beyonce",
+			"category": "musica",
+			"answer": "Beyoncé",
+			"clue": "Diva pop americana casada com rapper que comanda coreografias perfeitas e pediu para pôr um anel."
+		},
+		{
+			"id": "tim-maia",
+			"category": "musica",
+			"answer": "Tim Maia",
+			"clue": "Voz grave do soul carioca famoso por faltar aos próprios shows, fase racional e pedir vale-tudo."
+		},
+		{
+			"id": "taylor-swift",
+			"category": "musica",
+			"answer": "Taylor Swift",
+			"clue": "Cantora americana de letras confessionais que regravou seus álbuns e lotou estádios com pulseiras da amizade."
+		},
+		{
+			"id": "legiao-urbana",
+			"category": "musica",
+			"answer": "Legião Urbana",
+			"clue": "Banda de rock de Brasília que cantava faroeste de nove minutos e rimava sobre pais e filhos."
+		},
+		{
+			"id": "zeca-pagodinho",
+			"category": "musica",
+			"answer": "Zeca Pagodinho",
+			"clue": "Sambista de Xerém que adora cerveja gelada, chinelo no pé e canta deixando a vida levar."
+		},
+		{
+			"id": "marilia-mendonca",
+			"category": "musica",
+			"answer": "Marília Mendonça",
+			"clue": "Cantora goiana coroada rainha da sofrência que transformou traição e boteco em refrões cantados aos berros."
+		},
+		{
+			"id": "futebol",
+			"category": "esportes-jogos",
+			"answer": "Futebol",
+			"clue": "Esporte coletivo de onze contra onze no gramado com cartão vermelho, impedimento e cobrança de pênalti."
+		},
+		{
+			"id": "truco",
+			"category": "esportes-jogos",
+			"answer": "Truco",
+			"clue": "Jogo de baralho brasileiro cheio de blefe, piscadas escondidas, manilhas e gritaria batendo na mesa."
+		},
+		{
+			"id": "xadrez",
+			"category": "esportes-jogos",
+			"answer": "Xadrez",
+			"clue": "Duelo de estratégia num tabuleiro quadriculado onde cavalos pulam em L para encurralar o rei adversário."
+		},
+		{
+			"id": "minecraft",
+			"category": "esportes-jogos",
+			"answer": "Minecraft",
+			"clue": "Mundo infinito feito inteiramente de blocos quadrados onde você minera diamantes e foge de monstros verdes explosivos."
+		},
+		{
+			"id": "uno",
+			"category": "esportes-jogos",
+			"answer": "Uno",
+			"clue": "Baralho colorido que destrói amizades com cartas de comprar quatro, bloquear e inverter o sentido."
+		},
+		{
+			"id": "formula-1",
+			"category": "esportes-jogos",
+			"answer": "Fórmula 1",
+			"accept": ["F1"],
+			"clue": "Corrida mundial de carros monopostos velozes com troca de pneus em dois segundos e pódio de champanhe."
+		},
+		{
+			"id": "volei",
+			"category": "esportes-jogos",
+			"answer": "Vôlei",
+			"accept": ["Voleibol"],
+			"clue": "Esporte de rede alta sem deixar a bola cair, cheio de manchetes, levantamentos, bloqueios e cortadas."
+		},
+		{
+			"id": "sinuca",
+			"category": "esportes-jogos",
+			"answer": "Sinuca",
+			"accept": ["Bilhar"],
+			"clue": "Jogo de boteco sobre pano verde usando taco com giz para encaçapar bolas coloridas sem matar a branca."
+		},
+		{
+			"id": "basquete",
+			"category": "esportes-jogos",
+			"answer": "Basquete",
+			"accept": ["Basquetebol"],
+			"clue": "Quadra onde gigantes quicam a bola laranja para enterrar no aro alto ou acertar arremessos de três."
+		},
+		{
+			"id": "gta",
+			"category": "esportes-jogos",
+			"answer": "GTA",
+			"accept": ["Grand Theft Auto"],
+			"clue": "Videogame de mundo aberto famoso por roubar carros, fugir da polícia com cinco estrelas e ignorar missões."
+		},
+		{
+			"id": "tetris",
+			"category": "esportes-jogos",
+			"answer": "Tetris",
+			"clue": "Clássico eletrônico soviético onde peças geométricas caem cada vez mais rápido esperando encaixar a barra comprida."
+		},
+		{
+			"id": "olimpiadas",
+			"category": "esportes-jogos",
+			"answer": "Olimpíadas",
+			"accept": ["Jogos Olímpicos"],
+			"clue": "Evento esportivo mundial de quatro em quatro anos com tocha acesa, cinco anéis coloridos e disputa por ouro."
+		},
+		{
+			"id": "queimada",
+			"category": "esportes-jogos",
+			"answer": "Queimada",
+			"clue": "Brincadeira de escola que vira guerra na quadra tentando acertar a bola nos colegas sem deixar cair."
+		},
+		{
+			"id": "banco-imobiliario",
+			"category": "esportes-jogos",
+			"answer": "Banco Imobiliário",
+			"accept": ["Monopoly"],
+			"clue": "Tabuleiro demorado onde você compra bairros, ergue hotéis, cobra aluguel pesado e pode parar na prisão."
+		},
+		{
+			"id": "skate",
+			"category": "esportes-jogos",
+			"answer": "Skate",
+			"clue": "Prancha de madeira com lixa e quatro rodinhas usada para descer corrimãos e mandar manobras aéreas."
+		},
+		{
+			"id": "pix",
+			"category": "cotidiano",
+			"answer": "Pix",
+			"clue": "Transferência bancária brasileira instantânea que cai em segundos no domingo usando celular, CPF ou código QR."
+		},
+		{
+			"id": "carnaval",
+			"category": "cotidiano",
+			"answer": "Carnaval",
+			"clue": "Festa popular brasileira de fevereiro cheia de confete, glitter, fantasias improvisadas, blocos de rua e sambódromo."
+		},
+		{
+			"id": "whatsapp",
+			"category": "cotidiano",
+			"answer": "WhatsApp",
+			"accept": ["Zap"],
+			"clue": "Aplicativo verde de mensagens cheio de grupos da família, figurinhas duvidosas e áudios acelerados em dois x."
+		},
+		{
+			"id": "ressaca",
+			"category": "cotidiano",
+			"answer": "Ressaca",
+			"clue": "Castigo do dia seguinte com dor de cabeça, boca seca, arrependimento moral e promessa de nunca mais beber."
+		},
+		{
+			"id": "wifi",
+			"category": "cotidiano",
+			"answer": "Wi-Fi",
+			"clue": "Sinal invisível de internet sem fio cuja senha complicada você pede assim que chega na casa alheia."
+		},
+		{
+			"id": "uber",
+			"category": "cotidiano",
+			"answer": "Uber",
+			"clue": "Corrida particular chamada pelo celular que oscila para preço dinâmico bem na hora em que começa a chover."
+		},
+		{
+			"id": "boleto",
+			"category": "cotidiano",
+			"answer": "Boleto",
+			"clue": "Documento bancário cheio de barras pretas que vence sempre antes do salário cair e assombra a vida adulta."
+		},
+		{
+			"id": "karaoke",
+			"category": "cotidiano",
+			"answer": "Karaokê",
+			"clue": "Máquina de microfone e letras coloridas na tela onde amigos desafinados perdem a vergonha após algumas doses."
+		},
+		{
+			"id": "fofoca",
+			"category": "cotidiano",
+			"answer": "Fofoca",
+			"clue": "Notícia sigilosa contada baixinho sobre a vida alheia que sempre começa jurando que não pode espalhar."
+		},
+		{
+			"id": "segunda-feira",
+			"category": "cotidiano",
+			"answer": "Segunda-feira",
+			"clue": "Primeiro dia útil da semana odiado coletivamente, quando o despertador toca cedo e toda dieta recomeça."
+		},
+		{
+			"id": "churrasqueira",
+			"category": "cotidiano",
+			"answer": "Churrasqueira",
+			"clue": "Equipamento de tijolo ou metal com grelha, carvão aceso e fumaça onde sempre surge um palpiteiro do ponto."
+		},
+		{
+			"id": "netflix",
+			"category": "cotidiano",
+			"answer": "Netflix",
+			"clue": "Serviço vermelho de streaming onde você passa quarenta minutos escolhendo filme e acaba dormindo na abertura."
+		},
+		{
+			"id": "fila-de-banco",
+			"category": "cotidiano",
+			"answer": "Fila de banco",
+			"clue": "Espera interminável com senha de papel na mão olhando um painel piscar números que nunca chegam no seu."
+		},
+		{
+			"id": "ventilador",
+			"category": "cotidiano",
+			"answer": "Ventilador",
+			"clue": "Aparelho barulhento de hélices giratórias que balança de um lado pro outro tentando sobreviver ao calor brasileiro."
+		},
+		{
+			"id": "amigo-secreto",
+			"category": "cotidiano",
+			"answer": "Amigo secreto",
+			"accept": ["Amigo oculto"],
+			"clue": "Sorteio de papelzinho no fim de ano que termina com dicas óbvias, chocolates genéricos e meias estampadas."
+		}
+	]
+}

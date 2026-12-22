@@ -14,6 +14,8 @@ import { createRelampagoModule } from '#lib/games/relampago/module.ts';
 import { sePassouData } from '#lib/games/se-passou/logic.ts';
 import { sintoniaData } from '#lib/games/sintonia/logic.ts';
 import { createSintoniaModule } from '#lib/games/sintonia/module.ts';
+import { tarjaPretaData } from '#lib/games/tarja-preta/logic.ts';
+import { createTarjaPretaModule } from '#lib/games/tarja-preta/module.ts';
 import { vaiNaOndaData } from '#lib/games/vai-na-onda/logic.ts';
 import { createVaiNaOndaModule } from '#lib/games/vai-na-onda/module.ts';
 import type { AnyGameModule } from '#lib/sala/module.ts';
@@ -28,5 +30,6 @@ export const MODULES: Record<RoomGameId, AnyGameModule> = {
 	'meia-palavra': createMeiaPalavraModule(meiaPalavraData),
 	'quem-da-roda': createQuemDaRodaModule(quemDaRodaData),
 	'vai-na-onda': createVaiNaOndaModule(vaiNaOndaData),
-	relampago: createRelampagoModule()
+	relampago: createRelampagoModule(),
+	'tarja-preta': createTarjaPretaModule(tarjaPretaData)
 };

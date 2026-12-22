@@ -151,6 +151,17 @@ export const games = [
 		route: 'quem-da-roda/'
 	},
 	{
+		id: 'tarja-preta',
+		name: 'Tarja preta',
+		description: 'Censure a pista com tarjas pretas. Quem deixar menos palavras manda pro Detetive.',
+		emoji: '🗂️',
+		color: 'blue',
+		minPlayers: 3,
+		maxPlayers: 12,
+		route: 'tarja-preta/',
+		isNew: true
+	},
+	{
 		id: 'quiz',
 		name: 'Quiz',
 		description: 'Perguntas de conhecimentos gerais. Vale tudo, menos jogar no Google.',

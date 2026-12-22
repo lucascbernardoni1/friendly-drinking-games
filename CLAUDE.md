@@ -24,7 +24,7 @@ npm run check    # svelte-check (tipos + diagnósticos Svelte)
 npm run build    # gera build/
 npm run preview  # serve build/ localmente
 
-npm run sala:test     # testes da sala e dos módulos do Chutômetro, do Impostor, do Paleta, do Sintonia, do Caô, do Meia palavra, do Quem da roda?, do Vai na onda e do Relâmpago (node --test)
+npm run sala:test     # testes da sala e dos módulos do Chutômetro, do Impostor, do Paleta, do Sintonia, do Caô, do Meia palavra, do Quem da roda?, do Vai na onda, do Relâmpago e do Tarja preta (node --test)
 npm run server:dev    # servidor de salas local (wrangler dev, porta 8787, aceita a rede de casa)
 npm run server:check  # tipos do servidor (tsc com server/tsconfig.json)
 npm run server:types  # regenera server/worker-configuration.d.ts depois de mudar wrangler.jsonc
@@ -96,7 +96,7 @@ src/
       FinalScoreboard.svelte  # ranking final + jogar de novo
       ColorSlider.svelte      # barra deslizante acessível (cores e rodadas do Paleta)
       TimerBar.svelte         # barra de tempo com os segundos (Paleta, Meia palavra, Vai na onda e Relâmpago)
-      OptionPicker.svelte     # escolha em botões (rodadas, tempo do Meia palavra e do Vai na onda)
+      OptionPicker.svelte     # escolha em botões (rodadas, voltas, tempo do Meia palavra, Vai na onda e Tarja preta)
       Lives.svelte            # vidas em copinhos (assets/shot.webp), apagados quando perdidas; ou copinho + número no placar
     utils/
       random.ts               # shuffle, randomInt, tipo Rng
@@ -222,6 +222,15 @@ src/
         taps.ts               # entrada das provas (clique, toque, espaço ou Enter) e relógio local
         SinalVerde, CronometroCego, Metralhadora (.svelte)  # as provas: medem no aparelho e mandam o número uma vez
         ProvaResultado.svelte # resultado da prova: quem perdeu copinho e a lista do melhor pro pior
+      tarja-preta/            # jogo de sala com tempo: leilão reverso de censura + 2ª chance em cascata pro Detetive
+        types.ts              # categorias, itens, estado, ações e visão
+        data.json             # pistas por categoria; accept = outras respostas que valem
+        match.ts              # correção tolerante e sanitização de palpites
+        rules.ts              # tokenização, leilão reverso, cascata, pontuação e validação do data.json
+        timeline.ts           # prazo da censura pela hora do servidor e envio automático
+        logic.ts              # validação em build do data.json
+        module.ts             # createTarjaPretaModule(data): GameModule usado pelo servidor
+        DossierCard.svelte, AttemptList.svelte, SubmissionGallery.svelte  # peças de tela
   routes/
     +layout.ts                # prerender + trailingSlash
     +layout.svelte            # importa app.css, contêiner da página
@@ -237,6 +246,7 @@ src/
     quem-da-roda/+page.svelte # página do Quem da roda? (sala no servidor)
     vai-na-onda/+page.svelte  # página do Vai na onda (sala no servidor)
     relampago/+page.svelte    # página do Relâmpago (sala no servidor)
+    tarja-preta/+page.svelte  # página do Tarja preta (sala no servidor)
 server/                       # Worker do servidor de salas
   index.ts                    # confere origem e código, entrega a conexão ao Durable Object
   sala.ts                     # Durable Object Sala: guarda o estado, chama room.ts, manda snapshots
@@ -248,8 +258,8 @@ static/
   .nojekyll                   # GitHub Pages não processa com Jekyll
 tests/previews/               # roteiros das prévias e conteúdo conferido contra cada data.json (node --test)
 tests/sala/, tests/chutometro/, tests/impostor/, tests/sintonia/, tests/cao/, tests/meia-palavra/, tests/quem-da-roda/,
-tests/vai-na-onda/, tests/relampago/  # sala e módulos de jogo (npm run sala:test, com tests/utils/ e
-                              #   tests/paleta/module.test.ts)
+tests/vai-na-onda/, tests/relampago/, tests/tarja-preta/  # sala e módulos de jogo (npm run sala:test, com tests/utils/
+                              #   e tests/paleta/module.test.ts)
 .github/workflows/deploy.yml  # servidor (Cloudflare) e depois site (Pages) a cada push na main
 ```
 
