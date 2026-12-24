@@ -9,8 +9,8 @@ import type { Viewer } from '#lib/sala/module.ts';
 /** Todas as respostas são 4321: número que não aparece em mais nada do estado. */
 const data: SePassouData = {
 	categories: [
-		{ id: 'geo', name: 'Geografia', color: 'teal' },
-		{ id: 'hist', name: 'História', color: 'tan' }
+		{ id: 'geo', name: 'Geografia', theme: 'mapa' },
+		{ id: 'hist', name: 'História', theme: 'historia' }
 	],
 	questions: [
 		{ id: 'q1', category: 'geo', question: 'Pergunta um?', answer: 4321, unit: 'm' },
@@ -141,7 +141,7 @@ test('view em revealed mostra tudo; pergunta com categoria', () => {
 	const cat = data.categories.find((c) => c.id === q?.category);
 	assert.equal(v.question.text, q?.question);
 	assert.equal(v.question.categoryName, cat?.name);
-	assert.equal(v.question.categoryColor, cat?.color);
+	assert.equal(v.question.categoryTheme, cat?.theme);
 });
 
 test('skip: nova pergunta, chutes zerados, mesma rodada', () => {

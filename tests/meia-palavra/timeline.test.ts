@@ -23,7 +23,7 @@ function view(patch: Partial<MeiaPalavraView> = {}): MeiaPalavraView {
 		openedAt: 1000,
 		answerMs: 30000,
 		revealedAt: null,
-		phrase: { start: 'Começo', categoryName: 'Ditado', categoryColor: 'tan', answer: null, source: null },
+		phrase: { start: 'Começo', categoryName: 'Ditado', categoryTheme: 'letras', answer: null, source: null },
 		restarted: false,
 		players: [player('a'), player('b')],
 		me: 'a',

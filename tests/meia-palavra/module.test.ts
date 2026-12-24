@@ -20,8 +20,8 @@ const phrase = (n: number, category: string) => ({
 });
 const data: MeiaPalavraData = {
 	categories: [
-		{ id: 'c1', name: 'Ditado popular', color: 'tan' },
-		{ id: 'c2', name: 'Filmes e séries', color: 'lilac' }
+		{ id: 'c1', name: 'Ditado popular', theme: 'letras' },
+		{ id: 'c2', name: 'Filmes e séries', theme: 'cinema' }
 	],
 	phrases: [0, 1, 2, 3, 4, 5, 6, 7].map((n) => phrase(n, n % 2 ? 'c1' : 'c2'))
 };

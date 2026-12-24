@@ -266,7 +266,7 @@ export function createVaiNaOndaModule(data: VaiNaOndaData): VaiNaOndaModule {
 				openedAt: s.openedAt,
 				answerMs: s.answerMs,
 				revealedAt: s.revealedAt,
-				prompt: { text: prompt.text, categoryName: category.name, categoryColor: category.color },
+				prompt: { text: prompt.text, categoryName: category.name, categoryTheme: category.theme },
 				restarted: s.restarted,
 				players: withRoundPoints(s).map((p) => ({ ...p, sent: answerOf(s, p.id) !== undefined })),
 				me: s.players.some((p) => p.id === viewer.id) ? viewer.id : null,

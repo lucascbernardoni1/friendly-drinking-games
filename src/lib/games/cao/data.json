@@ -1,11 +1,11 @@
 {
 	"categories": [
-		{ "id": "bizarro", "name": "Fato bizarro", "color": "pink" },
-		{ "id": "dicionario", "name": "Dicionário", "color": "lilac" },
-		{ "id": "animais", "name": "Animais", "color": "lime" },
-		{ "id": "brasil", "name": "Brasil", "color": "yellow" },
-		{ "id": "historia", "name": "História", "color": "tan" },
-		{ "id": "cultura", "name": "Cultura e ciência", "color": "cyan" }
+		{ "id": "bizarro", "name": "Fato bizarro", "theme": "bizarro" },
+		{ "id": "dicionario", "name": "Dicionário", "theme": "letras" },
+		{ "id": "animais", "name": "Animais", "theme": "animais" },
+		{ "id": "brasil", "name": "Brasil", "theme": "brasil" },
+		{ "id": "historia", "name": "História", "theme": "historia" },
+		{ "id": "cultura", "name": "Cultura e ciência", "theme": "ciencia" }
 	],
 	"prompts": [
 		{

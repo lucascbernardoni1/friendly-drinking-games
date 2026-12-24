@@ -282,7 +282,7 @@ export function createCaoModule(data: CaoData): CaoModule {
 					id: item.id,
 					text: item.prompt,
 					categoryName: category.name,
-					categoryColor: category.color
+					categoryTheme: category.theme
 				},
 				restarted: s.restarted,
 				players: s.players.map((p) => ({

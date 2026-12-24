@@ -25,6 +25,10 @@
 	--tan: #E3C08D;
 	--cyan: #7FDBEA;
 	--lilac: #C4A1FF;
+	/* Só fundo de categoria (CategoryCard). Escuras: o texto fica sempre numa caixa ou etiqueta clara. */
+	--night: #24307A;
+	--velvet: #8E2B45;
+	--field: #4CBF82;
 
 	/* Bordas, raios e sombras (sempre sólidas, deslocadas, sem desfoque) */
 	--border: 3px solid var(--ink);

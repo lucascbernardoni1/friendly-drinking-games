@@ -8,8 +8,8 @@ import { createSeededRng } from '#lib/utils/seeded.ts';
 
 const data: SintoniaData = {
 	categories: [
-		{ id: 'c1', name: 'Cat 1', color: 'yellow' },
-		{ id: 'c2', name: 'Cat 2', color: 'pink' }
+		{ id: 'c1', name: 'Cat 1', theme: 'cotidiano' },
+		{ id: 'c2', name: 'Cat 2', theme: 'role' }
 	],
 	spectra: [
 		{ id: 's1', category: 'c1', left: 'Frio', right: 'Quente' },

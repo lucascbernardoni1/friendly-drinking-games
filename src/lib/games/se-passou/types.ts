@@ -1,15 +1,12 @@
-import type { SurfaceColor } from '#lib/types.ts';
+import type { CategoryTheme } from '#lib/categorias/temas.ts';
 
-/** Cores que uma categoria pode ter: as de Chip, menos branco e laranja (erro). */
-export type SePassouCategoryColor = Exclude<SurfaceColor, 'white' | 'orange'>;
-
-/** Categoria das perguntas, exibida como etiqueta colorida no card. */
+/** Categoria das perguntas, exibida no card com o fundo do tema. */
 export interface SePassouCategory {
 	/** Identificador estável, kebab-case. */
 	id: string;
 	/** Nome exibido na etiqueta. */
 	name: string;
-	color: SePassouCategoryColor;
+	theme: CategoryTheme;
 }
 
 /** Formato de uma pergunta em data.json. */
@@ -35,7 +32,7 @@ export interface SePassouData {
 
 /** Formato de src/lib/games/se-passou/data.json como o import produz (cor ainda é string). */
 export interface SePassouRawData {
-	categories: (Omit<SePassouCategory, 'color'> & { color: string })[];
+	categories: (Omit<SePassouCategory, 'theme'> & { theme: string })[];
 	questions: SePassouQuestion[];
 }
 

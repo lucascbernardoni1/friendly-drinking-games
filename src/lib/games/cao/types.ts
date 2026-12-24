@@ -1,12 +1,9 @@
-import type { SurfaceColor } from '#lib/types.ts';
-
-/** Cores aceitas para categorias do Caô (sem branco nem laranja, que no tema significa erro). */
-export type CaoCategoryColor = Exclude<SurfaceColor, 'white' | 'orange'>;
+import type { CategoryTheme } from '#lib/categorias/temas.ts';
 
 export interface CaoCategory {
 	id: string;
 	name: string;
-	color: CaoCategoryColor;
+	theme: CategoryTheme;
 }
 
 export interface CaoPrompt {
@@ -29,7 +26,7 @@ export interface CaoData {
 
 /** Forma que o TypeScript infere do JSON (strings abertas em vez de uniões). */
 export interface CaoRawData {
-	categories: { id: string; name: string; color: string }[];
+	categories: { id: string; name: string; theme: string }[];
 	prompts: CaoPrompt[];
 }
 
@@ -144,7 +141,7 @@ export interface CaoPromptView {
 	id: string;
 	text: string;
 	categoryName: string;
-	categoryColor: CaoCategoryColor;
+	categoryTheme: CategoryTheme;
 }
 
 export interface CaoPlayerView extends CaoPlayer {

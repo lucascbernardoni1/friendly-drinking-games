@@ -3,6 +3,7 @@
 	import { fly } from 'svelte/transition';
 	import Button from '#lib/components/Button.svelte';
 	import Card from '#lib/components/Card.svelte';
+	import CategoryCard from '#lib/components/CategoryCard.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import FinalScoreboard from '#lib/components/FinalScoreboard.svelte';
 	import GameHeader from '#lib/components/GameHeader.svelte';
@@ -77,13 +78,10 @@
 				/>
 			{:else if (game.phase === 'question' || game.phase === 'feedback') && game.turn && game.player}
 				<section class="turn">
-					<Card>
-						<div class="meta">
-							<Chip color="blue">{game.turn.category}</Chip>
-							<p class="who">Vez de <strong>{game.player.name}</strong></p>
-						</div>
+					<CategoryCard theme={game.turn.theme} name={game.turn.category}>
+						<p class="who">Vez de <strong>{game.player.name}</strong></p>
 						<h2 class="question">{game.turn.question}</h2>
-					</Card>
+					</CategoryCard>
 
 					<ul class="options">
 						{#each game.turn.options as option, index (option.text)}
@@ -148,14 +146,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-5);
-	}
-
-	.meta {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-2);
 	}
 
 	.who {

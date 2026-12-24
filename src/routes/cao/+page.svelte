@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import Button from '#lib/components/Button.svelte';
 	import Card from '#lib/components/Card.svelte';
+	import CategoryCard from '#lib/components/CategoryCard.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import FinalScoreboard from '#lib/components/FinalScoreboard.svelte';
 	import GameHeader from '#lib/components/GameHeader.svelte';
@@ -202,19 +203,18 @@
 
 {#snippet promptCard(v: CaoView)}
 	{@const parts = promptParts(v.prompt.text)}
-	<Card>
-		<div class="meta">
-			<Chip color={v.prompt.categoryColor}>{v.prompt.categoryName}</Chip>
+	<CategoryCard theme={v.prompt.categoryTheme} name={v.prompt.categoryName}>
+		{#snippet chips()}
 			{#if v.restarted}
 				<Chip color="orange">Recomeçou do zero</Chip>
 			{/if}
-		</div>
+		{/snippet}
 		<h2 class="prompt">
 			{#each parts as part, index (index)}
 				{part}{#if index < parts.length - 1}<span class="blank" aria-label="lacuna">____</span>{/if}
 			{/each}
 		</h2>
-	</Card>
+	</CategoryCard>
 {/snippet}
 
 {#snippet roundsPicker()}

@@ -1,11 +1,11 @@
 // Regras puras do Caô: normalização, checagem contra a verdade, embaralhamento sem duplicatas e placar.
 // Sem JSON nem Svelte: roda no Node (testes), no servidor e no site.
+import { parseCategoryTheme, type CategoryTheme } from '#lib/categorias/temas.ts';
 import type { ScoreEntry } from '#lib/types.ts';
 import { randomInt, shuffle, type Rng } from '#lib/utils/random.ts';
 import { normalizeText } from '#lib/utils/text.ts';
 import type {
 	CaoCategory,
-	CaoCategoryColor,
 	CaoData,
 	CaoOption,
 	CaoPlayer,
@@ -225,21 +225,6 @@ export function isRoundOption(value: unknown): value is (typeof ROUND_OPTIONS)[n
 
 const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-const CATEGORY_COLORS: readonly CaoCategoryColor[] = [
-	'pink',
-	'yellow',
-	'blue',
-	'teal',
-	'lime',
-	'tan',
-	'cyan',
-	'lilac'
-];
-
-function isCategoryColor(value: string): value is CaoCategoryColor {
-	return (CATEGORY_COLORS as readonly string[]).includes(value);
-}
-
 /**
  * Garante em tempo de build que o data.json é consistente. O tipo do parâmetro
  * faz o TypeScript validar a estrutura; aqui checamos o que o tipo não cobre.
@@ -249,16 +234,13 @@ export function validateCaoData(data: CaoRawData): CaoData {
 	if (data.prompts.length === 0) throw new Error('cao/data.json: nenhuma pergunta.');
 
 	const categories: CaoCategory[] = [];
-	const usedColors = new Set<string>();
+	const usedThemes = new Set<CategoryTheme>();
 	for (const cat of data.categories) {
 		const where = `cao/data.json: categoria "${cat.id}"`;
 		if (!KEBAB_CASE.test(cat.id)) throw new Error(`${where} tem id fora do formato kebab-case.`);
 		if (categories.some((other) => other.id === cat.id)) throw new Error(`${where} está repetida.`);
 		if (cat.name.trim() === '') throw new Error(`${where} está sem nome.`);
-		if (!isCategoryColor(cat.color)) throw new Error(`${where} tem cor inválida "${cat.color}".`);
-		if (usedColors.has(cat.color)) throw new Error(`${where} repete a cor "${cat.color}".`);
-		usedColors.add(cat.color);
-		categories.push({ id: cat.id, name: cat.name, color: cat.color });
+		categories.push({ id: cat.id, name: cat.name, theme: parseCategoryTheme(cat.theme, where, usedThemes) });
 	}
 
 	const categoryIds = new Set(categories.map((c) => c.id));

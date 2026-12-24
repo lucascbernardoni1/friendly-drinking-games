@@ -277,7 +277,7 @@ export function createSintoniaModule(data: SintoniaData): SintoniaModule {
 					left: item.left,
 					right: item.right,
 					categoryName: category.name,
-					categoryColor: category.color
+					categoryTheme: category.theme
 				},
 				restarted: s.restarted,
 				players: s.players.map((p) => ({ ...p, sent: hasGuess(s, p.id) })),

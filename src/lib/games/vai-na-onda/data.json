@@ -3,42 +3,42 @@
 		{
 			"id": "comida",
 			"name": "Comida",
-			"color": "lime"
+			"theme": "comida"
 		},
 		{
 			"id": "casa",
 			"name": "Casa",
-			"color": "tan"
+			"theme": "casa"
 		},
 		{
 			"id": "bichos",
 			"name": "Bichos",
-			"color": "cyan"
+			"theme": "animais"
 		},
 		{
 			"id": "brasil",
 			"name": "Brasil",
-			"color": "teal"
+			"theme": "brasil"
 		},
 		{
 			"id": "famosos",
 			"name": "Famosos",
-			"color": "lilac"
+			"theme": "famosos"
 		},
 		{
 			"id": "role",
 			"name": "Rolê",
-			"color": "pink"
+			"theme": "role"
 		},
 		{
 			"id": "vida-adulta",
 			"name": "Vida adulta",
-			"color": "blue"
+			"theme": "contas"
 		},
 		{
 			"id": "infancia",
 			"name": "Infância",
-			"color": "lime"
+			"theme": "infancia"
 		}
 	],
 	"prompts": [

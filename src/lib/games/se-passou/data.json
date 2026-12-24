@@ -3,42 +3,42 @@
 		{
 			"id": "cotidiano",
 			"name": "Cotidiano",
-			"color": "yellow"
+			"theme": "cotidiano"
 		},
 		{
 			"id": "corpo",
 			"name": "Corpo humano",
-			"color": "pink"
+			"theme": "corpo"
 		},
 		{
 			"id": "natureza",
 			"name": "Animais e natureza",
-			"color": "lime"
+			"theme": "animais"
 		},
 		{
 			"id": "geografia",
 			"name": "Geografia",
-			"color": "teal"
+			"theme": "mapa"
 		},
 		{
 			"id": "historia",
 			"name": "História",
-			"color": "tan"
+			"theme": "historia"
 		},
 		{
 			"id": "esporte",
 			"name": "Esporte",
-			"color": "cyan"
+			"theme": "esporte"
 		},
 		{
 			"id": "ciencia",
 			"name": "Ciência e espaço",
-			"color": "blue"
+			"theme": "espaco"
 		},
 		{
 			"id": "cultura",
 			"name": "Cultura pop e tecnologia",
-			"color": "lilac"
+			"theme": "cultura"
 		}
 	],
 	"questions": [

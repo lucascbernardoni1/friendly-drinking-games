@@ -1,8 +1,8 @@
+import { parseCategoryTheme, type CategoryTheme } from '#lib/categorias/temas.ts';
 import { formatNumber } from '#lib/utils/format.ts';
 import rawData from './data.json';
 import type {
 	SePassouCategory,
-	SePassouCategoryColor,
 	SePassouData,
 	SePassouQuestion,
 	SePassouRawData
@@ -13,22 +13,6 @@ export const STARTING_LIVES = 3;
 
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-
-/** Cores aceitas numa categoria (as de Chip, menos branco e laranja). */
-const CATEGORY_COLORS: readonly SePassouCategoryColor[] = [
-	'pink',
-	'yellow',
-	'blue',
-	'teal',
-	'lime',
-	'tan',
-	'cyan',
-	'lilac'
-];
-
-function isCategoryColor(value: string): value is SePassouCategoryColor {
-	return (CATEGORY_COLORS as readonly string[]).includes(value);
-}
 
 /** true se for "AAAA-MM-DD" e uma data que existe (rejeita 2026-02-30). */
 function isIsoDate(value: string): boolean {
@@ -50,18 +34,13 @@ export function validateSePassouData(data: SePassouRawData): SePassouData {
 	if (data.questions.length === 0) throw new Error('se-passou/data.json: nenhuma pergunta.');
 
 	const categories: SePassouCategory[] = [];
-	const usedColors = new Set<string>();
+	const usedThemes = new Set<CategoryTheme>();
 	for (const c of data.categories) {
 		const where = `se-passou/data.json: categoria "${c.id}"`;
 		if (!KEBAB_CASE.test(c.id)) throw new Error(`${where} tem id fora do formato kebab-case.`);
 		if (categories.some((other) => other.id === c.id)) throw new Error(`${where} está repetida.`);
 		if (c.name.trim() === '') throw new Error(`${where} está sem nome.`);
-		if (!isCategoryColor(c.color)) {
-			throw new Error(`${where} tem cor inválida "${c.color}" (use ${CATEGORY_COLORS.join(', ')}).`);
-		}
-		if (usedColors.has(c.color)) throw new Error(`${where} repete a cor "${c.color}".`);
-		usedColors.add(c.color);
-		categories.push({ id: c.id, name: c.name, color: c.color });
+		categories.push({ id: c.id, name: c.name, theme: parseCategoryTheme(c.theme, where, usedThemes) });
 	}
 
 	const seenTexts = new Set<string>();

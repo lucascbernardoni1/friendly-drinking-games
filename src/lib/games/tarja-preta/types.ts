@@ -1,10 +1,10 @@
 import type { SePassouHistory } from '#lib/games/se-passou/draw.ts';
-import type { SurfaceColor } from '#lib/types.ts';
+import type { CategoryTheme } from '#lib/categorias/temas.ts';
 
 export interface TarjaPretaCategory {
 	id: string;
 	name: string;
-	color: SurfaceColor;
+	theme: CategoryTheme;
 }
 
 export interface TarjaPretaItem {
@@ -176,7 +176,7 @@ export interface TarjaPretaView {
 	detectiveId: string;
 	detectiveName: string;
 	categoryName: string;
-	categoryColor: SurfaceColor;
+	categoryTheme: CategoryTheme;
 	restarted: boolean;
 	players: TarjaPlayerView[];
 	/** Id de quem vê (null se estiver só aguardando a próxima partida). */

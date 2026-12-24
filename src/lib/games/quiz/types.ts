@@ -1,3 +1,5 @@
+import type { CategoryTheme } from '#lib/categorias/temas.ts';
+
 /** Formato de uma pergunta em data.json. */
 export interface QuizQuestion {
 	category: string;
@@ -23,6 +25,7 @@ export interface QuizOption {
 export interface QuizTurn {
 	playerIndex: number;
 	category: string;
+	theme: CategoryTheme;
 	question: string;
 	options: QuizOption[];
 }

@@ -1,11 +1,11 @@
 // Regras puras do Sintonia: faixas de pontuação, sorteio sem repetição, placar e layout dos pinos.
 // Sem JSON nem Svelte: roda no Node (testes), no servidor e no site.
+import { parseCategoryTheme, type CategoryTheme } from '#lib/categorias/temas.ts';
 import type { ScoreEntry } from '#lib/types.ts';
 import { randomInt, type Rng } from '#lib/utils/random.ts';
 import type {
 	GuessPoints,
 	SintoniaCategory,
-	SintoniaCategoryColor,
 	SintoniaData,
 	SintoniaGuessEntry,
 	SintoniaPlayer,
@@ -220,21 +220,6 @@ export function formatLaps(laps: number): string {
 
 const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-const CATEGORY_COLORS: readonly SintoniaCategoryColor[] = [
-	'pink',
-	'yellow',
-	'blue',
-	'teal',
-	'lime',
-	'tan',
-	'cyan',
-	'lilac'
-];
-
-function isCategoryColor(value: string): value is SintoniaCategoryColor {
-	return (CATEGORY_COLORS as readonly string[]).includes(value);
-}
-
 /**
  * Garante em tempo de build que o data.json é consistente. O tipo do parâmetro
  * faz o TypeScript validar a estrutura; aqui checamos o que o tipo não cobre.
@@ -244,18 +229,13 @@ export function validateSintoniaData(data: SintoniaRawData): SintoniaData {
 	if (data.spectra.length === 0) throw new Error('sintonia/data.json: nenhum espectro.');
 
 	const categories: SintoniaCategory[] = [];
-	const usedColors = new Set<string>();
+	const usedThemes = new Set<CategoryTheme>();
 	for (const cat of data.categories) {
 		const where = `sintonia/data.json: categoria "${cat.id}"`;
 		if (!KEBAB_CASE.test(cat.id)) throw new Error(`${where} tem id fora do formato kebab-case.`);
 		if (categories.some((other) => other.id === cat.id)) throw new Error(`${where} está repetida.`);
 		if (cat.name.trim() === '') throw new Error(`${where} está sem nome.`);
-		if (!isCategoryColor(cat.color)) {
-			throw new Error(`${where} tem cor inválida "${cat.color}".`);
-		}
-		if (usedColors.has(cat.color)) throw new Error(`${where} repete a cor "${cat.color}".`);
-		usedColors.add(cat.color);
-		categories.push({ id: cat.id, name: cat.name, color: cat.color });
+		categories.push({ id: cat.id, name: cat.name, theme: parseCategoryTheme(cat.theme, where, usedThemes) });
 	}
 
 	const categoryIds = new Set(categories.map((c) => c.id));

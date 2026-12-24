@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import Button from '#lib/components/Button.svelte';
 	import Card from '#lib/components/Card.svelte';
+	import CategoryCard from '#lib/components/CategoryCard.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import FinalScoreboard from '#lib/components/FinalScoreboard.svelte';
 	import GameHeader from '#lib/components/GameHeader.svelte';
@@ -230,13 +231,12 @@
 
 {#snippet promptCard()}
 	{#if view}
-		<Card>
-			<div class="chips">
-				<Chip color={view.prompt.categoryColor}>{view.prompt.categoryName}</Chip>
-				{#if view.restarted}<Chip color="orange">Recomeçou do zero</Chip>{/if}
-			</div>
+		<CategoryCard theme={view.prompt.categoryTheme} name={view.prompt.categoryName}>
+			{#snippet chips()}
+				{#if view?.restarted}<Chip color="orange">Recomeçou do zero</Chip>{/if}
+			{/snippet}
 			<h2 class="prompt">{view.prompt.text}</h2>
-		</Card>
+		</CategoryCard>
 	{/if}
 {/snippet}
 
@@ -409,12 +409,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-3);
-	}
-
-	.chips {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
 	}
 
 	.label {

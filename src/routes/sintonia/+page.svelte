@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import Button from '#lib/components/Button.svelte';
 	import Card from '#lib/components/Card.svelte';
+	import CategoryCard from '#lib/components/CategoryCard.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import FinalScoreboard from '#lib/components/FinalScoreboard.svelte';
 	import GameHeader from '#lib/components/GameHeader.svelte';
@@ -264,15 +265,14 @@
 								<p class="strong">Escreva uma dica pra galera acertar a faixa verde. Não mostre a tela!</p>
 							</Card>
 						{/if}
-						<Card>
-							<div class="meta">
-								<Chip color={view.spectrum.categoryColor}>{view.spectrum.categoryName}</Chip>
-								{#if view.restarted}
+						<CategoryCard theme={view.spectrum.categoryTheme} name={view.spectrum.categoryName}>
+							{#snippet chips()}
+								{#if view?.restarted}
 									<Chip color="orange">Recomeçou do zero</Chip>
 								{/if}
-							</div>
+							{/snippet}
 							<EspectroBar left={view.spectrum.left} right={view.spectrum.right} target={view.target} />
-						</Card>
+						</CategoryCard>
 						{#if view.clue === null}
 							<form class="form" onsubmit={sendClue}>
 								<label class="label" for="sintonia-clue">Sua dica</label>
@@ -317,14 +317,13 @@
 								<p class="big">{view.clue}</p>
 							</Card>
 						{/if}
-						<Card>
-							<div class="meta">
-								<Chip color={view.spectrum.categoryColor}>{view.spectrum.categoryName}</Chip>
-								<Chip color="blue">Guia: {guideName}</Chip>
-								{#if view.restarted}
+						<CategoryCard theme={view.spectrum.categoryTheme} name={view.spectrum.categoryName}>
+							{#snippet chips()}
+								<Chip>Guia: {guideName}</Chip>
+								{#if view?.restarted}
 									<Chip color="orange">Recomeçou do zero</Chip>
 								{/if}
-							</div>
+							{/snippet}
 							{#if !view.isPlayer}
 								<EspectroBar left={view.spectrum.left} right={view.spectrum.right} />
 								<p class="strong">Você tá só assistindo esta partida.</p>
@@ -347,7 +346,7 @@
 									onchange={setGuess}
 								/>
 							{/if}
-						</Card>
+						</CategoryCard>
 						{#if view.isPlayer && view.myGuess !== null}
 							<Card color="teal" padding="md">
 								<p class="strong">Chute travado! Agora é esperar a galera.</p>
@@ -415,11 +414,10 @@
 				{@const result = view.result}
 				<section class="flow">
 					<SalaAnfitriaoFora {session} />
-					<Card>
-						<div class="meta">
-							<Chip color={view.spectrum.categoryColor}>{view.spectrum.categoryName}</Chip>
-							<Chip color="blue">Guia: {result.guideName}</Chip>
-						</div>
+					<CategoryCard theme={view.spectrum.categoryTheme} name={view.spectrum.categoryName}>
+						{#snippet chips()}
+							<Chip>Guia: {result.guideName}</Chip>
+						{/snippet}
 						{#if view.clue !== null}
 							<div class="reveal-clue">
 								<p class="label">Dica</p>
@@ -433,7 +431,7 @@
 							entries={result.entries}
 							meId={me?.id ?? null}
 						/>
-					</Card>
+					</CategoryCard>
 
 					{#if result.guideLeft}
 						<Card color="orange" padding="md">
@@ -596,12 +594,6 @@
 
 	h3 {
 		font-size: var(--text-lg);
-	}
-
-	.meta {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
 	}
 
 	.lap-options {

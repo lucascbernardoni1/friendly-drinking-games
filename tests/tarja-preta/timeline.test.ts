@@ -24,7 +24,7 @@ function sampleView(overrides: Partial<TarjaPretaView> = {}): TarjaPretaView {
 		detectiveId: 'p1',
 		detectiveName: 'Ana',
 		categoryName: 'Personagens',
-		categoryColor: 'yellow',
+		categoryTheme: 'personagens',
 		restarted: false,
 		players: [
 			{ id: 'p1', name: 'Ana', score: 0, left: false, isDetective: true, sent: false },

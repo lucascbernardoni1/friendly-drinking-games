@@ -1,5 +1,5 @@
 import type { SePassouHistory } from '#lib/games/se-passou/draw.ts';
-import type { SePassouCategoryColor } from '#lib/games/se-passou/types.ts';
+import type { CategoryTheme } from '#lib/categorias/temas.ts';
 
 export interface ChutometroPlayer {
 	/** Id do lugar na sala. */
@@ -66,7 +66,7 @@ export interface ChutometroQuestionView {
 	unit?: string;
 	asOf?: string;
 	categoryName: string;
-	categoryColor: SePassouCategoryColor;
+	categoryTheme: CategoryTheme;
 }
 
 /** O que um celular vê da partida. */

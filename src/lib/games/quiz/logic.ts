@@ -1,9 +1,33 @@
+import type { CategoryTheme } from '#lib/categorias/temas.ts';
 import { shuffle } from '#lib/utils/random.ts';
 import rawData from './data.json';
 import type { QuizData, QuizQuestion, QuizTurn } from './types.ts';
 
 /** Limite de rodadas para a partida não ficar longa demais com poucos jogadores. */
 export const MAX_ROUNDS = 5;
+
+/** Tema do card de cada categoria. Categoria nova no data.json precisa entrar aqui. */
+const THEMES: Readonly<Record<string, CategoryTheme>> = {
+	Animais: 'animais',
+	Arte: 'arte',
+	Brasil: 'brasil',
+	Ciência: 'ciencia',
+	'Cinema e TV': 'cinema',
+	'Corpo humano': 'corpo',
+	Esporte: 'esporte',
+	Geografia: 'mapa',
+	História: 'historia',
+	Literatura: 'letras',
+	Matemática: 'ciencia',
+	Mundo: 'mapa',
+	Música: 'musica'
+};
+
+function themeOf(category: string): CategoryTheme {
+	const theme = THEMES[category];
+	if (!theme) throw new Error(`quiz: categoria "${category}" sem tema em logic.ts.`);
+	return theme;
+}
 
 /**
  * Garante em tempo de build que o data.json é consistente. O tipo do parâmetro
@@ -13,6 +37,7 @@ export function validateQuizData(data: QuizData): QuizData {
 	if (data.questions.length === 0) throw new Error('quiz/data.json: nenhuma pergunta.');
 	data.questions.forEach((q, i) => {
 		const where = `quiz/data.json: pergunta ${i + 1} ("${q.question}")`;
+		themeOf(q.category);
 		if (q.options.length < 2) throw new Error(`${where} precisa de pelo menos 2 alternativas.`);
 		if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) {
 			throw new Error(`${where} tem "answer" fora do intervalo de "options".`);
@@ -52,6 +77,7 @@ export function buildTurns(
 		turns.push({
 			playerIndex: i % playerCount,
 			category: q.category,
+			theme: themeOf(q.category),
 			question: q.question,
 			options: shuffle(q.options.map((text, index) => ({ text, correct: index === q.answer })))
 		});

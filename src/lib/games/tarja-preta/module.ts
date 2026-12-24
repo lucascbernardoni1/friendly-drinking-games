@@ -524,7 +524,7 @@ export function createTarjaPretaModule(data: TarjaPretaData): TarjaPretaModule {
 				detectiveId: s.detectiveId,
 				detectiveName: nameOf(s.detectiveId),
 				categoryName: category.name,
-				categoryColor: category.color,
+				categoryTheme: category.theme,
 				restarted: s.restarted,
 				players: scoredPlayers.map((p) => ({
 					...p,

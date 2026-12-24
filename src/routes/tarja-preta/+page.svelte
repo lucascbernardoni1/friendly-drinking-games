@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import Button from '#lib/components/Button.svelte';
 	import Card from '#lib/components/Card.svelte';
+	import CategoryCard from '#lib/components/CategoryCard.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import FinalScoreboard from '#lib/components/FinalScoreboard.svelte';
 	import GameHeader from '#lib/components/GameHeader.svelte';
@@ -360,31 +361,26 @@
 					<SalaAnfitriaoFora {session} />
 
 					{#if view.isDetective}
-						<Card color="yellow" padding="xl">
-							<div class="chips">
-								<Chip color={view.categoryColor}>{view.categoryName}</Chip>
-								<Chip>Detetive</Chip>
-							</div>
+						<CategoryCard theme={view.categoryTheme} name={view.categoryName} color="yellow">
+							{#snippet chips()}<Chip>Detetive</Chip>{/snippet}
 							<h2 class="hero">Sua vez de investigar!</h2>
 							<p class="lead">
 								A galera tá passando tarja preta na pista agora. Já já o dossiê mais ousado cai na sua tela.
 							</p>
-						</Card>
+						</CategoryCard>
 					{:else if !inMatch}
-						<Card color="blue" padding="md">
-							<Chip color={view.categoryColor}>{view.categoryName}</Chip>
+						<CategoryCard theme={view.categoryTheme} name={view.categoryName}>
 							<h2 class="spectator-title">Você tá só assistindo esta partida.</h2>
-						</Card>
+						</CategoryCard>
 					{:else}
-						<Card color="yellow">
-							<div class="chips">
-								<Chip color={view.categoryColor}>{view.categoryName}</Chip>
-								<Chip>Detetive: {view.detectiveName}</Chip>
-								{#if view.restarted}<Chip color="orange">Recomeçou do zero</Chip>{/if}
-							</div>
+						<CategoryCard theme={view.categoryTheme} name={view.categoryName} color="yellow">
+							{#snippet chips()}
+								<Chip>Detetive: {view?.detectiveName}</Chip>
+								{#if view?.restarted}<Chip color="orange">Recomeçou do zero</Chip>{/if}
+							{/snippet}
 							<p class="label">Segredo pra {view.detectiveName} descobrir</p>
 							<h2 class="secret">{view.answer}</h2>
-						</Card>
+						</CategoryCard>
 
 						{#if view.myHidden !== null}
 							<Card color="teal" padding="md">
@@ -508,14 +504,14 @@
 								{dossier.censorName} assumiu a 2ª chance com {wordsText(dossier.visibleCount)}.
 							{/if}
 						</h2>
-						<DossierCard
-							categoryName={view.categoryName}
-							categoryColor={view.categoryColor}
-							stamp={dossier.stage === 0 ? 'CONFIDENCIAL · 1ª' : 'CONFIDENCIAL · 2ª'}
-							stampColor={dossier.stage === 0 ? 'yellow' : 'blue'}
-							tokens={dossier.tokens}
-							highlight={view.isDetective ? 'white' : 'yellow'}
-						/>
+						<CategoryCard theme={view.categoryTheme} name={view.categoryName} bare>
+							<DossierCard
+								stamp={dossier.stage === 0 ? 'CONFIDENCIAL · 1ª' : 'CONFIDENCIAL · 2ª'}
+								stampColor={dossier.stage === 0 ? 'yellow' : 'blue'}
+								tokens={dossier.tokens}
+								highlight={view.isDetective ? 'white' : 'yellow'}
+							/>
+						</CategoryCard>
 					</div>
 
 					{#if view.isDetective}
@@ -564,27 +560,26 @@
 			{:else if screen === 'revelacao' && view}
 				<section class="flow">
 					<SalaAnfitriaoFora {session} />
-					<Card color={solvedAttempt ? 'teal' : 'orange'}>
-						<div class="chips">
-							<Chip color={view.categoryColor}>{view.categoryName}</Chip>
+					<CategoryCard theme={view.categoryTheme} name={view.categoryName} color={solvedAttempt ? 'teal' : 'orange'}>
+						{#snippet chips()}
 							{#if solvedAttempt}
 								<Chip color="yellow">
 									{solvedAttempt.stage === 0 ? 'Acertou de 1ª!' : 'Acertou na 2ª chance!'}
 								</Chip>
-							{:else if view.aborted === 'no-submissions'}
+							{:else if view?.aborted === 'no-submissions'}
 								<Chip color="white">Sem tarjas</Chip>
-							{:else if view.aborted === 'detective-left'}
+							{:else if view?.aborted === 'detective-left'}
 								<Chip color="white">Cancelada</Chip>
 							{:else}
 								<Chip color="white">Cortaram demais!</Chip>
 							{/if}
-						</div>
+						{/snippet}
 						<h2 class="secret">{view.answer}</h2>
 						{#if view.clueWords}
 							<p class="full-clue">{view.clueWords.join(' ')}</p>
 						{/if}
 						{#if view.note}<p class="note">{view.note}</p>{/if}
-					</Card>
+					</CategoryCard>
 
 					{#if view.aborted === 'no-submissions'}
 						<p class="lead">Ninguém travou tarjas a tempo. Rodada sem pontos.</p>

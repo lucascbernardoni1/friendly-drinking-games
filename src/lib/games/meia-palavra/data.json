@@ -3,47 +3,47 @@
 		{
 			"id": "ditados",
 			"name": "Ditado popular",
-			"color": "tan"
+			"theme": "letras"
 		},
 		{
 			"id": "filmes",
 			"name": "Filmes e séries",
-			"color": "lilac"
+			"theme": "cinema"
 		},
 		{
 			"id": "musica",
 			"name": "Música brasileira",
-			"color": "pink"
+			"theme": "musica"
 		},
 		{
 			"id": "tv",
 			"name": "Bordão de TV",
-			"color": "cyan"
+			"theme": "tv"
 		},
 		{
 			"id": "propaganda",
 			"name": "Propaganda",
-			"color": "yellow"
+			"theme": "propaganda"
 		},
 		{
 			"id": "memes",
 			"name": "Meme",
-			"color": "lime"
+			"theme": "memes"
 		},
 		{
 			"id": "infancia",
 			"name": "Infância",
-			"color": "blue"
+			"theme": "infancia"
 		},
 		{
 			"id": "historia",
 			"name": "Frase histórica",
-			"color": "tan"
+			"theme": "historia"
 		},
 		{
 			"id": "futebol",
 			"name": "Futebol",
-			"color": "lime"
+			"theme": "futebol"
 		}
 	],
 	"phrases": [

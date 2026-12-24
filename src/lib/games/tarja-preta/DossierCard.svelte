@@ -9,8 +9,6 @@
 	 * - `words` + `hidden` + `ontoggle`: modo interativo de edição de tarjas para os censores.
 	 */
 	interface Props {
-		categoryName?: string;
-		categoryColor?: SurfaceColor;
 		stamp?: string;
 		stampColor?: SurfaceColor;
 		/** Modo somente leitura (palpite, histórico de tentativas ou galeria). */
@@ -29,8 +27,6 @@
 	}
 
 	let {
-		categoryName,
-		categoryColor = 'blue',
 		stamp,
 		stampColor = 'yellow',
 		tokens,
@@ -48,10 +44,9 @@
 </script>
 
 <div class={['dossier', { compact }]}>
-	{#if categoryName || stamp}
+	{#if stamp}
 		<div class="header">
-			{#if categoryName}<Chip color={categoryColor}>{categoryName}</Chip>{/if}
-			{#if stamp}<Chip color={stampColor}>{stamp}</Chip>{/if}
+			<Chip color={stampColor}>{stamp}</Chip>
 		</div>
 	{/if}
 

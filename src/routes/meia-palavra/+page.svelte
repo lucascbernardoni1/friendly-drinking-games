@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import Button from '#lib/components/Button.svelte';
 	import Card from '#lib/components/Card.svelte';
+	import CategoryCard from '#lib/components/CategoryCard.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import FinalScoreboard from '#lib/components/FinalScoreboard.svelte';
 	import GameHeader from '#lib/components/GameHeader.svelte';
@@ -264,13 +265,12 @@
 				<section class="flow">
 					<TimerBar remainingMs={remaining} totalMs={view.answerMs} />
 					<SalaAnfitriaoFora {session} />
-					<Card>
-						<div class="chips">
-							<Chip color={view.phrase.categoryColor}>{view.phrase.categoryName}</Chip>
-							{#if view.restarted}<Chip color="orange">Recomeçou do zero</Chip>{/if}
-						</div>
+					<CategoryCard theme={view.phrase.categoryTheme} name={view.phrase.categoryName}>
+						{#snippet chips()}
+							{#if view?.restarted}<Chip color="orange">Recomeçou do zero</Chip>{/if}
+						{/snippet}
 						<h2 class="phrase">{view.phrase.start} <span class="blank" aria-hidden="true">…</span></h2>
-					</Card>
+					</CategoryCard>
 
 					{#if !inMatch}
 						<Card color="blue" padding="md">
@@ -334,14 +334,13 @@
 			{:else if screen === 'revelacao' && view && view.entries}
 				<section class="flow">
 					<SalaAnfitriaoFora {session} />
-					<Card color="teal">
-						<Chip color={view.phrase.categoryColor}>{view.phrase.categoryName}</Chip>
+					<CategoryCard theme={view.phrase.categoryTheme} name={view.phrase.categoryName} color="teal">
 						<h2 class="full">
 							<span class="start">{view.phrase.start}</span>
 							<span class="answer">{view.phrase.answer}</span>
 						</h2>
 						{#if view.phrase.source}<p class="source">{view.phrase.source}</p>{/if}
-					</Card>
+					</CategoryCard>
 					{#if !view.entries.some((e) => e.correct)}
 						<p class="lead">Ninguém acertou. Acontece.</p>
 					{/if}
@@ -393,12 +392,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-3);
-	}
-
-	.chips {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
 	}
 
 	.label {

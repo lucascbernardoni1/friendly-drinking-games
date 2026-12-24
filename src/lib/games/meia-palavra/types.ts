@@ -1,13 +1,10 @@
 import type { SePassouHistory } from '#lib/games/se-passou/draw.ts';
-import type { SurfaceColor } from '#lib/types.ts';
-
-/** Cores aceitas para categorias: sem branco, sem laranja (erro) e sem verde (acerto, a cor do card da revelação). */
-export type MeiaPalavraCategoryColor = Exclude<SurfaceColor, 'white' | 'orange' | 'teal'>;
+import type { CategoryTheme } from '#lib/categorias/temas.ts';
 
 export interface MeiaPalavraCategory {
 	id: string;
 	name: string;
-	color: MeiaPalavraCategoryColor;
+	theme: CategoryTheme;
 }
 
 export interface MeiaPalavraPhrase {
@@ -30,7 +27,7 @@ export interface MeiaPalavraData {
 
 /** Forma que o TypeScript infere do JSON (cor ainda é string). */
 export interface MeiaPalavraRawData {
-	categories: { id: string; name: string; color: string }[];
+	categories: { id: string; name: string; theme: string }[];
 	phrases: MeiaPalavraPhrase[];
 }
 
@@ -127,7 +124,7 @@ export interface MeiaPalavraView {
 	phrase: {
 		start: string;
 		categoryName: string;
-		categoryColor: MeiaPalavraCategoryColor;
+		categoryTheme: CategoryTheme;
 		/** Só na revelação. */
 		answer: string | null;
 		source: string | null;

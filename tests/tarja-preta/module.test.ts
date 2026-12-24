@@ -8,8 +8,8 @@ import { createSeededRng } from '#lib/utils/seeded.ts';
 
 const TEST_DATA: TarjaPretaData = {
 	categories: [
-		{ id: 'personagens', name: 'Personagens', color: 'yellow' },
-		{ id: 'comidas', name: 'Comidas', color: 'lime' }
+		{ id: 'personagens', name: 'Personagens', theme: 'personagens' },
+		{ id: 'comidas', name: 'Comidas', theme: 'comida' }
 	],
 	items: [
 		{

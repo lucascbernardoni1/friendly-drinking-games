@@ -1,6 +1,6 @@
 // Regras puras do Tarja preta: tokenização, leilão reverso, cascata de 2ª chance, pontuação e validação.
 // Sem Svelte nem JSON: roda no site, no Worker e nos testes Node.
-import type { SurfaceColor } from '#lib/types.ts';
+import { parseCategoryTheme, type CategoryTheme } from '#lib/categorias/temas.ts';
 import { normalizeText } from '#lib/utils/text.ts';
 import { hasUnsafeChars, matchesTarjaAnswer, MAX_GUESS_LENGTH } from './match.ts';
 import type {
@@ -12,19 +12,6 @@ import type {
 	TarjaTokenView,
 	TarjaWordSize
 } from './types.ts';
-
-const VALID_SURFACE_COLORS: ReadonlySet<string> = new Set<SurfaceColor>([
-	'pink',
-	'yellow',
-	'blue',
-	'teal',
-	'orange',
-	'lime',
-	'tan',
-	'cyan',
-	'lilac',
-	'white'
-]);
 
 export const MIN_PLAYERS = 3;
 export const MAX_PLAYERS = 12;
@@ -197,7 +184,7 @@ function clueContainsTerm(clue: string, term: string): boolean {
 }
 
 export interface RawTarjaPretaData {
-	categories: { id: string; name: string; color: string }[];
+	categories: { id: string; name: string; theme: string }[];
 	items: TarjaPretaItem[];
 }
 
@@ -208,12 +195,10 @@ export function validateTarjaPretaData(data: RawTarjaPretaData): TarjaPretaData 
 
 	const categoryIds = new Set<string>();
 	const categories: TarjaPretaCategory[] = [];
+	const usedThemes = new Set<CategoryTheme>();
 	for (const cat of data.categories) {
 		if (!cat.id.trim() || !cat.name.trim()) {
 			throw new Error(`tarja-preta/data.json: categoria inválida (${cat.id}).`);
-		}
-		if (!VALID_SURFACE_COLORS.has(cat.color)) {
-			throw new Error(`tarja-preta/data.json: cor de categoria inválida "${cat.color}" em "${cat.id}".`);
 		}
 		if (hasUnsafeChars(cat.name)) {
 			throw new Error(`tarja-preta/data.json: categoria com caracteres inválidos (${cat.id}).`);
@@ -222,7 +207,8 @@ export function validateTarjaPretaData(data: RawTarjaPretaData): TarjaPretaData 
 			throw new Error(`tarja-preta/data.json: categoria duplicada "${cat.id}".`);
 		}
 		categoryIds.add(cat.id);
-		categories.push({ id: cat.id, name: cat.name, color: cat.color as SurfaceColor });
+		const theme = parseCategoryTheme(cat.theme, `tarja-preta/data.json: categoria "${cat.id}"`, usedThemes);
+		categories.push({ id: cat.id, name: cat.name, theme });
 	}
 
 	const itemIds = new Set<string>();

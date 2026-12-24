@@ -24,7 +24,7 @@ test('tarja-preta/data.json passa na validação completa sem vazamentos nem var
 
 test('validateTarjaPretaData rejeita pista que contém a resposta ou variante redundante', () => {
 	const base: TarjaPretaData = {
-		categories: [{ id: 'cat', name: 'Teste', color: 'blue' }],
+		categories: [{ id: 'cat', name: 'Teste', theme: 'cotidiano' }],
 		items: [
 			{
 				id: 'ok',
@@ -72,10 +72,10 @@ test('validateTarjaPretaData rejeita pista que contém a resposta ou variante re
 	assert.throws(
 		() =>
 			validateTarjaPretaData({
-				categories: [{ id: 'cat', name: 'Teste', color: 'neon-invalido' }],
+				categories: [{ id: 'cat', name: 'Teste', theme: 'neon-invalido' }],
 				items: base.items
 			}),
-		/cor de categoria inválida/
+		/tema desconhecido/
 	);
 
 	assert.throws(

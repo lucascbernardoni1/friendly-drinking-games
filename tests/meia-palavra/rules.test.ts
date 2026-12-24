@@ -41,8 +41,8 @@ test('roundPoints: recusar o primeiro passa o extra ao próximo', () => {
 
 const valid: MeiaPalavraRawData = {
 	categories: [
-		{ id: 'ditados', name: 'Ditado popular', color: 'tan' },
-		{ id: 'filmes', name: 'Filmes e séries', color: 'lilac' }
+		{ id: 'ditados', name: 'Ditado popular', theme: 'letras' },
+		{ id: 'filmes', name: 'Filmes e séries', theme: 'cinema' }
 	],
 	phrases: [
 		{ id: 'ferreiro', category: 'ditados', start: 'Casa de ferreiro,', answer: 'espeto de pau' },
@@ -70,8 +70,8 @@ test('validateMeiaPalavraData: recusa frase com defeito', () => {
 		['variante que já valeria', withPhrase({ accept: ['sou seu pai'] })],
 		['origem vazia', withPhrase({ source: '' })],
 		['categoria sem frase', { ...valid, phrases: [valid.phrases[0]!] }],
-		['cor inválida', { ...valid, categories: [{ ...valid.categories[0]!, color: 'orange' }, valid.categories[1]!] }],
-		['cor inválida', { ...valid, categories: [{ ...valid.categories[0]!, color: 'teal' }, valid.categories[1]!] }]
+		['tema desconhecido', { ...valid, categories: [{ ...valid.categories[0]!, theme: 'neon' }, valid.categories[1]!] }],
+		['tema repetido', { ...valid, categories: [{ ...valid.categories[0]!, theme: 'cinema' }, valid.categories[1]!] }]
 	];
 	for (const [why, data] of bad) assert.throws(() => validateMeiaPalavraData(data), /meia-palavra/, why);
 });

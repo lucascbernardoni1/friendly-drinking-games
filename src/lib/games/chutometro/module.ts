@@ -178,7 +178,7 @@ export function createChutometroModule(data: SePassouData): ChutometroModule {
 			const question: ChutometroQuestionView = {
 				text: q.question,
 				categoryName: category.name,
-				categoryColor: category.color,
+				categoryTheme: category.theme,
 				...(q.unit !== undefined && { unit: q.unit }),
 				...(q.asOf !== undefined && { asOf: q.asOf })
 			};

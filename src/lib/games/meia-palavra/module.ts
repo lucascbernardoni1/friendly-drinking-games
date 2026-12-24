@@ -259,7 +259,7 @@ export function createMeiaPalavraModule(data: MeiaPalavraData): MeiaPalavraModul
 				phrase: {
 					start: phrase.start,
 					categoryName: category.name,
-					categoryColor: category.color,
+					categoryTheme: category.theme,
 					answer: revealed ? phrase.answer : null,
 					source: revealed ? (phrase.source ?? null) : null
 				},

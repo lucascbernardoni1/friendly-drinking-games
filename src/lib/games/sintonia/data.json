@@ -1,11 +1,11 @@
 {
 	"categories": [
-		{ "id": "cotidiano", "name": "Cotidiano", "color": "yellow" },
-		{ "id": "role", "name": "Rolê e social", "color": "pink" },
-		{ "id": "comida", "name": "Comida e bebida", "color": "lime" },
-		{ "id": "cultura", "name": "Cultura pop", "color": "lilac" },
-		{ "id": "pessoas", "name": "Jeito de ser", "color": "cyan" },
-		{ "id": "ideias", "name": "Coisas da vida", "color": "tan" }
+		{ "id": "cotidiano", "name": "Cotidiano", "theme": "cotidiano" },
+		{ "id": "role", "name": "Rolê e social", "theme": "role" },
+		{ "id": "comida", "name": "Comida e bebida", "theme": "comida" },
+		{ "id": "cultura", "name": "Cultura pop", "theme": "cultura" },
+		{ "id": "pessoas", "name": "Jeito de ser", "theme": "pessoas" },
+		{ "id": "ideias", "name": "Coisas da vida", "theme": "ideias" }
 	],
 	"spectra": [
 		{ "id": "frio-quente", "category": "cotidiano", "left": "Frio", "right": "Quente" },

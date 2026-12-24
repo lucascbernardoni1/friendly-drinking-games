@@ -1,9 +1,9 @@
 // Regras puras do Vai na onda: opções da partida, pontos da rodada e validação das perguntas.
 // Sem JSON nem Svelte: roda no Node (testes), no servidor e no site.
+import { parseCategoryTheme, type CategoryTheme } from '#lib/categorias/temas.ts';
 import { normalizeText } from '#lib/utils/text.ts';
 import type {
 	VaiNaOndaCategory,
-	VaiNaOndaCategoryColor,
 	VaiNaOndaData,
 	VaiNaOndaRawData
 } from './types.ts';
@@ -31,12 +31,6 @@ export function roundPoints(answers: readonly { id: string; group: string | null
 
 const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-const CATEGORY_COLORS: readonly VaiNaOndaCategoryColor[] = ['pink', 'blue', 'teal', 'lime', 'tan', 'cyan', 'lilac'];
-
-function isCategoryColor(value: string): value is VaiNaOndaCategoryColor {
-	return (CATEGORY_COLORS as readonly string[]).includes(value);
-}
-
 /**
  * Garante em tempo de build que o data.json é consistente. O tipo do parâmetro faz o TypeScript validar a
  * estrutura; aqui checamos o que o tipo não cobre.
@@ -45,14 +39,14 @@ export function validateVaiNaOndaData(data: VaiNaOndaRawData): VaiNaOndaData {
 	if (data.prompts.length === 0) throw new Error('vai-na-onda/data.json: nenhuma pergunta.');
 
 	const categories: VaiNaOndaCategory[] = [];
+	const usedThemes = new Set<CategoryTheme>();
 	for (const c of data.categories) {
 		const where = `vai-na-onda/data.json: categoria "${c.id}"`;
 		if (!KEBAB_CASE.test(c.id)) throw new Error(`${where} tem id fora do formato kebab-case.`);
 		if (categories.some((other) => other.id === c.id)) throw new Error(`${where} está repetida.`);
 		if (c.name.trim() === '') throw new Error(`${where} está sem nome.`);
-		if (!isCategoryColor(c.color)) throw new Error(`${where} tem cor inválida "${c.color}".`);
 		if (!data.prompts.some((p) => p.category === c.id)) throw new Error(`${where} não tem nenhuma pergunta.`);
-		categories.push({ id: c.id, name: c.name, color: c.color });
+		categories.push({ id: c.id, name: c.name, theme: parseCategoryTheme(c.theme, where, usedThemes) });
 	}
 
 	const ids = new Set<string>();

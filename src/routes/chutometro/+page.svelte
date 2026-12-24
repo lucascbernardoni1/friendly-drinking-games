@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import Button from '#lib/components/Button.svelte';
 	import Card from '#lib/components/Card.svelte';
+	import CategoryCard from '#lib/components/CategoryCard.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import FinalScoreboard from '#lib/components/FinalScoreboard.svelte';
 	import GameHeader from '#lib/components/GameHeader.svelte';
@@ -180,18 +181,17 @@
 </GameHeader>
 
 {#snippet questionCard(v: ChutometroView)}
-	<Card>
-		<div class="meta">
-			<Chip color={v.question.categoryColor}>{v.question.categoryName}</Chip>
+	<CategoryCard theme={v.question.categoryTheme} name={v.question.categoryName}>
+		{#snippet chips()}
 			{#if v.question.asOf}
 				<Chip>atualizado em {formatAsOf(v.question.asOf)}</Chip>
 			{/if}
 			{#if v.restarted}
 				<Chip color="orange">Recomeçou do zero</Chip>
 			{/if}
-		</div>
+		{/snippet}
 		<h2 class="question">{v.question.text}</h2>
-	</Card>
+	</CategoryCard>
 {/snippet}
 
 {#snippet finalScore(entry: ScoreEntry)}
@@ -459,12 +459,6 @@
 	.unit {
 		font-size: var(--text-lg);
 		font-weight: 700;
-	}
-
-	.meta {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
 	}
 
 	.question {

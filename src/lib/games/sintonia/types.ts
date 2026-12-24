@@ -1,12 +1,9 @@
-import type { SurfaceColor } from '#lib/types.ts';
-
-/** Cores aceitas para categorias do Sintonia (sem branco nem laranja, que no tema significa erro). */
-export type SintoniaCategoryColor = Exclude<SurfaceColor, 'white' | 'orange'>;
+import type { CategoryTheme } from '#lib/categorias/temas.ts';
 
 export interface SintoniaCategory {
 	id: string;
 	name: string;
-	color: SintoniaCategoryColor;
+	theme: CategoryTheme;
 }
 
 export interface SintoniaSpectrum {
@@ -23,7 +20,7 @@ export interface SintoniaData {
 
 /** Forma que o TypeScript infere do JSON (strings abertas em vez de uniões). */
 export interface SintoniaRawData {
-	categories: { id: string; name: string; color: string }[];
+	categories: { id: string; name: string; theme: string }[];
 	spectra: SintoniaSpectrum[];
 }
 
@@ -115,7 +112,7 @@ export interface SintoniaSpectrumView {
 	left: string;
 	right: string;
 	categoryName: string;
-	categoryColor: SintoniaCategoryColor;
+	categoryTheme: CategoryTheme;
 }
 
 export interface SintoniaPlayerView extends SintoniaPlayer {

@@ -3,6 +3,7 @@
 	import { fly } from 'svelte/transition';
 	import Button from '#lib/components/Button.svelte';
 	import Card from '#lib/components/Card.svelte';
+	import CategoryCard from '#lib/components/CategoryCard.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import FinalScoreboard from '#lib/components/FinalScoreboard.svelte';
 	import GameHeader from '#lib/components/GameHeader.svelte';
@@ -117,20 +118,19 @@
 				{:else if game.question}
 					{@const question = game.question}
 					<section class="round">
-						<Card>
-							<div class="meta">
-								{#if game.category}
-									<Chip color={game.category.color}>{game.category.name}</Chip>
-								{/if}
-								{#if question.asOf}
-									<Chip>atualizado em {formatAsOf(question.asOf)}</Chip>
-								{/if}
-								{#if game.restarted}
-									<Chip color="orange">Recomeçou do zero</Chip>
-								{/if}
-							</div>
-							<h2 class="question">{question.question}</h2>
-						</Card>
+						{#if game.category}
+							<CategoryCard theme={game.category.theme} name={game.category.name}>
+								{#snippet chips()}
+									{#if question.asOf}
+										<Chip>atualizado em {formatAsOf(question.asOf)}</Chip>
+									{/if}
+									{#if game.restarted}
+										<Chip color="orange">Recomeçou do zero</Chip>
+									{/if}
+								{/snippet}
+								<h2 class="question">{question.question}</h2>
+							</CategoryCard>
+						{/if}
 
 						<Card color="blue">
 							{#if revealed}
@@ -231,12 +231,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-5);
-	}
-
-	.meta {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
 	}
 
 	.question {

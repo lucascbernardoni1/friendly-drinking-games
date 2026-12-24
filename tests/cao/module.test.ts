@@ -7,8 +7,8 @@ import { createSeededRng } from '#lib/utils/seeded.ts';
 
 const data: CaoData = {
 	categories: [
-		{ id: 'c1', name: 'Animais', color: 'lime' },
-		{ id: 'c2', name: 'Bizarro', color: 'pink' }
+		{ id: 'c1', name: 'Animais', theme: 'animais' },
+		{ id: 'c2', name: 'Bizarro', theme: 'bizarro' }
 	],
 	prompts: [
 		{

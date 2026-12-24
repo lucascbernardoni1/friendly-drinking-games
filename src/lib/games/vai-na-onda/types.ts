@@ -1,13 +1,10 @@
 import type { SePassouHistory } from '#lib/games/se-passou/draw.ts';
-import type { SurfaceColor } from '#lib/types.ts';
-
-/** Cores aceitas para categorias: sem branco, sem laranja (erro) e sem amarelo (o grupo "A onda"). */
-export type VaiNaOndaCategoryColor = Exclude<SurfaceColor, 'white' | 'orange' | 'yellow'>;
+import type { CategoryTheme } from '#lib/categorias/temas.ts';
 
 export interface VaiNaOndaCategory {
 	id: string;
 	name: string;
-	color: VaiNaOndaCategoryColor;
+	theme: CategoryTheme;
 }
 
 export interface VaiNaOndaPrompt {
@@ -25,7 +22,7 @@ export interface VaiNaOndaData {
 
 /** Forma que o TypeScript infere do JSON (cor ainda é string). */
 export interface VaiNaOndaRawData {
-	categories: { id: string; name: string; color: string }[];
+	categories: { id: string; name: string; theme: string }[];
 	prompts: VaiNaOndaPrompt[];
 }
 
@@ -121,7 +118,7 @@ export interface VaiNaOndaView {
 	prompt: {
 		text: string;
 		categoryName: string;
-		categoryColor: VaiNaOndaCategoryColor;
+		categoryTheme: CategoryTheme;
 	};
 	restarted: boolean;
 	/** `score` já com a rodada revelada. */

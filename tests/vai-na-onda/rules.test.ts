@@ -22,7 +22,7 @@ test('cleanAnswer: uma linha, sem espaço sobrando, até 40 letras', () => {
 });
 
 const raw = (patch: Partial<VaiNaOndaRawData> = {}): VaiNaOndaRawData => ({
-	categories: [{ id: 'comida', name: 'Comida', color: 'lime' }],
+	categories: [{ id: 'comida', name: 'Comida', theme: 'comida' }],
 	prompts: [
 		{ id: 'fruta-vermelha', category: 'comida', text: 'Uma fruta vermelha' },
 		{ id: 'sabor-de-pizza', category: 'comida', text: 'Um sabor de pizza' }
@@ -40,8 +40,8 @@ test('validateVaiNaOndaData: recusa o que o tipo não pega', () => {
 		['id repetido', raw({ prompts: [raw().prompts[0]!, { ...raw().prompts[1]!, id: 'fruta-vermelha' }] })],
 		['texto repetido', raw({ prompts: [raw().prompts[0]!, { ...raw().prompts[1]!, text: 'uma fruta vermelha!' }] })],
 		['categoria desconhecida', raw({ prompts: [{ ...raw().prompts[0]!, category: 'bichos' }] })],
-		['categoria sem pergunta', raw({ categories: [...raw().categories, { id: 'casa', name: 'Casa', color: 'tan' }] })],
-		['cor amarela', raw({ categories: [{ id: 'comida', name: 'Comida', color: 'yellow' }] })],
+		['categoria sem pergunta', raw({ categories: [...raw().categories, { id: 'casa', name: 'Casa', theme: 'casa' }] })],
+		['tema desconhecido', raw({ categories: [{ id: 'comida', name: 'Comida', theme: 'neon' }] })],
 		['id fora do kebab-case', raw({ prompts: [{ ...raw().prompts[0]!, id: 'Fruta Vermelha' }] })]
 	];
 	for (const [why, data] of bad) assert.throws(() => validateVaiNaOndaData(data), undefined, why);

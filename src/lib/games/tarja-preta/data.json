@@ -1,13 +1,13 @@
 {
 	"categories": [
-		{ "id": "filmes-series", "name": "Filmes e séries", "color": "blue" },
-		{ "id": "personagens", "name": "Personagens", "color": "yellow" },
-		{ "id": "comidas", "name": "Comidas e bebidas", "color": "lime" },
-		{ "id": "lugares", "name": "Lugares e monumentos", "color": "cyan" },
-		{ "id": "famosos", "name": "Personalidades", "color": "pink" },
-		{ "id": "musica", "name": "Música e artistas", "color": "lilac" },
-		{ "id": "esportes-jogos", "name": "Esportes e jogos", "color": "teal" },
-		{ "id": "cotidiano", "name": "Coisas e conceitos", "color": "tan" }
+		{ "id": "filmes-series", "name": "Filmes e séries", "theme": "cinema" },
+		{ "id": "personagens", "name": "Personagens", "theme": "personagens" },
+		{ "id": "comidas", "name": "Comidas e bebidas", "theme": "comida" },
+		{ "id": "lugares", "name": "Lugares e monumentos", "theme": "mapa" },
+		{ "id": "famosos", "name": "Personalidades", "theme": "famosos" },
+		{ "id": "musica", "name": "Música e artistas", "theme": "musica" },
+		{ "id": "esportes-jogos", "name": "Esportes e jogos", "theme": "esporte" },
+		{ "id": "cotidiano", "name": "Coisas e conceitos", "theme": "cotidiano" }
 	],
 	"items": [
 		{

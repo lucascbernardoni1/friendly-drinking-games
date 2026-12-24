@@ -8,8 +8,8 @@ import { createSeededRng } from '#lib/utils/seeded.ts';
 
 const data: VaiNaOndaData = {
 	categories: [
-		{ id: 'c1', name: 'Comida', color: 'lime' },
-		{ id: 'c2', name: 'Casa', color: 'tan' }
+		{ id: 'c1', name: 'Comida', theme: 'comida' },
+		{ id: 'c2', name: 'Casa', theme: 'casa' }
 	],
 	prompts: [0, 1, 2, 3, 4, 5].map((n) => ({ id: `p-${n}`, category: n % 2 ? 'c1' : 'c2', text: `Pergunta ${n}` }))
 };
