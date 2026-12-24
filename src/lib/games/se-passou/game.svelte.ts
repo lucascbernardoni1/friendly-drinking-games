@@ -1,6 +1,7 @@
 import type { Rng } from '#lib/utils/random.ts';
 import { drawQuestion, emptyHistory, type SePassouHistory } from './draw.ts';
-import { STARTING_LIVES, sePassouData } from './logic.ts';
+import { sePassouData } from './logic.ts';
+import { STARTING_LIVES } from './rules.ts';
 import {
 	HISTORY_KEY,
 	MATCH_KEY,

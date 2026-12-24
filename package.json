@@ -28,7 +28,7 @@
 		"bandeiras:processar": "node scripts/escudos/processar.ts bandeiras",
 		"pokemon:baixar": "node scripts/escudos/baixar.ts pokemon",
 		"pokemon:processar": "node scripts/escudos/processar.ts pokemon",
-		"sala:test": "node --test tests/sala/*.test.ts tests/chutometro/*.test.ts tests/impostor/*.test.ts tests/paleta/module.test.ts tests/sintonia/*.test.ts tests/cao/*.test.ts tests/meia-palavra/*.test.ts tests/quem-da-roda/*.test.ts tests/vai-na-onda/*.test.ts tests/relampago/*.test.ts tests/tarja-preta/*.test.ts tests/utils/*.test.ts",
+		"sala:test": "node --test tests/sala/*.test.ts tests/chutometro/*.test.ts tests/impostor/*.test.ts tests/paleta/module.test.ts tests/sintonia/*.test.ts tests/cao/*.test.ts tests/meia-palavra/*.test.ts tests/quem-da-roda/*.test.ts tests/vai-na-onda/*.test.ts tests/relampago/*.test.ts tests/tarja-preta/*.test.ts tests/se-passou/*.test.ts tests/utils/*.test.ts",
 		"server:dev": "wrangler dev -c server/wrangler.jsonc --ip 0.0.0.0",
 		"server:check": "tsc -p server/tsconfig.json",
 		"server:deploy": "wrangler deploy -c server/wrangler.jsonc",
