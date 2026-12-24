@@ -1,4 +1,5 @@
 import type { CategoryTheme } from '#lib/categorias/temas.ts';
+import type { SePassouHistory } from './draw.ts';
 
 /** Categoria das perguntas, exibida no card com o fundo do tema. */
 export interface SePassouCategory {
@@ -47,3 +48,72 @@ export interface SePassouPlayer {
  * setup → question (resposta escondida) → revealed (escolher quem perde) → result → question … → end
  */
 export type SePassouPhase = 'setup' | 'question' | 'revealed' | 'result' | 'end';
+
+export interface SePassouSalaPlayer {
+	/** Id do lugar na sala. */
+	id: string;
+	name: string;
+	lives: number;
+	/** Rodada em que saiu (vidas zeradas ou desistência), ou null enquanto está vivo. */
+	eliminatedRound: number | null;
+	/** Saiu da sala (ou foi tirado) no meio da partida. */
+	left: boolean;
+}
+
+/** question (resposta escondida) → revealed (anfitrião escolhe quem perde) → result → question … → end */
+export type SePassouSalaPhase = 'question' | 'revealed' | 'result' | 'end';
+
+/** Estado da partida no servidor. Tem de ser JSON puro (sem undefined): é salvo no storage da sala. */
+export interface SePassouSalaState {
+	phase: SePassouSalaPhase;
+	players: SePassouSalaPlayer[];
+	round: number;
+	/** Conta as perguntas mostradas (sobe ao pular e na próxima rodada). Toda ação traz o turn que viu. */
+	turn: number;
+	questionId: string;
+	/** Quem tocou em "Se passou!" nesta pergunta; null com a resposta ainda escondida. */
+	calledBy: string | null;
+	/** Quem perdeu a vida; em 'result', null quer dizer que o anfitrião não tirou de ninguém. */
+	loserId: string | null;
+	history: SePassouHistory;
+	/** O histórico de perguntas recomeçou nesta pergunta. */
+	restarted: boolean;
+}
+
+/** `turn` é o da pergunta que estava na tela: toque atrasado, de pergunta que já passou, é recusado. */
+export type SePassouSalaAction =
+	/** Qualquer jogador vivo: revela a resposta para todo mundo. */
+	| { type: 'call'; turn: number }
+	/** Daqui para baixo, só o anfitrião. */
+	| { type: 'skip'; turn: number }
+	| { type: 'lose'; playerId: string; turn: number }
+	/** Ninguém perde vida (ex.: toque sem querer). */
+	| { type: 'spare'; turn: number }
+	| { type: 'next'; turn: number };
+
+/** O Se passou não tem escolhas de partida. */
+export type SePassouSalaSettings = Record<string, never>;
+
+export interface SePassouQuestionView {
+	text: string;
+	unit?: string;
+	asOf?: string;
+	categoryName: string;
+	categoryTheme: CategoryTheme;
+}
+
+/** O que um celular vê da partida em sala. */
+export interface SePassouSalaView {
+	phase: SePassouSalaPhase;
+	round: number;
+	turn: number;
+	question: SePassouQuestionView;
+	/** null até alguém tocar em "Se passou!". */
+	answer: number | null;
+	calledBy: string | null;
+	loserId: string | null;
+	restarted: boolean;
+	players: SePassouSalaPlayer[];
+	/** Só para o anfitrião: histórico de perguntas a gravar no localStorage. */
+	history?: SePassouHistory;
+}
