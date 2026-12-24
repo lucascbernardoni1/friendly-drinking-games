@@ -1,4 +1,3 @@
-import { formatNumber } from '#lib/utils/format.ts';
 import rawData from './data.json';
 import type {
 	SePassouCategory,
@@ -7,9 +6,6 @@ import type {
 	SePassouQuestion,
 	SePassouRawData
 } from './types.ts';
-
-/** Vidas de cada jogador no começo da partida. */
-export const STARTING_LIVES = 3;
 
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -105,11 +101,3 @@ export function getCategory(id: string): SePassouCategory {
 	if (!category) throw new Error(`Se passou: categoria desconhecida "${id}".`);
 	return category;
 }
-
-/** Resposta pronta para exibir: "72 km/h", "384.400 km", "13,29 km", "1888". */
-export function formatAnswer(q: SePassouQuestion): string {
-	const value = formatNumber(q.answer);
-	return q.unit ? `${value} ${q.unit}` : value;
-}
-
-export { formatAsOf } from '#lib/utils/format.ts';

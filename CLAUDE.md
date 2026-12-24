@@ -24,7 +24,7 @@ npm run check    # svelte-check (tipos + diagnósticos Svelte)
 npm run build    # gera build/
 npm run preview  # serve build/ localmente
 
-npm run sala:test     # testes da sala e dos módulos do Chutômetro, do Impostor, do Paleta, do Sintonia, do Caô, do Meia palavra, do Quem da roda?, do Vai na onda, do Relâmpago e do Tarja preta (node --test)
+npm run sala:test     # testes da sala e dos módulos do Chutômetro, do Impostor, do Paleta, do Sintonia, do Caô, do Meia palavra, do Quem da roda?, do Vai na onda, do Relâmpago, do Tarja preta e do Se passou (node --test)
 npm run server:dev    # servidor de salas local (wrangler dev, porta 8787, aceita a rede de casa)
 npm run server:check  # tipos do servidor (tsc com server/tsconfig.json)
 npm run server:types  # regenera server/worker-configuration.d.ts depois de mudar wrangler.jsonc
@@ -183,6 +183,18 @@ src/
         ImpostorLocal.svelte  # modo de passar o celular
         ImpostorSala.svelte   # modo sala
         WordPair.svelte, PickList.svelte, CustomPairForm.svelte  # peças dos dois modos
+      se-passou/              # dois modos: um celular só e sala (chutes falados; qualquer vivo toca em "Se passou!" e
+                              #   o anfitrião escolhe quem perde a vida, ou ninguém)
+        types.ts              # perguntas, estado do modo local e estado/ações/visão do modo sala
+        data.json             # perguntas por categoria (o Chutômetro usa as mesmas)
+        draw.ts               # sorteio em rodízio de categorias, com histórico
+        rules.ts              # vidas, resposta formatada e placar da sala (sem JSON)
+        logic.ts              # validação em build do data.json
+        storage.ts            # histórico (localStorage) e partida local (sessionStorage)
+        game.svelte.ts        # classe SePassouGame do modo local (runes)
+        module.ts             # createSePassouModule(data): GameModule do modo sala
+        SePassouLocal.svelte  # modo de um celular só
+        SePassouSala.svelte   # modo sala
       sintonia/               # jogo de sala: guia vê alvo num espectro e escreve a dica, resto chuta na barra
         types.ts              # categorias, espectros, estado, ações e visão
         data.json             # espectros por categoria
@@ -245,6 +257,7 @@ src/
     novidades/+page.svelte    # novidades do site (patch notes), por dia
     quiz/+page.svelte         # página do Quiz
     paleta/+page.svelte       # página do Paleta: monta PaletaSala ou PaletaSolo
+    se-passou/+page.svelte    # página do Se passou: monta SePassouSala ou SePassouLocal
     chutometro/+page.svelte   # página do Chutômetro (sala no servidor)
     impostor/+page.svelte     # página do Impostor: monta ImpostorSala ou ImpostorLocal
     sintonia/+page.svelte     # página do Sintonia (sala no servidor)
@@ -265,7 +278,7 @@ static/
   .nojekyll                   # GitHub Pages não processa com Jekyll
 tests/previews/               # roteiros das prévias e conteúdo conferido contra cada data.json (node --test)
 tests/sala/, tests/chutometro/, tests/impostor/, tests/sintonia/, tests/cao/, tests/meia-palavra/, tests/quem-da-roda/,
-tests/vai-na-onda/, tests/relampago/, tests/tarja-preta/  # sala e módulos de jogo (npm run sala:test, com tests/utils/
+tests/vai-na-onda/, tests/relampago/, tests/tarja-preta/, tests/se-passou/  # sala e módulos de jogo (npm run sala:test, com tests/utils/
                               #   e tests/paleta/module.test.ts)
 .github/workflows/deploy.yml  # servidor (Cloudflare) e depois site (Pages) a cada push na main
 ```
