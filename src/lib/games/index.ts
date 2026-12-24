@@ -83,7 +83,7 @@ export const games = [
 	{
 		id: 'impostor',
 		name: 'Impostor',
-		description: 'Todo mundo tem a mesma palavra. Menos um, que nem sabe disso.',
+		description: 'Todo mundo tem a mesma palavra. Menos um: o impostor.',
 		icon: impostorIcon,
 		color: 'yellow',
 		minPlayers: 3,

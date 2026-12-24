@@ -24,10 +24,10 @@ const ctx = (seed = 7) => ({ rng: createSeededRng(seed), now: 0 });
 const host = (id: string): Viewer => ({ id, isHost: true });
 const guest = (id: string): Viewer => ({ id, isHost: false });
 
-function start(ids: string[], outId: string | null = null, carry?: ImpostorSalaCarry, seed = 7): ImpostorSalaState {
+function start(ids: string[], outId: string | null = null, carry?: ImpostorSalaCarry, seed = 7, impostorKnows = false): ImpostorSalaState {
 	return mod.start(
 		ids.map((id) => ({ id, name: id.toUpperCase() })),
-		{ outId },
+		{ outId, impostorKnows },
 		{ ...ctx(seed), carry }
 	);
 }
@@ -50,7 +50,7 @@ const refused = (s: ImpostorSalaState, by: Viewer, move: Move) =>
 const withImpostor = (s: ImpostorSalaState, id: string): ImpostorSalaState => ({ ...s, impostorId: id });
 
 const keyOf = (s: ImpostorSalaState) => {
-	assert.ok(s.pair);
+	assert.ok(s.pair?.fake);
 	return pairKey(s.pair.real, s.pair.fake);
 };
 
@@ -90,7 +90,7 @@ test('view: impostor e outro jogador recebem as mesmas chaves e só a palavra mu
 
 test('view: antes da revelação ninguém recebe par, impostor nem votos', () => {
 	const s = start(['a', 'b', 'c']);
-	assert.ok(s.pair);
+	assert.ok(s.pair?.fake);
 	for (const id of ['a', 'b', 'c']) {
 		const v = mod.view(s, guest(id));
 		assert.equal(v.pair, null);
@@ -123,9 +123,11 @@ test('carry: rodada e turn sobem e par não repete até o baralho acabar', () =>
 });
 
 test('parseSettings', () => {
-	assert.deepEqual(mod.parseSettings(undefined), { outId: null });
-	assert.deepEqual(mod.parseSettings({ outId: 'a' }), { outId: 'a' });
-	assert.deepEqual(mod.parseSettings({ outId: null }), { outId: null });
+	assert.deepEqual(mod.defaultSettings(), { outId: null, impostorKnows: false });
+	assert.deepEqual(mod.parseSettings(undefined), { outId: null, impostorKnows: false });
+	assert.deepEqual(mod.parseSettings({ outId: 'a' }), { outId: 'a', impostorKnows: false });
+	assert.deepEqual(mod.parseSettings({ outId: null, impostorKnows: true }), { outId: null, impostorKnows: true });
+	assert.equal(mod.parseSettings({ outId: null, impostorKnows: 'sim' }), null);
 	assert.equal(mod.parseSettings({ outId: 3 }), null);
 	assert.equal(mod.parseSettings({ outId: 'a', x: 1 }), null);
 	assert.equal(mod.parseSettings('x'), null);
@@ -293,7 +295,7 @@ test('start com alguém de fora: escolhendo, par só pra essa pessoa', () => {
 	const s = choosing();
 	assert.equal(s.phase, 'choosing');
 	assert.equal(s.outId, 'd');
-	assert.ok(s.pair);
+	assert.ok(s.pair?.fake);
 	assert.equal(s.impostorId, null);
 	assert.equal(s.used.length, 1);
 	const vd = mod.view(s, guest('d'));
@@ -406,4 +408,67 @@ test('deal recusado com menos de 3 recebendo palavra', () => {
 
 test('finish em escolhendo cancela', () => {
 	assert.equal(mod.finish(choosing()).phase, 'cancelled');
+});
+
+// Impostor sabe que é o impostor
+
+const knowing = (ids: string[], outId: string | null = null, carry?: ImpostorSalaCarry) =>
+	start(ids, outId, carry, 7, true);
+
+test('impostor sabe: só ele recebe o aviso, e sem palavra', () => {
+	const s = withImpostor(knowing(['a', 'b', 'c']), 'b');
+	assert.ok(s.pair);
+	const vb = mod.view(s, guest('b'));
+	assert.equal(vb.isImpostor, true);
+	assert.equal(vb.impostorKnows, true);
+	assert.equal(vb.myWord, null);
+	for (const id of ['a', 'c']) {
+		const v = mod.view(s, guest(id));
+		assert.equal(v.isImpostor, false);
+		assert.equal(v.impostorKnows, true);
+		assert.equal(v.impostorId, null);
+		assert.equal(v.myWord, s.pair.real);
+	}
+	assert.equal(mod.view(s, guest('z')).isImpostor, false);
+});
+
+test('impostor sabe: a palavra não chega ao celular dele antes da revelação', () => {
+	let s = withImpostor(knowing(['a', 'b', 'c']), 'b');
+	assert.ok(s.pair);
+	const real = s.pair.real;
+	assert.ok(!JSON.stringify(mod.view(s, guest('b'))).includes(real));
+	s = act(s, host('a'), { type: 'open-vote' });
+	assert.ok(!JSON.stringify(mod.view(s, guest('b'))).includes(real));
+	s = act(s, host('a'), { type: 'reveal' });
+	assert.deepEqual(mod.view(s, guest('b')).pair, { real, fake: null });
+});
+
+test('opção desligada: a visão do impostor não diz que é ele', () => {
+	const v = mod.view(talking(['a', 'b', 'c'], 'b'), guest('b'));
+	assert.equal(v.isImpostor, false);
+	assert.equal(v.impostorKnows, false);
+	assert.ok(v.myWord);
+});
+
+test('impostor sabe, com alguém de fora: uma palavra só, sorteada ou escrita', () => {
+	const s = knowing(['a', 'b', 'c', 'd'], 'd');
+	assert.equal(mod.view(s, guest('d')).pair?.fake, null);
+	assert.equal(act(s, guest('d'), { type: 'draw' }).pair?.fake, null);
+	const t = act(s, guest('d'), { type: 'deal', custom: { real: ' Messi ', fake: null }, impostor: 'b' });
+	assert.deepEqual(t.pair, { real: 'Messi', fake: null });
+	assert.equal(mod.view(t, guest('b')).isImpostor, true);
+	assert.equal(mod.view(t, guest('b')).myWord, null);
+	assert.equal(mod.view(t, guest('a')).myWord, 'Messi');
+	refused(s, guest('d'), { type: 'deal', custom: { real: ' ', fake: null }, impostor: null });
+	refused(s, guest('d'), { type: 'deal', custom: { real: 'Messi', fake: 'CR7' }, impostor: null });
+	refused(choosing(), guest('d'), { type: 'deal', custom: { real: 'Messi', fake: null }, impostor: null });
+	assert.ok(mod.parseAction({ type: 'deal', turn: 1, custom: { real: 'A', fake: null }, impostor: null }));
+});
+
+test('impostor sabe: cada palavra consome o par inteiro do baralho', () => {
+	const ids = ['a', 'b', 'c'];
+	const r1 = knowing(ids);
+	const r2 = knowing(ids, null, mod.carry(r1));
+	const r3 = start(ids, null, mod.carry(r2));
+	assert.deepEqual([...r3.used].sort(), [...fixtureKeys].sort());
 });

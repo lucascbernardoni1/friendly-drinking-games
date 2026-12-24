@@ -31,6 +31,8 @@ export class ImpostorGame {
 	round = $state(0);
 	/** Quem fica de fora nesta rodada (sabe as palavras). Volta na rodada seguinte. */
 	outName = $state<string | null>(null);
+	/** O impostor é avisado e joga sem palavra. Escolhido no lobby; fica para as próximas rodadas. */
+	impostorKnows = $state(false);
 	/** Par mostrado à pessoa de fora (sorteado ou escrito por ela). */
 	pair = $state.raw<OrientedPair | null>(null);
 	deal = $state.raw<Deal | null>(null);
@@ -66,9 +68,13 @@ export class ImpostorGame {
 		this.#go('lobby');
 	}
 
+	setImpostorKnows(knows: boolean) {
+		if (this.phase === 'lobby') this.impostorKnows = knows;
+	}
+
 	startRound() {
 		if (!this.#ready('lobby')) return;
-		this.#startDeal({ players: this.players, ...orientPair(this.#draw(), this.#rng) });
+		this.#startDeal({ players: this.players, ...this.#drawPair() });
 	}
 
 	chooseOut() {
@@ -84,13 +90,13 @@ export class ImpostorGame {
 	/** A pessoa de fora pegou o celular: mostra um par sorteado. */
 	showPair() {
 		if (!this.#ready('pass-out')) return;
-		this.pair = orientPair(this.#draw(), this.#rng);
+		this.pair = this.#drawPair();
 		this.#go('preview');
 	}
 
 	/** Troca o par mostrado. O anterior fica consumido: a pessoa de fora já o viu. */
 	nextPair() {
-		if (this.phase === 'preview') this.pair = orientPair(this.#draw(), this.#rng);
+		if (this.phase === 'preview') this.pair = this.#drawPair();
 	}
 
 	acceptPair() {
@@ -104,10 +110,10 @@ export class ImpostorGame {
 	}
 
 	/** Par escrito pela pessoa de fora. Devolve false (e não muda nada) se for inválido. */
-	submitCustom(real: string, fake: string): boolean {
+	submitCustom(real: string, fake: string | null): boolean {
 		if (!this.#ready('custom')) return false;
 		const pair = cleanCustomPair(real, fake);
-		if (!pair) return false;
+		if (!pair || (pair.fake === null) !== this.impostorKnows) return false;
 		this.pair = pair;
 		this.selectedImpostor = null;
 		this.#go('pick-impostor');
@@ -190,6 +196,12 @@ export class ImpostorGame {
 	/** Na fase pedida e longe o bastante da última troca de tela. */
 	#ready(phase: ImpostorPhase): boolean {
 		return this.phase === phase && this.#settled();
+	}
+
+	/** Se o impostor sabe, fica só a palavra da galera. */
+	#drawPair(): OrientedPair {
+		const pair = orientPair(this.#draw(), this.#rng);
+		return this.impostorKnows ? { ...pair, fake: null } : pair;
 	}
 
 	#draw(): ImpostorPair {

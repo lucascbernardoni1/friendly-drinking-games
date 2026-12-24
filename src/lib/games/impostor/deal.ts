@@ -26,15 +26,17 @@ export function pairKey(a: string, b: string): string {
 		.join('\u0000');
 }
 
-/** Par escrito à mão: sem espaços nas pontas, não vazio, dentro do limite e com palavras diferentes. */
-export function cleanCustomPair(real: string, fake: string): OrientedPair | null {
-	const pair = { real: real.trim(), fake: fake.trim() };
+/**
+ * Par escrito à mão: sem espaços nas pontas, não vazio, dentro do limite e com palavras diferentes.
+ * Com `fake` null (o impostor sabe), vale só a palavra da galera.
+ */
+export function cleanCustomPair(real: string, fake: string | null): OrientedPair | null {
+	const pair = { real: real.trim(), fake: fake === null ? null : fake.trim() };
 	const valid =
 		pair.real !== '' &&
-		pair.fake !== '' &&
 		pair.real.length <= MAX_WORD_LENGTH &&
-		pair.fake.length <= MAX_WORD_LENGTH &&
-		!sameWord(pair.real, pair.fake);
+		(pair.fake === null ||
+			(pair.fake !== '' && pair.fake.length <= MAX_WORD_LENGTH && !sameWord(pair.real, pair.fake)));
 	return valid ? pair : null;
 }
 
@@ -68,7 +70,8 @@ export interface DealInput {
 	/** Só quem recebe palavra (sem quem ficou de fora), na ordem de passar o celular. */
 	players: readonly string[];
 	real: string;
-	fake: string;
+	/** null = o impostor sabe que é o impostor e fica sem palavra. */
+	fake: string | null;
 	/** Escolhido pela pessoa de fora. Sem ele, sorteia. */
 	impostor?: string;
 }
@@ -78,7 +81,7 @@ export function dealRound(input: DealInput, rng: Rng = Math.random): Deal {
 	if (players.length < MIN_RECEIVERS) {
 		throw new Error(`Impostor: precisa de pelo menos ${MIN_RECEIVERS} pessoas recebendo palavra.`);
 	}
-	if (sameWord(real, fake)) throw new Error('Impostor: as duas palavras do par são iguais.');
+	if (fake !== null && sameWord(real, fake)) throw new Error('Impostor: as duas palavras do par são iguais.');
 	if (input.impostor !== undefined && !players.includes(input.impostor)) {
 		throw new Error(`Impostor: "${input.impostor}" não está entre quem recebe palavra.`);
 	}

@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import Button from '#lib/components/Button.svelte';
 	import Card from '#lib/components/Card.svelte';
+	import CheckField from '#lib/components/CheckField.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import FinalScoreboard from '#lib/components/FinalScoreboard.svelte';
 	import GameHeader from '#lib/components/GameHeader.svelte';
@@ -18,7 +19,6 @@
 	import type { ScoreEntry } from '#lib/types.ts';
 	import { screenIn, screenOut, settleTaps } from '#lib/utils/motion.ts';
 	import { getMode } from './catalog.ts';
-	import CheckField from './CheckField.svelte';
 	import Countdown from './Countdown.svelte';
 	import { bestAndWorst, type Highlight } from './highlights.ts';
 	import Highlights from './Highlights.svelte';

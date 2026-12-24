@@ -13,10 +13,12 @@
 		<dt class="label">Palavra da galera</dt>
 		<dd class="word">{pair.real}</dd>
 	</div>
-	<div class="word-row">
-		<dt class="label">Palavra do impostor</dt>
-		<dd class="word">{pair.fake}</dd>
-	</div>
+	{#if pair.fake !== null}
+		<div class="word-row">
+			<dt class="label">Palavra do impostor</dt>
+			<dd class="word">{pair.fake}</dd>
+		</div>
+	{/if}
 </dl>
 
 <style>

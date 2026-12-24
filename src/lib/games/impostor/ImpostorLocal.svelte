@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import Button from '#lib/components/Button.svelte';
 	import Card from '#lib/components/Card.svelte';
+	import CheckField from '#lib/components/CheckField.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import GameHeader from '#lib/components/GameHeader.svelte';
 	import PassDevice from '#lib/components/PassDevice.svelte';
@@ -76,11 +77,17 @@
 					<Card color={info.color} padding="xl">
 						<div class="centered">
 							<h2 class="title">Rodada {game.round}</h2>
-							<p class="lead">Todo mundo recebe a mesma palavra. Menos um, que nem sabe.</p>
+							<p class="lead">Todo mundo recebe a mesma palavra. Menos um, {game.impostorKnows ? 'que tem que blefar' : 'que nem sabe'}.</p>
 						</div>
 						<Button block variant="white" onclick={() => game.startRound()}>Começar</Button>
 					</Card>
 					<div class="actions">
+						<CheckField
+							checked={game.impostorKnows}
+							label="Impostor sabe que é o impostor"
+							hint="Ele não recebe palavra e tem que blefar."
+							onchange={(knows) => game.setImpostorKnows(knows)}
+						/>
 						<Button
 							block
 							variant="white"
@@ -124,25 +131,25 @@
 				<section class="flow">
 					<Card color={info.color} padding="xl">
 						<div class="centered">
-							<h2 class="title">Esse par serve?</h2>
-							<p>Só você tá vendo. Se for ruim, troque.</p>
+							<h2 class="title">{game.impostorKnows ? 'Essa palavra serve?' : 'Esse par serve?'}</h2>
+							<p>Só você tá vendo. {game.impostorKnows ? 'Se for ruim, troque. O impostor fica sem palavra.' : 'Se for ruim, troque.'}</p>
 						</div>
 						<WordPair pair={game.pair} />
 					</Card>
 					<div class="actions">
-						<Button block onclick={() => game.acceptPair()}>Usar esse par</Button>
-						<Button block variant="white" onclick={() => game.nextPair()}>Outro par</Button>
-						<Button block variant="white" onclick={() => game.writeOwn()}>Escrever o meu</Button>
+						<Button block onclick={() => game.acceptPair()}>{game.impostorKnows ? 'Usar essa palavra' : 'Usar esse par'}</Button>
+						<Button block variant="white" onclick={() => game.nextPair()}>{game.impostorKnows ? 'Outra palavra' : 'Outro par'}</Button>
+						<Button block variant="white" onclick={() => game.writeOwn()}>{game.impostorKnows ? 'Escrever a minha' : 'Escrever o meu'}</Button>
 						<Button block variant="white" onclick={() => game.cancelOut()}>Cancelar</Button>
 					</div>
 				</section>
 			{:else if game.phase === 'custom'}
 				<section class="flow">
 					<div class="intro">
-						<h2 class="title">Escreva o par</h2>
-						<p class="soft">Parecidas, mas não iguais. Tipo Messi e CR7.</p>
+						<h2 class="title">{game.impostorKnows ? 'Escreva a palavra' : 'Escreva o par'}</h2>
+						<p class="soft">{game.impostorKnows ? 'O impostor não vai ver.' : 'Parecidas, mas não iguais. Tipo Messi e CR7.'}</p>
 					</div>
-					<CustomPairForm onsubmit={(pair) => game.submitCustom(pair.real, pair.fake)} />
+					<CustomPairForm single={game.impostorKnows} onsubmit={(pair) => game.submitCustom(pair.real, pair.fake)} />
 					<Button block variant="white" onclick={() => game.cancelOut()}>Cancelar</Button>
 				</section>
 			{:else if game.phase === 'pick-impostor'}
@@ -179,12 +186,20 @@
 					oncontinue={() => game.showWord()}
 				/>
 			{:else if game.phase === 'word' && game.hand}
-				<!-- Igual para todo mundo: só a palavra muda. Nada que diga se é a real ou a falsa. -->
+				<!-- Só a palavra muda. O impostor só é avisado com a opção ligada (palavra null). -->
 				<section class="full">
 					<Card padding="xl">
 						<div class="centered grow">
-							<p class="label">Sua palavra</p>
-							<p class="big">{game.hand.word}</p>
+							{#if game.hand.word === null}
+								<p class="big">Você é o impostor</p>
+								<p class="lead">Descubra a palavra sem se entregar.</p>
+							{:else}
+								<p class="label">Sua palavra</p>
+								<p class="big">{game.hand.word}</p>
+								{#if game.impostorKnows}
+									<Chip>Nessa rodada, o impostor sabe</Chip>
+								{/if}
+							{/if}
 							<p class="hint">Guarde pra você. Nada de cara de susto.</p>
 						</div>
 						<Button block onclick={() => game.hideWord()}>Já vi, esconder</Button>
@@ -197,6 +212,9 @@
 							<h2 class="title">Todo mundo viu!</h2>
 							<p class="lead"><strong>{game.deal.starter}</strong> começa perguntando.</p>
 							<p>Perguntem, desconfiem e, quando a galera topar: 1, 2, 3 e já!</p>
+							{#if game.impostorKnows}
+								<Chip>Nessa rodada, o impostor sabe</Chip>
+							{/if}
 							{#if game.outName}
 								<Chip>{game.outName} tá de fora nessa</Chip>
 							{/if}

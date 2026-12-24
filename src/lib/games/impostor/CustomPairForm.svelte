@@ -4,20 +4,22 @@
 	import type { OrientedPair } from './types.ts';
 
 	interface Props {
+		/** O impostor sabe que é o impostor: só a palavra da galera. */
+		single: boolean;
 		/** Só chamado com um par válido (cleanCustomPair). */
 		onsubmit: (pair: OrientedPair) => void;
 	}
 
-	let { onsubmit }: Props = $props();
+	let { single, onsubmit }: Props = $props();
 
 	let realDraft = $state('');
 	let fakeDraft = $state('');
-	const draftsFilled = $derived(realDraft.trim() !== '' && fakeDraft.trim() !== '');
-	const draftsSame = $derived(draftsFilled && sameWord(realDraft, fakeDraft));
+	const draftsFilled = $derived(realDraft.trim() !== '' && (single || fakeDraft.trim() !== ''));
+	const draftsSame = $derived(!single && draftsFilled && sameWord(realDraft, fakeDraft));
 
 	function submit(event: SubmitEvent) {
 		event.preventDefault();
-		const pair = cleanCustomPair(realDraft, fakeDraft);
+		const pair = cleanCustomPair(realDraft, single ? null : fakeDraft);
 		if (pair) onsubmit(pair);
 	}
 </script>
@@ -27,10 +29,12 @@
 		<span class="label">Palavra da galera</span>
 		<input type="text" bind:value={realDraft} maxlength={MAX_WORD_LENGTH} autocomplete="off" />
 	</label>
-	<label class="field">
-		<span class="label">Palavra do impostor</span>
-		<input type="text" bind:value={fakeDraft} maxlength={MAX_WORD_LENGTH} autocomplete="off" />
-	</label>
+	{#if !single}
+		<label class="field">
+			<span class="label">Palavra do impostor</span>
+			<input type="text" bind:value={fakeDraft} maxlength={MAX_WORD_LENGTH} autocomplete="off" />
+		</label>
+	{/if}
 	{#if draftsSame}
 		<p class="soft" role="status">As duas palavras estão iguais.</p>
 	{/if}

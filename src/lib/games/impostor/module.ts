@@ -25,7 +25,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-const isIdOrNull = (value: unknown): value is string | null => value === null || typeof value === 'string';
+const isStringOrNull = (value: unknown): value is string | null => value === null || typeof value === 'string';
 
 export function createImpostorModule(data: ImpostorData): ImpostorModule {
 	if (data.pairs.length === 0) throw new Error('Impostor: nenhum par para sortear.');
@@ -46,10 +46,11 @@ export function createImpostorModule(data: ImpostorData): ImpostorModule {
 	const revealed = (s: ImpostorSalaState): ImpostorSalaState => ({ ...s, phase: 'reveal', turn: s.turn + 1 });
 	const cancelled = (s: ImpostorSalaState): ImpostorSalaState => ({ ...s, phase: 'cancelled', turn: s.turn + 1 });
 
-	/** Sorteia o próximo par, já orientado, e marca como usado. */
+	/** Sorteia o próximo par, já orientado, e marca como usado. Se o impostor sabe, fica só a palavra da galera. */
 	function withPair(s: ImpostorSalaState, rng: Rng): ImpostorSalaState {
 		const drawn = drawPair(data.pairs, s.used, rng);
-		return { ...s, pair: orientPair(drawn.pair, rng), used: drawn.used };
+		const pair = orientPair(drawn.pair, rng);
+		return { ...s, pair: s.impostorKnows ? { ...pair, fake: null } : pair, used: drawn.used };
 	}
 
 	return {
@@ -57,13 +58,14 @@ export function createImpostorModule(data: ImpostorData): ImpostorModule {
 		minPlayers: 3,
 		maxPlayers: 12,
 
-		defaultSettings: () => ({ outId: null }),
+		defaultSettings: () => ({ outId: null, impostorKnows: false }),
 
 		parseSettings(raw) {
-			if (raw === undefined) return { outId: null };
-			if (!isRecord(raw) || Object.keys(raw).some((k) => k !== 'outId')) return null;
+			if (raw === undefined) return { outId: null, impostorKnows: false };
+			if (!isRecord(raw) || Object.keys(raw).some((k) => k !== 'outId' && k !== 'impostorKnows')) return null;
 			const outId = raw.outId ?? null;
-			return isIdOrNull(outId) ? { outId } : null;
+			const impostorKnows = raw.impostorKnows ?? false;
+			return isStringOrNull(outId) && typeof impostorKnows === 'boolean' ? { outId, impostorKnows } : null;
 		},
 
 		// O Impostor não recebe carry do celular: o que passa entre rodadas fica no servidor.
@@ -81,10 +83,10 @@ export function createImpostorModule(data: ImpostorData): ImpostorModule {
 				case 'vote':
 					return typeof raw.target === 'string' ? { type: 'vote', turn, target: raw.target } : null;
 				case 'deal': {
-					if (!isIdOrNull(raw.impostor)) return null;
+					if (!isStringOrNull(raw.impostor)) return null;
 					const custom = raw.custom;
 					if (custom === null) return { type: 'deal', turn, custom: null, impostor: raw.impostor };
-					if (!isRecord(custom) || typeof custom.real !== 'string' || typeof custom.fake !== 'string') {
+					if (!isRecord(custom) || typeof custom.real !== 'string' || !isStringOrNull(custom.fake)) {
 						return null;
 					}
 					return { type: 'deal', turn, custom: { real: custom.real, fake: custom.fake }, impostor: raw.impostor };
@@ -108,6 +110,7 @@ export function createImpostorModule(data: ImpostorData): ImpostorModule {
 				turn: (ctx.carry?.turn ?? 0) + 1,
 				players: players.map((p) => ({ id: p.id, name: p.name, left: false })),
 				outId,
+				impostorKnows: settings.impostorKnows,
 				pair: null,
 				impostorId: null,
 				starterId: null,
@@ -133,7 +136,8 @@ export function createImpostorModule(data: ImpostorData): ImpostorModule {
 						return refuse('só quem está de fora, escolhendo');
 					}
 					const pair = action.custom ? cleanCustomPair(action.custom.real, action.custom.fake) : s.pair;
-					if (!pair) return refuse('par inválido');
+					// Com o impostor sabendo, uma palavra só; sem isso, sempre duas.
+					if (!pair || (pair.fake === null) !== s.impostorKnows) return refuse('par inválido');
 					const players = receivers(s);
 					if (players.length < MIN_RECEIVERS) return refuse('pouca gente recebendo palavra');
 					if (action.impostor !== null && !players.includes(action.impostor)) return refuse('impostor fora da rodada');
@@ -204,6 +208,8 @@ export function createImpostorModule(data: ImpostorData): ImpostorModule {
 				turn: s.turn,
 				players: s.players.map((p) => ({ ...p, out: p.id === s.outId, voted: Object.hasOwn(s.votes, p.id) })),
 				role,
+				impostorKnows: s.impostorKnows,
+				isImpostor: s.impostorKnows && role === 'player' && viewer.id === s.impostorId,
 				starterId: s.starterId,
 				myWord: role === 'player' && dealt && s.pair ? (viewer.id === s.impostorId ? s.pair.fake : s.pair.real) : null,
 				myVote: s.votes[viewer.id] ?? null,

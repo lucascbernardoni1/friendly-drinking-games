@@ -1,7 +1,7 @@
 // Mensagens trocadas entre o site e o servidor de salas. Site e servidor têm deploys separados:
 // qualquer mudança incompatível aqui (ou no formato do estado salvo da sala) sobe PROTOCOL_VERSION.
 
-export const PROTOCOL_VERSION = 5;
+export const PROTOCOL_VERSION = 6;
 /** Nome da "party" no PartyServer: o Worker atende em /parties/sala/<CÓDIGO>. */
 export const ROOM_PARTY = 'sala';
 export const MAX_MEMBERS = 12;

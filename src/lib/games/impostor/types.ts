@@ -10,16 +10,20 @@ export interface ImpostorData {
 	pairs: ImpostorPair[];
 }
 
-/** Par já decidido para a rodada: a galera recebe `real`, o impostor recebe `fake`. */
+/**
+ * Par já decidido para a rodada: a galera recebe `real`, o impostor recebe `fake`.
+ * `fake` é null quando o impostor sabe que é o impostor: ele joga sem palavra.
+ */
 export interface OrientedPair {
 	real: string;
-	fake: string;
+	fake: string | null;
 }
 
 /** A palavra que um jogador vê na distribuição. */
 export interface Hand {
 	name: string;
-	word: string;
+	/** null = é o impostor e sabe disso. */
+	word: string | null;
 }
 
 /** Resultado do sorteio de uma rodada. */
@@ -67,6 +71,8 @@ export interface ImpostorSalaState {
 	players: ImpostorSalaPlayer[];
 	/** Quem fica de fora: escolhe o par, não recebe palavra, não vota. */
 	outId: string | null;
+	/** O impostor é avisado e joga sem palavra (`pair.fake` null). */
+	impostorKnows: boolean;
 	/** Par da rodada; em 'choosing', o par mostrado a quem está de fora. */
 	pair: OrientedPair | null;
 	impostorId: string | null;
@@ -79,6 +85,7 @@ export interface ImpostorSalaState {
 
 export interface ImpostorSalaSettings {
 	outId: string | null;
+	impostorKnows: boolean;
 }
 
 /** O que passa de uma rodada para a próxima na mesma sala. */
@@ -96,7 +103,7 @@ export type ImpostorSalaAction =
 	| { type: 'vote'; turn: number; target: string }
 	| { type: 'reveal'; turn: number };
 
-/** 'player' vale para o impostor e para os outros: nada na visão diz quem é o impostor. */
+/** 'player' vale para o impostor e para os outros; só `isImpostor` avisa o impostor, com a opção ligada. */
 export type ImpostorSalaRole = 'out' | 'player' | 'watching';
 
 /** O que um celular vê da rodada. */
@@ -106,6 +113,10 @@ export interface ImpostorSalaView {
 	turn: number;
 	players: (ImpostorSalaPlayer & { out: boolean; voted: boolean })[];
 	role: ImpostorSalaRole;
+	/** Opção da rodada, visível para todos. */
+	impostorKnows: boolean;
+	/** Só true no celular do próprio impostor e com `impostorKnows`. */
+	isImpostor: boolean;
 	starterId: string | null;
 	myWord: string | null;
 	myVote: string | null;

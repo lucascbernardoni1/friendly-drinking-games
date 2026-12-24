@@ -97,6 +97,7 @@ src/
       ColorSlider.svelte      # barra deslizante acessível (cores e rodadas do Paleta)
       TimerBar.svelte         # barra de tempo com os segundos (Paleta, Meia palavra, Vai na onda e Relâmpago)
       OptionPicker.svelte     # escolha em botões (rodadas, voltas, tempo do Meia palavra, Vai na onda e Tarja preta)
+      CheckField.svelte       # liga e desliga com cara de card (Paleta e Impostor)
       Lives.svelte            # vidas em copinhos (assets/shot.webp), apagados quando perdidas; ou copinho + número no placar
     utils/
       random.ts               # shuffle, randomInt, tipo Rng
@@ -146,8 +147,8 @@ src/
         game.svelte.ts        # classe PaletaGame do modo sozinho (runes)
         PaletaSala.svelte     # modo sala
         PaletaSolo.svelte     # modo sozinho
-        ModePicker, PickerField, CheckField, SettingsSummary, Countdown, MemorizeScreen, PaintScreen,
-        ResultPair, PositionCard, RoundRow, RoundDialog, Mural (.svelte)  # peças de tela (CheckField, PositionCard,
+        ModePicker, PickerField, SettingsSummary, Countdown, MemorizeScreen, PaintScreen,
+        ResultPair, PositionCard, RoundRow, RoundDialog, Mural (.svelte)  # peças de tela (PositionCard,
                               #   Mural e SettingsSummary só na sala)
         swatches.ts           # SwatchProps, desenho de cada modo (SWATCHES) e pré-carga das figuras (só do site)
         ClassicSwatch.svelte  # desenho da cor do modo clássico
@@ -170,6 +171,7 @@ src/
         Regua.svelte          # régua da revelação
       impostor/               # dois modos: um celular só (passando) e sala (cada um no seu, votação no app)
         types.ts              # pares, estado do modo local e estado/ações/visão do modo sala
+                              #   impostorKnows (opção da rodada): o impostor é avisado e joga sem palavra (fake null)
         deal.ts               # sorteio puro: par, quem é o impostor, quem começa, par escrito, baralho
         game.svelte.ts        # classe ImpostorGame do modo local (runes)
         module.ts             # createImpostorModule(data): GameModule do modo sala (cada rodada = uma partida)

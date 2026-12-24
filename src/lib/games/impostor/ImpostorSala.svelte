@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import Button from '#lib/components/Button.svelte';
 	import Card from '#lib/components/Card.svelte';
+	import CheckField from '#lib/components/CheckField.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import GameHeader from '#lib/components/GameHeader.svelte';
 	import { getGame } from '#lib/games/index.ts';
@@ -18,7 +19,7 @@
 	import { screenIn, screenOut, settleTaps } from '#lib/utils/motion.ts';
 	import CustomPairForm from './CustomPairForm.svelte';
 	import PickList from './PickList.svelte';
-	import type { ImpostorSalaAction, ImpostorSalaView, OrientedPair } from './types.ts';
+	import type { ImpostorSalaAction, ImpostorSalaSettings, ImpostorSalaView, OrientedPair } from './types.ts';
 	import { summarizeVotes } from './votes.ts';
 	import WordPair from './WordPair.svelte';
 
@@ -44,6 +45,15 @@
 	const memberCount = $derived(session.snapshot?.members.length ?? 0);
 	/** Alguém de fora precisa de mais 3 recebendo palavra. */
 	const canSitOut = $derived(memberCount > info.minPlayers);
+
+	const roomSettings = $derived((session.snapshot?.settings as ImpostorSalaSettings | undefined) ?? null);
+	/** Escolha do anfitrião que o servidor pode ainda não ter devolvido. */
+	let knowsDraft = $state<boolean | null>(null);
+	const impostorKnows = $derived(knowsDraft ?? roomSettings?.impostorKnows ?? false);
+	// Quem perde o comando da sala larga a escolha: vale a do novo anfitrião.
+	$effect(() => {
+		if (!session.isHost) knowsDraft = null;
+	});
 
 	/** Anfitrião escolhendo quem fica de fora (tela só dele, antes de começar a rodada). */
 	let pickingOut = $state(false);
@@ -112,14 +122,19 @@
 		if (confirm(`Revelar agora? ${joinNames(names)} ainda não ${verb}.`)) act({ type: 'reveal' });
 	}
 
+	function setImpostorKnows(knows: boolean) {
+		knowsDraft = knows;
+		session.sendRoom({ t: 'settings', settings: { outId: null, impostorKnows: knows } });
+	}
+
 	function startRound() {
 		pickingOut = false;
-		session.start({ outId: null });
+		session.start({ outId: null, impostorKnows });
 	}
 
 	function startWithOut(id: string) {
 		pickingOut = false;
-		session.start({ outId: id });
+		session.start({ outId: id, impostorKnows });
 	}
 
 	function goToStep(step: OutStep['step'], custom: OrientedPair | null) {
@@ -152,6 +167,12 @@
 {#snippet roundActions(first: boolean)}
 	{#if session.isHost}
 		<div class="actions">
+			<CheckField
+				checked={impostorKnows}
+				label="Impostor sabe que é o impostor"
+				hint="Ele não recebe palavra e tem que blefar."
+				onchange={setImpostorKnows}
+			/>
 			<Button block disabled={memberCount < info.minPlayers} onclick={startRound}>
 				{first ? 'Começar' : 'Próxima rodada'}
 			</Button>
@@ -202,6 +223,9 @@
 			<h2 class="title">Você tá de fora.</h2>
 			<p class="lead">Impostor: <strong>{nameOf(v.impostorId)}</strong></p>
 			<p><strong>{nameOf(v.starterId)}</strong> começa perguntando.</p>
+			{#if v.impostorKnows}
+				<Chip>Nessa rodada, o impostor sabe</Chip>
+			{/if}
 		</div>
 		{#if v.pair}
 			<WordPair pair={v.pair} />
@@ -217,8 +241,7 @@
 					{#snippet intro()}
 						<Card color={info.color} padding="xl">
 							<p class="lead">
-								Todo mundo recebe a mesma palavra. Menos um, que nem sabe disso. Cada um vê a sua no próprio
-								celular.
+								Todo mundo recebe a mesma palavra. Menos um: o impostor. Cada um vê a sua no próprio celular.
 							</p>
 						</Card>
 					{/snippet}
@@ -250,7 +273,7 @@
 					<SalaAnfitriaoFora {session} />
 					{#if view.role !== 'out'}
 						<Card color={info.color} padding="xl">
-							<p class="title">{outPlayer?.name ?? ''} tá escolhendo o par.</p>
+							<p class="title">{outPlayer?.name ?? ''} tá escolhendo {view.impostorKnows ? 'a palavra' : 'o par'}.</p>
 						</Card>
 						<SalaAviso {session} />
 						{#if session.isHost}
@@ -259,24 +282,24 @@
 					{:else if outStep.step === 'par' && view.pair}
 						<Card color={info.color} padding="xl">
 							<div class="centered">
-								<h2 class="title">Esse par serve?</h2>
-								<p>Só você tá vendo. Se for ruim, troque.</p>
+								<h2 class="title">{view.impostorKnows ? 'Essa palavra serve?' : 'Esse par serve?'}</h2>
+								<p>Só você tá vendo. {view.impostorKnows ? 'Se for ruim, troque. O impostor fica sem palavra.' : 'Se for ruim, troque.'}</p>
 							</div>
 							<WordPair pair={view.pair} />
 						</Card>
 						<SalaAviso {session} />
 						<div class="actions">
-							<Button block onclick={() => goToStep('impostor', null)}>Usar esse par</Button>
-							<Button block variant="white" onclick={() => act({ type: 'draw' })}>Outro par</Button>
-							<Button block variant="white" onclick={() => goToStep('escrever', null)}>Escrever o meu</Button>
+							<Button block onclick={() => goToStep('impostor', null)}>{view.impostorKnows ? 'Usar essa palavra' : 'Usar esse par'}</Button>
+							<Button block variant="white" onclick={() => act({ type: 'draw' })}>{view.impostorKnows ? 'Outra palavra' : 'Outro par'}</Button>
+							<Button block variant="white" onclick={() => goToStep('escrever', null)}>{view.impostorKnows ? 'Escrever a minha' : 'Escrever o meu'}</Button>
 							<Button block variant="white" onclick={() => act({ type: 'cancel' })}>Cancelar</Button>
 						</div>
 					{:else if outStep.step === 'escrever'}
 						<div class="intro">
-							<h2 class="title">Escreva o par</h2>
-							<p class="soft">Parecidas, mas não iguais. Tipo Messi e CR7.</p>
+							<h2 class="title">{view.impostorKnows ? 'Escreva a palavra' : 'Escreva o par'}</h2>
+							<p class="soft">{view.impostorKnows ? 'O impostor não vai ver.' : 'Parecidas, mas não iguais. Tipo Messi e CR7.'}</p>
 						</div>
-						<CustomPairForm onsubmit={(pair) => goToStep('impostor', pair)} />
+						<CustomPairForm single={view.impostorKnows} onsubmit={(pair) => goToStep('impostor', pair)} />
 						<SalaAviso {session} />
 						<Button block variant="white" onclick={() => act({ type: 'cancel' })}>Cancelar</Button>
 					{:else if outStep.step === 'impostor'}
@@ -300,11 +323,19 @@
 				<section class="flow">
 					<SalaAnfitriaoFora {session} />
 					{#if view.role === 'player'}
-						<!-- Igual para todo mundo: só a palavra muda. Nada que diga se é a real ou a falsa. -->
+						<!-- Só a palavra muda. Quem é o impostor só aparece para ele mesmo, e com a opção ligada. -->
 						<Card padding="xl">
 							<div class="centered">
-								<p class="label">Sua palavra</p>
-								<p class="big">{view.myWord}</p>
+								{#if view.isImpostor}
+									<p class="big">Você é o impostor</p>
+									<p class="lead">Descubra a palavra sem se entregar.</p>
+								{:else}
+									<p class="label">Sua palavra</p>
+									<p class="big">{view.myWord}</p>
+									{#if view.impostorKnows}
+										<Chip>Nessa rodada, o impostor sabe</Chip>
+									{/if}
+								{/if}
 								<p class="lead"><strong>{nameOf(view.starterId)}</strong> começa perguntando.</p>
 								{#if outPlayer}
 									<Chip>{outPlayer.name} tá de fora nessa</Chip>
@@ -370,7 +401,7 @@
 						<WordPair pair={view.pair} />
 					</Card>
 					{#if outPlayer}
-						<p class="soft">{outPlayer.name} ficou de fora e escolheu o par.</p>
+						<p class="soft">{outPlayer.name} ficou de fora e escolheu {view.impostorKnows ? 'a palavra' : 'o par'}.</p>
 					{/if}
 					{#if hasVotes}
 						<ol class="cards">
