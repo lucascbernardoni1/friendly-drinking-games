@@ -6,7 +6,6 @@
 	import CategoryCard from '#lib/components/CategoryCard.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import FinalScoreboard from '#lib/components/FinalScoreboard.svelte';
-	import GameHeader from '#lib/components/GameHeader.svelte';
 	import TimerBar from '#lib/components/TimerBar.svelte';
 	import { getGame } from '#lib/games/index.ts';
 	import OptionPicker from '#lib/components/OptionPicker.svelte';
@@ -39,10 +38,12 @@
 	import SalaAviso from '#lib/sala/ui/SalaAviso.svelte';
 	import SalaEntrada from '#lib/sala/ui/SalaEntrada.svelte';
 	import SalaEspera from '#lib/sala/ui/SalaEspera.svelte';
+	import SalaHeader from '#lib/sala/ui/SalaHeader.svelte';
 	import SalaMembros from '#lib/sala/ui/SalaMembros.svelte';
 	import SalaTrocarJogo from '#lib/sala/ui/SalaTrocarJogo.svelte';
 	import { pageTitle } from '#lib/site.ts';
 	import type { ScoreEntry } from '#lib/types.ts';
+	import { askConfirm } from '#lib/utils/confirm.svelte.ts';
 	import { screenIn, screenOut, settleTaps } from '#lib/utils/motion.ts';
 	import { readItem, writeItem } from '#lib/utils/storage.ts';
 
@@ -162,15 +163,23 @@
 		if (view) send({ type: 'next', turn: view.turn });
 	}
 
-	function skip() {
+	async function skip() {
 		if (!view) return;
-		if (sentCount === 0 || confirm('Pular o tema? As respostas dessa rodada somem.')) {
+		if (
+			sentCount === 0 ||
+			(await askConfirm({
+				title: 'Pular o tema?',
+				text: 'As respostas dessa rodada somem.',
+				accept: 'Pular',
+				key: () => `${view?.turn}/${view?.phase}`
+			}))
+		) {
 			send({ type: 'skip', turn: view.turn });
 		}
 	}
 
 	function finish() {
-		if (confirm('Encerrar a partida agora? O placar fica como está.')) session.sendRoom({ t: 'finish' });
+		void session.confirmFinish();
 	}
 
 	function change(patch: Partial<DiferentaoSettings>) {
@@ -197,19 +206,19 @@
 	<title>{pageTitle(info.name)}</title>
 </svelte:head>
 
-<GameHeader
+<SalaHeader
+	{session}
 	title={info.name}
 	color={info.color}
 	confirmLeave={snapshot?.stage === 'playing' && session.me !== null}
-	leaveMessage="Sair da sala? Na partida, você sai das próximas rodadas."
-	onleave={() => session.leave()}
+	leaveText="Na partida, você sai das próximas rodadas."
 >
 	{#if session.client?.status === 'reconnecting'}
 		<Chip color="orange">Reconectando…</Chip>
 	{:else if view && snapshot?.stage === 'playing'}
 		<Chip><span class="visually-hidden">Rodada </span>{view.round}/{view.totalRounds}</Chip>
 	{/if}
-</GameHeader>
+</SalaHeader>
 
 {#snippet matchOptions()}
 	<Card>

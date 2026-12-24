@@ -52,7 +52,8 @@
 	title={info.name}
 	color={info.color}
 	confirmLeave={inRound}
-	leaveMessage="Vai sair mesmo? A rodada se perde."
+	leaveTitle="Vai sair mesmo?"
+	leaveText="A rodada se perde."
 >
 	{#if game.phase !== 'setup'}
 		<Chip>Rodada {game.round}</Chip>

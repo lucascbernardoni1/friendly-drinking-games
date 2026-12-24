@@ -1,7 +1,9 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import type { Snippet } from 'svelte';
 	import type { AccentColor } from '#lib/types.ts';
+	import { askConfirm } from '#lib/utils/confirm.svelte.ts';
 	import Button from './Button.svelte';
 
 	interface Props {
@@ -10,8 +12,12 @@
 		color: AccentColor;
 		/** Pede confirmação antes de sair (ex.: partida em andamento). */
 		confirmLeave?: boolean;
-		/** Texto da confirmação de saída (o padrão fala do placar). */
-		leaveMessage?: string;
+		/** Pergunta da confirmação de saída. */
+		leaveTitle?: string;
+		/** O que a pessoa perde ao sair (o padrão fala do placar). */
+		leaveText?: string;
+		/** Outra opção na confirmação, em vez de sair (ex.: trocar de jogo). */
+		leaveAlternative?: { label: string; run: () => void };
 		/** Chamado quando a saída acontece (confirmada, ou sem precisar confirmar). Cancelar não chama. */
 		onleave?: () => void;
 		/** Conteúdo opcional à direita (ex.: <Chip> com a rodada). */
@@ -22,17 +28,32 @@
 		title,
 		color,
 		confirmLeave = false,
-		leaveMessage = 'Vai sair mesmo? O placar dessa partida se perde.',
+		leaveTitle = 'Vai sair mesmo?',
+		leaveText = 'O placar dessa partida se perde.',
+		leaveAlternative,
 		onleave,
 		children
 	}: Props = $props();
 
-	function handleBack(event: MouseEvent) {
-		if (confirmLeave && !confirm(leaveMessage)) {
-			event.preventDefault();
+	async function handleBack(event: MouseEvent) {
+		if (!confirmLeave) {
+			onleave?.();
 			return;
 		}
+		// O link não espera a resposta: segura o clique e navega depois do sim.
+		event.preventDefault();
+		const ok = await askConfirm({
+			title: leaveTitle,
+			text: leaveText,
+			accept: 'Sair',
+			cancel: 'Ficar',
+			alternative: leaveAlternative,
+			// Mudou o que está escrito (ex.: a partida acabou): a pergunta já é outra.
+			key: () => [confirmLeave, leaveTitle, leaveText, leaveAlternative?.label].join('|')
+		});
+		if (!ok) return;
 		onleave?.();
+		await goto(resolve('/'));
 	}
 </script>
 

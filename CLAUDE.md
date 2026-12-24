@@ -91,6 +91,7 @@ src/
       Card.svelte             # bloco com borda, sombra e cor de fundo
       CategoryCard.svelte     # card de pergunta: fundo do tema da categoria, etiqueta e texto numa caixa lisa
       Chip.svelte             # etiqueta pequena ("2–8 pessoas", "Rodada 1/5")
+      ConfirmDialog.svelte    # desenha as perguntas do askConfirm() (montado uma vez, no +layout.svelte)
       GameHeader.svelte       # cabeçalho do jogo: voltar + nome na cor do jogo
       PlayerSetup.svelte      # cadastro de jogadores (min/max)
       PassDevice.svelte       # tela "passe o celular para <nome>"
@@ -104,6 +105,7 @@ src/
       random.ts               # shuffle, randomInt, tipo Rng
       seeded.ts               # gerador com semente (sorteios que se repetem, nos testes)
       ranking.ts              # ranking com empates (1, 1, 3)
+      confirm.svelte.ts       # askConfirm(): pergunta de sim ou não com dialog do site
       motion.ts               # transições de tela/listas + settleTaps (toque duplo)
       scene.ts                # roteiro de cena em loop das prévias (defineScript, stateAt)
       previewClock.svelte.ts  # relógio das prévias (rAF, pausa com a aba escondida, parado com movimento reduzido)
@@ -130,7 +132,7 @@ src/
       client.svelte.ts        # SalaClient: conexão da página com a sala (runes)
       session.svelte.ts       # SalaSession: conexão, criar/entrar, nome, erros, avisos, link, tela acesa (só do site)
       ui/                     # telas comuns de sala: SalaEntrada, SalaEspera, SalaMembros, SalaAviso,
-                              #   SalaAnfitriaoFora, SalaAguardando, SalaTrocarJogo (só do site)
+                              #   SalaAnfitriaoFora, SalaAguardando, SalaTrocarJogo, SalaHeader (só do site)
     games/
       index.ts                # REGISTRO CENTRAL de jogos (a home lê daqui)
       previews.ts             # prévia de cada jogo na home (só a home importa; jogo sem prévia quebra o check)
@@ -381,9 +383,11 @@ Jogo em que cada um joga no próprio celular, com o estado no servidor. Modelo: 
 4. **Página**: crie uma `SalaSession` (`#lib/sala/session.svelte.ts`) na inicialização do componente e chame
    `session.mount()` no `onMount`. Ela cuida da conexão, do link no hash (`<rota>/#CÓDIGO`) e da tela acesa.
    As telas de sala vêm de `#lib/sala/ui/` (`SalaEntrada` com o card de abertura, `SalaEspera`,
-   `SalaAguardando`, `SalaMembros`, `SalaAviso`, `SalaAnfitriaoFora`, `SalaTrocarJogo`); nunca as reescreva na página. A página
+   `SalaHeader`, `SalaAguardando`, `SalaMembros`, `SalaAviso`, `SalaAnfitriaoFora`, `SalaTrocarJogo`); nunca as reescreva na página. A página
    troca `session.screen === 'jogo' | 'fim'` pelas telas do jogo, lidas de `session.view` (visão do módulo).
    Ações: `session.send(action)`; começar: `session.start(settings?)`; trocar de jogo na mesma sala: `SalaTrocarJogo` (já incluído na `SalaEspera`, e montado na tela `fim`).
+   O cabeçalho é o `SalaHeader`: confirma a saída (do anfitrião, sempre, com a opção de trocar de jogo) e monta
+   a escolha do próximo jogo (`SalaEscolherJogo`).
 5. **Registro** em `src/lib/games/index.ts` e **prévia da home**, como os outros jogos (passos 3 e 4 de
    "Como adicionar um jogo novo").
 
@@ -490,6 +494,21 @@ Um `GameCard` por jogo, mesma marcação nos dois layouts, trocados por CSS em `
 - Tema novo: id em `temas.ts` e fundo em `fundos.ts` (o tipo exige). Desenho não pode entregar resposta. Categorias do mesmo jogo não repetem tema nem cor (`tests/categorias/`)
 
 **Chip** (`#lib/components/Chip.svelte`): etiqueta não interativa com `--border-thin`, ex.: `<Chip>2–8 pessoas</Chip>`, `<Chip color="blue">{categoria}</Chip>`.
+
+**askConfirm** (`#lib/utils/confirm.svelte.ts`): toda confirmação passa por ele. Nunca use `alert`, `confirm` ou `prompt` do navegador.
+
+```ts
+const ok = await askConfirm({
+	title: 'Pular a pergunta?',
+	text: 'Os chutes dessa rodada somem.', // opcional
+	accept: 'Pular', // o verbo da ação
+	key: () => `${view?.turn}/${view?.phase}`
+});
+if (ok) act({ type: 'skip' });
+```
+
+- A página segue viva por trás do dialog. `key` diz em que situação a pergunta vale: se o valor mudar (a rodada virou), o dialog fecha e a resposta é não. Em sala, passe sempre
+- Encerrar a partida já vem pronto em `session.confirmFinish()`, e sair do jogo no `GameHeader` (`confirmLeave`, `leaveTitle`, `leaveText`)
 
 ### Copy
 

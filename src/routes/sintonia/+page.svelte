@@ -6,7 +6,6 @@
 	import CategoryCard from '#lib/components/CategoryCard.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import FinalScoreboard from '#lib/components/FinalScoreboard.svelte';
-	import GameHeader from '#lib/components/GameHeader.svelte';
 	import { getGame } from '#lib/games/index.ts';
 	import EspectroBar from '#lib/games/sintonia/EspectroBar.svelte';
 	import {
@@ -33,11 +32,13 @@
 	import SalaAviso from '#lib/sala/ui/SalaAviso.svelte';
 	import SalaEntrada from '#lib/sala/ui/SalaEntrada.svelte';
 	import SalaEspera from '#lib/sala/ui/SalaEspera.svelte';
+	import SalaHeader from '#lib/sala/ui/SalaHeader.svelte';
 	import SalaMembros from '#lib/sala/ui/SalaMembros.svelte';
 	import SalaTrocarJogo from '#lib/sala/ui/SalaTrocarJogo.svelte';
 	import { pageTitle } from '#lib/site.ts';
 	import type { ScoreEntry, SurfaceColor } from '#lib/types.ts';
 	import { joinNames } from '#lib/utils/format.ts';
+	import { askConfirm } from '#lib/utils/confirm.svelte.ts';
 	import { screenIn, screenOut, settleTaps } from '#lib/utils/motion.ts';
 
 	const info = getGame('sintonia');
@@ -140,17 +141,23 @@
 		act({ type: 'skip' });
 	}
 
-	function revealNow() {
+	async function revealNow() {
 		const names = missing.map((p) => p.name);
-		const message =
+		const text =
 			names.length === activeGuessers.length
-				? 'Revelar agora? Ninguém chutou ainda, então ninguém pontua.'
-				: `Revelar agora? ${joinNames(names)} ${names.length === 1 ? 'fica' : 'ficam'} com 0 pontos.`;
-		if (confirm(message)) act({ type: 'reveal' });
+				? 'Ninguém chutou ainda, então ninguém pontua.'
+				: `${joinNames(names)} ${names.length === 1 ? 'fica' : 'ficam'} com 0 pontos.`;
+		const ok = await askConfirm({
+			title: 'Revelar agora?',
+			text,
+			accept: 'Revelar',
+			key: () => `${view?.turn}/${view?.phase}`
+		});
+		if (ok) act({ type: 'reveal' });
 	}
 
 	function finish() {
-		if (confirm('Encerrar a partida agora? O placar fica como está.')) session.sendRoom({ t: 'finish' });
+		void session.confirmFinish();
 	}
 
 	function removeMember(member: Pick<MemberView, 'id' | 'name'>) {
@@ -182,19 +189,19 @@
 	<title>{pageTitle(info.name)}</title>
 </svelte:head>
 
-<GameHeader
+<SalaHeader
+	{session}
 	title={info.name}
 	color={info.color}
 	confirmLeave={snapshot?.stage === 'playing' && me !== null}
-	leaveMessage="Sair da sala? Na partida, você sai das próximas rodadas."
-	onleave={() => session.leave()}
+	leaveText="Na partida, você sai das próximas rodadas."
 >
 	{#if session.client?.status === 'reconnecting'}
 		<Chip color="orange">Reconectando…</Chip>
 	{:else if view && snapshot?.stage === 'playing'}
 		<Chip>Rodada {view.round}/{view.totalRounds}</Chip>
 	{/if}
-</GameHeader>
+</SalaHeader>
 
 {#snippet lapsPicker()}
 	<Card>

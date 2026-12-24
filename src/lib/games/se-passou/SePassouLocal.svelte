@@ -15,6 +15,7 @@
 	import { roster } from '#lib/players.svelte.ts';
 	import type { ScoreEntry } from '#lib/types.ts';
 	import { formatAsOf } from '#lib/utils/format.ts';
+	import { askConfirm } from '#lib/utils/confirm.svelte.ts';
 	import { ms, screenIn, screenOut } from '#lib/utils/motion.ts';
 
 	const info = getGame('se-passou');
@@ -29,8 +30,13 @@
 
 	const ready = $derived(roster.loaded && game.loaded);
 
-	function resetHistory() {
-		if (confirm('Zerar o histórico? As perguntas que já saíram podem voltar.')) game.resetHistory();
+	async function resetHistory() {
+		const ok = await askConfirm({
+			title: 'Zerar o histórico?',
+			text: 'As perguntas que já saíram podem voltar.',
+			accept: 'Zerar'
+		});
+		if (ok) game.resetHistory();
 	}
 
 	const usedText = $derived(

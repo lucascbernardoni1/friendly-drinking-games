@@ -4,6 +4,7 @@
 import { goto, replaceState } from '$app/navigation';
 import { resolve } from '$app/paths';
 import { getGame } from '#lib/games/index.ts';
+import { askConfirm } from '#lib/utils/confirm.svelte.ts';
 import { keepScreenOn } from '#lib/utils/wakeLock.ts';
 import { SalaClient } from './client.svelte.ts';
 import { generateRoomCode, normalizeRoomCode } from './code.ts';
@@ -66,6 +67,8 @@ export class SalaSession<View> {
 	notice = $state<string | null>(null);
 	nameInput = $state('');
 	codeInput = $state('');
+	/** Escolha do próximo jogo aberta (SalaHeader mostra, só para o anfitrião e fora da partida). */
+	pickingGame = $state(false);
 	canShare = $state(false);
 	copied = $state(false);
 
@@ -73,6 +76,8 @@ export class SalaSession<View> {
 	#joinName = $state<string | null>(null);
 	/** Última combinação sala:jogo para a qual o `initialCarry` do anfitrião já foi enviado. */
 	#carrySentFor: string | null = null;
+	/** Conexão em que a pergunta "É você?" está aberta. */
+	#reclaimAsked: SalaClient<View> | null = null;
 	#copiedTimer: ReturnType<typeof setTimeout> | undefined;
 	readonly #route: string;
 	readonly #initialCarry?: () => unknown;
@@ -248,6 +253,16 @@ export class SalaSession<View> {
 		return true;
 	}
 
+	/** Abre a escolha do próximo jogo. No meio da partida, encerra antes: ela abre quando a sala confirmar. */
+	pickGame() {
+		this.notice = null;
+		if (this.snapshot?.stage === 'playing' && !this.sendRoom({ t: 'finish' })) {
+			this.notice = 'Sem conexão. Tente de novo quando voltar.';
+			return;
+		}
+		this.pickingGame = true;
+	}
+
 	/** Ação do jogo. Sem conexão, devolve false e avisa na tela. */
 	send(action: unknown): boolean {
 		if (!this.client) return false;
@@ -259,9 +274,47 @@ export class SalaSession<View> {
 		return true;
 	}
 
-	removeMember(member: Pick<MemberView, 'id' | 'name'>) {
-		if (confirm(`Tirar ${member.name} da sala?`)) {
-			this.client?.send({ t: 'remove', memberId: member.id });
+	/** Pergunta e encerra a partida (anfitrião). `text` diz o que acontece com o placar. */
+	async confirmFinish(text = 'O placar fica como está.') {
+		const ok = await askConfirm({
+			title: 'Encerrar a partida agora?',
+			text,
+			accept: 'Encerrar',
+			key: () => this.snapshot?.stage
+		});
+		if (ok) this.sendRoom({ t: 'finish' });
+	}
+
+	async removeMember(member: Pick<MemberView, 'id' | 'name'>) {
+		const { id, name } = member;
+		const ok = await askConfirm({
+			title: `Tirar ${name} da sala?`,
+			accept: 'Tirar',
+			key: () => this.snapshot?.members.some((m) => m.id === id)
+		});
+		if (ok) this.client?.send({ t: 'remove', memberId: id });
+	}
+
+	/** O nome é de alguém que caiu: pode ser a mesma pessoa voltando por outro aparelho. */
+	async #askReclaim(from: SalaClient<View>) {
+		// Reconexão com a pergunta aberta: o join vai de novo e o erro volta, mas basta perguntar uma vez.
+		if (this.#reclaimAsked === from) return;
+		this.#reclaimAsked = from;
+		const name = this.#joinName ?? this.nameInput.trim();
+		const ok = await askConfirm({
+			title: 'É você?',
+			text: `Já tem alguém chamado ${name} na sala, desconectado.`,
+			accept: 'Sou eu',
+			cancel: 'Não sou eu',
+			key: () => this.client === from && this.fatal === null
+		});
+		this.#reclaimAsked = null;
+		if (from !== this.client || this.fatal !== null) return;
+		if (ok) {
+			from.send({ t: 'join', name, reclaim: true });
+		} else {
+			this.#joinName = null;
+			this.notice = 'Então escolha outro nome.';
 		}
 	}
 
@@ -322,16 +375,9 @@ export class SalaSession<View> {
 				this.fatal = error;
 				this.#joinName = null;
 				return;
-			case 'name-offline': {
-				const name = this.#joinName ?? this.nameInput.trim();
-				if (confirm(`Já tem alguém chamado ${name} na sala, desconectado. É você?`)) {
-					from.send({ t: 'join', name, reclaim: true });
-				} else {
-					this.#joinName = null;
-					this.notice = 'Então escolha outro nome.';
-				}
+			case 'name-offline':
+				void this.#askReclaim(from);
 				return;
-			}
 			case 'name-taken':
 			case 'full':
 				this.#joinName = null;

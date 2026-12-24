@@ -97,7 +97,8 @@
 	title={info.name}
 	color={info.color}
 	confirmLeave={game.inMatch}
-	leaveMessage="Vai sair mesmo? Essa partida se perde."
+	leaveTitle="Vai sair mesmo?"
+	leaveText="Essa partida se perde."
 >
 	{#if game.stage === 'playing'}
 		<Chip>{game.screen === 'summary' ? 'Fim' : `${game.round + 1}/${game.rounds}`}</Chip>

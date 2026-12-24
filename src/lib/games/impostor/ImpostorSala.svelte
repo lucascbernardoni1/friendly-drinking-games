@@ -5,7 +5,6 @@
 	import Card from '#lib/components/Card.svelte';
 	import CheckField from '#lib/components/CheckField.svelte';
 	import Chip from '#lib/components/Chip.svelte';
-	import GameHeader from '#lib/components/GameHeader.svelte';
 	import { getGame } from '#lib/games/index.ts';
 	import { SalaSession } from '#lib/sala/session.svelte.ts';
 	import SalaAguardando from '#lib/sala/ui/SalaAguardando.svelte';
@@ -13,9 +12,11 @@
 	import SalaAviso from '#lib/sala/ui/SalaAviso.svelte';
 	import SalaEntrada from '#lib/sala/ui/SalaEntrada.svelte';
 	import SalaEspera from '#lib/sala/ui/SalaEspera.svelte';
+	import SalaHeader from '#lib/sala/ui/SalaHeader.svelte';
 	import SalaMembros from '#lib/sala/ui/SalaMembros.svelte';
 	import SalaTrocarJogo from '#lib/sala/ui/SalaTrocarJogo.svelte';
 	import { joinNames } from '#lib/utils/format.ts';
+	import { askConfirm } from '#lib/utils/confirm.svelte.ts';
 	import { screenIn, screenOut, settleTaps } from '#lib/utils/motion.ts';
 	import CustomPairForm from './CustomPairForm.svelte';
 	import PickList from './PickList.svelte';
@@ -116,10 +117,16 @@
 		changingOn = null;
 	}
 
-	function revealNow() {
+	async function revealNow() {
 		const names = missingVotes.map((p) => p.name);
 		const verb = names.length === 1 ? 'votou' : 'votaram';
-		if (confirm(`Revelar agora? ${joinNames(names)} ainda não ${verb}.`)) act({ type: 'reveal' });
+		const ok = await askConfirm({
+			title: 'Revelar agora?',
+			text: `${joinNames(names)} ainda não ${verb}.`,
+			accept: 'Revelar',
+			key: () => `${view?.turn}/${view?.phase}`
+		});
+		if (ok) act({ type: 'reveal' });
 	}
 
 	function setImpostorKnows(knows: boolean) {
@@ -145,24 +152,30 @@
 		act({ type: 'deal', custom: outStep.custom, impostor });
 	}
 
-	function cancelRound() {
-		if (confirm('Cancelar a rodada?')) act({ type: 'cancel' });
+	async function cancelRound() {
+		const ok = await askConfirm({
+			title: 'Cancelar a rodada?',
+			accept: 'Cancelar rodada',
+			cancel: 'Voltar',
+			key: () => view?.turn
+		});
+		if (ok) act({ type: 'cancel' });
 	}
 </script>
 
-<GameHeader
+<SalaHeader
+	{session}
 	title={info.name}
 	color={info.color}
 	confirmLeave={session.snapshot?.stage === 'playing' && view !== null && view.role !== 'watching'}
-	leaveMessage="Sair da sala? Você sai da rodada também."
-	onleave={() => session.leave()}
+	leaveText="Você sai da rodada também."
 >
 	{#if session.client?.status === 'reconnecting'}
 		<Chip color="orange">Reconectando…</Chip>
 	{:else if view && session.snapshot && session.snapshot.stage !== 'lobby'}
 		<Chip>Rodada {view.round}</Chip>
 	{/if}
-</GameHeader>
+</SalaHeader>
 
 {#snippet roundActions(first: boolean)}
 	{#if session.isHost}

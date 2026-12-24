@@ -5,7 +5,6 @@
 	import Card from '#lib/components/Card.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import FinalScoreboard from '#lib/components/FinalScoreboard.svelte';
-	import GameHeader from '#lib/components/GameHeader.svelte';
 	import Lives from '#lib/components/Lives.svelte';
 	import TimerBar from '#lib/components/TimerBar.svelte';
 	import { getGame } from '#lib/games/index.ts';
@@ -38,6 +37,7 @@
 	import SalaAviso from '#lib/sala/ui/SalaAviso.svelte';
 	import SalaEntrada from '#lib/sala/ui/SalaEntrada.svelte';
 	import SalaEspera from '#lib/sala/ui/SalaEspera.svelte';
+	import SalaHeader from '#lib/sala/ui/SalaHeader.svelte';
 	import SalaMembros from '#lib/sala/ui/SalaMembros.svelte';
 	import SalaTrocarJogo from '#lib/sala/ui/SalaTrocarJogo.svelte';
 	import { pageTitle } from '#lib/site.ts';
@@ -131,7 +131,7 @@
 	onMount(() => session.mount());
 
 	function finish() {
-		if (confirm('Encerrar a partida agora? O placar fica como está.')) session.sendRoom({ t: 'finish' });
+		void session.confirmFinish();
 	}
 
 	function removeMember(member: Pick<MemberView, 'id' | 'name'>) {
@@ -153,19 +153,19 @@
 	<title>{pageTitle(info.name)}</title>
 </svelte:head>
 
-<GameHeader
+<SalaHeader
+	{session}
 	title={info.name}
 	color={info.color}
 	confirmLeave={snapshot?.stage === 'playing' && session.me !== null}
-	leaveMessage="Sair da sala? Na partida, isso conta como desistência."
-	onleave={() => session.leave()}
+	leaveText="Na partida, isso conta como desistência."
 >
 	{#if session.client?.status === 'reconnecting'}
 		<Chip color="orange">Reconectando…</Chip>
 	{:else if prova && snapshot?.stage === 'playing'}
 		<Chip>Prova {prova.index}</Chip>
 	{/if}
-</GameHeader>
+</SalaHeader>
 
 {#snippet finalScore(entry: ScoreEntry)}
 	{@const player = finalPlayer(entry)}

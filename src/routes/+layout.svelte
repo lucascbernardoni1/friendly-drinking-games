@@ -6,6 +6,7 @@
 	import '../app.css';
 	import { page } from '$app/state';
 	import { fade } from 'svelte/transition';
+	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import { ms } from '#lib/utils/motion.ts';
 	import { SITE_DESCRIPTION } from '#lib/site.ts';
 	import type { LayoutProps } from './$types';
@@ -25,6 +26,8 @@
 		</div>
 	{/key}
 </main>
+
+<ConfirmDialog />
 
 <style>
 	.app {

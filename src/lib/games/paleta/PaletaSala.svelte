@@ -6,7 +6,6 @@
 	import CheckField from '#lib/components/CheckField.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import FinalScoreboard from '#lib/components/FinalScoreboard.svelte';
-	import GameHeader from '#lib/components/GameHeader.svelte';
 	import { getGame } from '#lib/games/index.ts';
 	import { SalaSession } from '#lib/sala/session.svelte.ts';
 	import SalaAguardando from '#lib/sala/ui/SalaAguardando.svelte';
@@ -14,6 +13,7 @@
 	import SalaAviso from '#lib/sala/ui/SalaAviso.svelte';
 	import SalaEntrada from '#lib/sala/ui/SalaEntrada.svelte';
 	import SalaEspera from '#lib/sala/ui/SalaEspera.svelte';
+	import SalaHeader from '#lib/sala/ui/SalaHeader.svelte';
 	import SalaMembros from '#lib/sala/ui/SalaMembros.svelte';
 	import SalaTrocarJogo from '#lib/sala/ui/SalaTrocarJogo.svelte';
 	import type { ScoreEntry } from '#lib/types.ts';
@@ -196,9 +196,7 @@
 	}
 
 	function finish() {
-		if (confirm('Encerrar a partida agora? Só contam as rodadas que já acabaram.')) {
-			session.sendRoom({ t: 'finish' });
-		}
+		void session.confirmFinish('Só contam as rodadas que já acabaram.');
 	}
 
 	// Rodadas na mão: o resultado espera o anfitrião, ou outro jogador se ele cair.
@@ -262,12 +260,12 @@
 	);
 </script>
 
-<GameHeader
+<SalaHeader
+	{session}
 	title={info.name}
 	color={info.color}
 	confirmLeave={session.snapshot?.stage === 'playing' && view !== null && view.me !== null}
-	leaveMessage="Sair da sala? Na partida, isso conta como desistência."
-	onleave={() => session.leave()}
+	leaveText="Na partida, isso conta como desistência."
 >
 	{#if session.client?.status === 'reconnecting'}
 		<Chip color="orange">Reconectando…</Chip>
@@ -276,7 +274,7 @@
 	{:else if screen === 'summary'}
 		<Chip>Fim</Chip>
 	{/if}
-</GameHeader>
+</SalaHeader>
 
 {#snippet hostSettings()}
 	{#if settings}

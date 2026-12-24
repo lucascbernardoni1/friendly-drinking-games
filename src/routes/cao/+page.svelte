@@ -6,7 +6,6 @@
 	import CategoryCard from '#lib/components/CategoryCard.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import FinalScoreboard from '#lib/components/FinalScoreboard.svelte';
-	import GameHeader from '#lib/components/GameHeader.svelte';
 	import {
 		DEFAULT_ROUNDS,
 		FOOL_POINTS,
@@ -30,11 +29,13 @@
 	import SalaAviso from '#lib/sala/ui/SalaAviso.svelte';
 	import SalaEntrada from '#lib/sala/ui/SalaEntrada.svelte';
 	import SalaEspera from '#lib/sala/ui/SalaEspera.svelte';
+	import SalaHeader from '#lib/sala/ui/SalaHeader.svelte';
 	import SalaMembros from '#lib/sala/ui/SalaMembros.svelte';
 	import SalaTrocarJogo from '#lib/sala/ui/SalaTrocarJogo.svelte';
 	import { pageTitle } from '#lib/site.ts';
 	import type { ScoreEntry } from '#lib/types.ts';
 	import { joinNames } from '#lib/utils/format.ts';
+	import { askConfirm } from '#lib/utils/confirm.svelte.ts';
 	import { screenIn, screenOut, settleTaps } from '#lib/utils/motion.ts';
 
 	const info = getGame('cao');
@@ -132,33 +133,53 @@
 		act({ type: 'vote', optionId: selectedVote });
 	}
 
-	function openVoteNow() {
+	async function openVoteNow() {
 		const sentCount = activePlayers.length - missing.length;
-		const message =
-			sentCount === 0
-				? 'Ninguém mandou caô ainda. Pular direto pra revelação da verdade?'
-				: `Abrir a votação agora? ${joinNames(missing.map((p) => p.name))} fica sem caô na rodada, mas ainda vota.`;
-		if (confirm(message)) act({ type: 'open-vote' });
+		const nobody = sentCount === 0;
+		const names = missing.map((p) => p.name);
+		const ok = await askConfirm({
+			title: nobody ? 'Pular direto pra verdade?' : 'Abrir a votação agora?',
+			text: nobody
+				? 'Ninguém mandou caô ainda.'
+				: `${joinNames(names)} ${names.length === 1 ? 'fica' : 'ficam'} sem caô na rodada, mas ainda ${names.length === 1 ? 'vota' : 'votam'}.`,
+			accept: nobody ? 'Pular' : 'Abrir votação',
+			key: () => `${view?.turn}/${view?.phase}`
+		});
+		if (ok) act({ type: 'open-vote' });
 	}
 
-	function skipPrompt() {
+	async function skipPrompt() {
 		const someoneSent = activePlayers.some((p) => p.done);
-		if (!someoneSent || confirm('Pular essa pergunta? Os caôs enviados nessa rodada somem.')) {
+		if (
+			!someoneSent ||
+			(await askConfirm({
+				title: 'Pular essa pergunta?',
+				text: 'Os caôs enviados nessa rodada somem.',
+				accept: 'Pular',
+				key: () => `${view?.turn}/${view?.phase}`
+			}))
+		) {
 			act({ type: 'skip' });
 		}
 	}
 
-	function revealNow() {
+	async function revealNow() {
 		const names = missing.map((p) => p.name);
-		const message =
+		const text =
 			names.length === activePlayers.length
-				? 'Revelar agora? Ninguém votou, então ninguém pontua.'
-				: `Revelar agora? ${joinNames(names)} ${names.length === 1 ? 'fica' : 'ficam'} sem voto.`;
-		if (confirm(message)) act({ type: 'reveal' });
+				? 'Ninguém votou, então ninguém pontua.'
+				: `${joinNames(names)} ${names.length === 1 ? 'fica' : 'ficam'} sem voto.`;
+		const ok = await askConfirm({
+			title: 'Revelar agora?',
+			text,
+			accept: 'Revelar',
+			key: () => `${view?.turn}/${view?.phase}`
+		});
+		if (ok) act({ type: 'reveal' });
 	}
 
 	function finish() {
-		if (confirm('Encerrar a partida agora? O placar fica como está.')) session.sendRoom({ t: 'finish' });
+		void session.confirmFinish();
 	}
 
 	function removeMember(member: Pick<MemberView, 'id' | 'name'>) {
@@ -187,19 +208,19 @@
 	<title>{pageTitle(info.name)}</title>
 </svelte:head>
 
-<GameHeader
+<SalaHeader
+	{session}
 	title={info.name}
 	color={info.color}
 	confirmLeave={snapshot?.stage === 'playing' && me !== null}
-	leaveMessage="Sair da sala? Na partida, você sai das próximas rodadas."
-	onleave={() => session.leave()}
+	leaveText="Na partida, você sai das próximas rodadas."
 >
 	{#if session.client?.status === 'reconnecting'}
 		<Chip color="orange">Reconectando…</Chip>
 	{:else if view && snapshot?.stage === 'playing'}
 		<Chip>Rodada {view.round}/{view.totalRounds}</Chip>
 	{/if}
-</GameHeader>
+</SalaHeader>
 
 {#snippet promptCard(v: CaoView)}
 	{@const parts = promptParts(v.prompt.text)}

@@ -5,7 +5,6 @@
 	import Card from '#lib/components/Card.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import FinalScoreboard from '#lib/components/FinalScoreboard.svelte';
-	import GameHeader from '#lib/components/GameHeader.svelte';
 	import Lives from '#lib/components/Lives.svelte';
 	import { getGame } from '#lib/games/index.ts';
 	import {
@@ -29,11 +28,13 @@
 	import SalaAviso from '#lib/sala/ui/SalaAviso.svelte';
 	import SalaEntrada from '#lib/sala/ui/SalaEntrada.svelte';
 	import SalaEspera from '#lib/sala/ui/SalaEspera.svelte';
+	import SalaHeader from '#lib/sala/ui/SalaHeader.svelte';
 	import SalaMembros from '#lib/sala/ui/SalaMembros.svelte';
 	import SalaTrocarJogo from '#lib/sala/ui/SalaTrocarJogo.svelte';
 	import { pageTitle } from '#lib/site.ts';
 	import type { ScoreEntry } from '#lib/types.ts';
 	import { joinNames } from '#lib/utils/format.ts';
+	import { askConfirm } from '#lib/utils/confirm.svelte.ts';
 	import { screenIn, screenOut, settleTaps } from '#lib/utils/motion.ts';
 
 	const info = getGame('quem-da-roda');
@@ -116,26 +117,40 @@
 		act({ type: 'vote', targetId: selectedTarget });
 	}
 
-	function revealNow() {
+	async function revealNow() {
 		const missingAlive = missing.filter((p) => p.lives > 0).map((p) => p.name);
-		const message =
+		const text =
 			missing.length === activePlayers.length
-				? 'Revelar agora? Ninguém votou, então ninguém perde vida.'
+				? 'Ninguém votou, então ninguém perde vida.'
 				: missingAlive.length > 0
-					? `Revelar agora? ${joinNames(missingAlive)} não ${missingAlive.length === 1 ? 'votou e perde' : 'votaram e perdem'} 1 vida.`
-					: 'Revelar agora com gente do júri faltando?';
-		if (confirm(message)) act({ type: 'reveal' });
+					? `${joinNames(missingAlive)} não ${missingAlive.length === 1 ? 'votou e perde' : 'votaram e perdem'} 1 vida.`
+					: 'Ainda falta gente do júri.';
+		const ok = await askConfirm({
+			title: 'Revelar agora?',
+			text,
+			accept: 'Revelar',
+			key: () => `${view?.turn}/${view?.phase}`
+		});
+		if (ok) act({ type: 'reveal' });
 	}
 
-	function skipPrompt() {
+	async function skipPrompt() {
 		const someoneVoted = activePlayers.some((p) => p.voted);
-		if (!someoneVoted || confirm('Pular essa pergunta? Os votos dessa rodada somem.')) {
+		if (
+			!someoneVoted ||
+			(await askConfirm({
+				title: 'Pular essa pergunta?',
+				text: 'Os votos dessa rodada somem.',
+				accept: 'Pular',
+				key: () => `${view?.turn}/${view?.phase}`
+			}))
+		) {
 			act({ type: 'skip' });
 		}
 	}
 
 	function finish() {
-		if (confirm('Encerrar a partida agora? O placar fica como está.')) session.sendRoom({ t: 'finish' });
+		void session.confirmFinish();
 	}
 
 	function removeMember(member: Pick<MemberView, 'id' | 'name'>) {
@@ -161,19 +176,19 @@
 	<title>{pageTitle(info.name)}</title>
 </svelte:head>
 
-<GameHeader
+<SalaHeader
+	{session}
 	title={info.name}
 	color={info.color}
 	confirmLeave={snapshot?.stage === 'playing' && me !== null}
-	leaveMessage="Sair da sala? Na partida, isso conta como desistência."
-	onleave={() => session.leave()}
+	leaveText="Na partida, isso conta como desistência."
 >
 	{#if session.client?.status === 'reconnecting'}
 		<Chip color="orange">Reconectando…</Chip>
 	{:else if view && snapshot?.stage === 'playing'}
 		<Chip>Rodada {view.round}</Chip>
 	{/if}
-</GameHeader>
+</SalaHeader>
 
 {#snippet promptCard(v: QuemDaRodaView)}
 	<Card>
