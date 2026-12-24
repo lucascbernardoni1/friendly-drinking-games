@@ -1528,6 +1528,357 @@
 			"start": "Até a pé nós iremos,",
 			"answer": "para o que der e vier",
 			"source": "Hino do Grêmio"
+		},
+		{
+			"id": "devagar-longe",
+			"category": "ditados",
+			"start": "Devagar",
+			"answer": "se vai ao longe"
+		},
+		{
+			"id": "mentira-perna",
+			"category": "ditados",
+			"start": "A mentira",
+			"answer": "tem perna curta"
+		},
+		{
+			"id": "cao-que-ladra",
+			"category": "ditados",
+			"start": "Cão que ladra",
+			"answer": "não morde"
+		},
+		{
+			"id": "nem-tudo-que-reluz",
+			"category": "ditados",
+			"start": "Nem tudo que reluz",
+			"answer": "é ouro"
+		},
+		{
+			"id": "quem-espera",
+			"category": "ditados",
+			"start": "Quem espera",
+			"answer": "sempre alcança"
+		},
+		{
+			"id": "santo-de-casa",
+			"category": "ditados",
+			"start": "Santo de casa",
+			"answer": "não faz milagre"
+		},
+		{
+			"id": "hasta-la-vista",
+			"category": "filmes",
+			"start": "Hasta la vista,",
+			"answer": "baby",
+			"source": "O Exterminador do Futuro 2"
+		},
+		{
+			"id": "pede-pra-sair",
+			"category": "filmes",
+			"start": "Pede pra",
+			"answer": "sair",
+			"source": "Tropa de Elite"
+		},
+		{
+			"id": "conta-do-papa",
+			"category": "filmes",
+			"start": "Bota na conta",
+			"answer": "do Papa",
+			"source": "Tropa de Elite"
+		},
+		{
+			"id": "por-que-tao-serio",
+			"category": "filmes",
+			"start": "Por que tão",
+			"answer": "sério?",
+			"source": "Batman: O Cavaleiro das Trevas"
+		},
+		{
+			"id": "hakuna-matata",
+			"category": "filmes",
+			"start": "Hakuna",
+			"answer": "Matata",
+			"source": "O Rei Leão"
+		},
+		{
+			"id": "wingardium",
+			"category": "filmes",
+			"start": "Wingardium",
+			"answer": "Leviosa",
+			"source": "Harry Potter e a Pedra Filosofal"
+		},
+		{
+			"id": "chorando-se-foi",
+			"category": "musica",
+			"start": "Chorando se foi",
+			"answer": "quem um dia só me fez chorar",
+			"source": "Chorando Se Foi, do Kaoma"
+		},
+		{
+			"id": "brasil-tua-cara",
+			"category": "musica",
+			"start": "Brasil, mostra",
+			"answer": "tua cara",
+			"source": "Brasil, de Cazuza"
+		},
+		{
+			"id": "que-pais",
+			"category": "musica",
+			"start": "Que país",
+			"answer": "é este?",
+			"source": "Que País É Este, da Legião Urbana"
+		},
+		{
+			"id": "trio-eletrico",
+			"category": "musica",
+			"start": "Atrás do trio elétrico",
+			"answer": "só não vai quem já morreu",
+			"source": "Atrás do Trio Elétrico, de Caetano Veloso"
+		},
+		{
+			"id": "caminhando-e-cantando",
+			"category": "musica",
+			"start": "Caminhando e cantando",
+			"answer": "e seguindo a canção",
+			"source": "Pra Não Dizer que Não Falei das Flores, de Geraldo Vandré"
+		},
+		{
+			"id": "baiana-tem",
+			"category": "musica",
+			"start": "O que é que a baiana",
+			"answer": "tem?",
+			"source": "O Que É que a Baiana Tem?, de Dorival Caymmi"
+		},
+		{
+			"id": "ninguem-tem-paciencia",
+			"category": "tv",
+			"start": "Ninguém tem",
+			"answer": "paciência comigo",
+			"accept": [
+				"paciência"
+			],
+			"source": "Chaves"
+		},
+		{
+			"id": "suspeitei",
+			"category": "tv",
+			"start": "Suspeitei",
+			"answer": "desde o princípio",
+			"source": "Chapolin"
+		},
+		{
+			"id": "mentira-terta",
+			"category": "tv",
+			"start": "É mentira,",
+			"answer": "Terta?",
+			"source": "Pantaleão, de Chico Anysio"
+		},
+		{
+			"id": "ofelia",
+			"category": "tv",
+			"start": "Eu só abro a boca quando",
+			"answer": "tenho certeza",
+			"source": "Ofélia, em Zorra Total"
+		},
+		{
+			"id": "uma-vergonha",
+			"category": "tv",
+			"start": "Isto é",
+			"answer": "uma vergonha",
+			"source": "Boris Casoy"
+		},
+		{
+			"id": "nescau",
+			"category": "propaganda",
+			"start": "Nescau, energia",
+			"answer": "que dá gosto",
+			"source": "Nescau"
+		},
+		{
+			"id": "abuse-e-use",
+			"category": "propaganda",
+			"start": "Abuse e use",
+			"answer": "C&A",
+			"accept": [
+				"cea",
+				"c e a"
+			],
+			"source": "C&A"
+		},
+		{
+			"id": "dedicacao-total",
+			"category": "propaganda",
+			"start": "Dedicação total",
+			"answer": "a você",
+			"source": "Casas Bahia"
+		},
+		{
+			"id": "philco",
+			"category": "propaganda",
+			"start": "Tem coisas que só a Philco",
+			"answer": "faz pra você",
+			"source": "Philco"
+		},
+		{
+			"id": "rexona",
+			"category": "propaganda",
+			"start": "Rexona",
+			"answer": "não te abandona",
+			"source": "Rexona"
+		},
+		{
+			"id": "nao-desisto",
+			"category": "propaganda",
+			"start": "Eu sou brasileiro",
+			"answer": "e não desisto nunca",
+			"source": "O Melhor do Brasil É o Brasileiro, campanha de 2004"
+		},
+		{
+			"id": "humilhados",
+			"category": "memes",
+			"start": "Os humilhados",
+			"answer": "serão exaltados"
+		},
+		{
+			"id": "bela-recatada",
+			"category": "memes",
+			"start": "Bela, recatada",
+			"answer": "e do lar"
+		},
+		{
+			"id": "tainha-vinho",
+			"category": "memes",
+			"start": "Tainha, vinho",
+			"answer": "e muito sexo",
+			"source": "Recado de Sálvio para Marilene, 2012"
+		},
+		{
+			"id": "alo-alo",
+			"category": "memes",
+			"start": "Alô, alô,",
+			"answer": "graças a Deus",
+			"source": "Inês Brasil"
+		},
+		{
+			"id": "casca-de-bala",
+			"category": "memes",
+			"start": "Casca de",
+			"answer": "bala",
+			"source": "Casca de Bala, de Thullio Milionário"
+		},
+		{
+			"id": "pede-cachimbo",
+			"category": "infancia",
+			"start": "Hoje é domingo,",
+			"answer": "pede cachimbo"
+		},
+		{
+			"id": "feijao-com-arroz",
+			"category": "infancia",
+			"start": "Um, dois,",
+			"answer": "feijão com arroz"
+		},
+		{
+			"id": "dedo-mindinho",
+			"category": "infancia",
+			"start": "Dedo mindinho,",
+			"answer": "seu vizinho"
+		},
+		{
+			"id": "toucinho",
+			"category": "infancia",
+			"start": "Cadê o toucinho que estava aqui?",
+			"answer": "O gato comeu"
+		},
+		{
+			"id": "canoa-virou",
+			"category": "infancia",
+			"start": "A canoa virou,",
+			"answer": "por deixá-la virar",
+			"accept": [
+				"pois deixaram ela virar",
+				"foi por deixar ela virar"
+			]
+		},
+		{
+			"id": "eu-tenho-um-sonho",
+			"category": "historia",
+			"start": "Eu tenho",
+			"answer": "um sonho",
+			"source": "Martin Luther King"
+		},
+		{
+			"id": "deus-dados",
+			"category": "historia",
+			"start": "Deus não joga",
+			"answer": "dados",
+			"accept": [
+				"dados com o universo"
+			],
+			"source": "Albert Einstein"
+		},
+		{
+			"id": "deus-morto",
+			"category": "historia",
+			"start": "Deus está",
+			"answer": "morto",
+			"source": "Friedrich Nietzsche"
+		},
+		{
+			"id": "decifra-me",
+			"category": "historia",
+			"start": "Decifra-me",
+			"answer": "ou te devoro",
+			"source": "Esfinge de Tebas"
+		},
+		{
+			"id": "alma-pequena",
+			"category": "historia",
+			"start": "Tudo vale a pena",
+			"answer": "se a alma não é pequena",
+			"source": "Mar Português, de Fernando Pessoa"
+		},
+		{
+			"id": "liberdade-igualdade",
+			"category": "historia",
+			"start": "Liberdade, igualdade,",
+			"answer": "fraternidade",
+			"source": "Lema da Revolução Francesa"
+		},
+		{
+			"id": "quem-nao-faz",
+			"category": "futebol",
+			"start": "Quem não faz,",
+			"answer": "leva",
+			"accept": [
+				"toma"
+			]
+		},
+		{
+			"id": "pode-isso",
+			"category": "futebol",
+			"start": "Pode isso,",
+			"answer": "Arnaldo?",
+			"source": "Galvão Bueno"
+		},
+		{
+			"id": "caixinha",
+			"category": "futebol",
+			"start": "O futebol é uma",
+			"answer": "caixinha de surpresas"
+		},
+		{
+			"id": "time-ganhando",
+			"category": "futebol",
+			"start": "Em time que está ganhando",
+			"answer": "não se mexe"
+		},
+		{
+			"id": "tricolor-paulista",
+			"category": "futebol",
+			"start": "Salve o tricolor paulista,",
+			"answer": "amado clube brasileiro",
+			"source": "Hino do São Paulo"
 		}
 	]
 }

@@ -759,6 +759,236 @@
 			"answer": "Amigo secreto",
 			"accept": ["Amigo oculto"],
 			"clue": "Sorteio de papelzinho no fim de ano que termina com dicas óbvias, chocolates genéricos e meias estampadas."
+		},
+		{
+			"id": "game-of-thrones",
+			"category": "filmes-series",
+			"answer": "Game of Thrones",
+			"clue": "Famílias nobres traem, casam e matam pelo trono de ferro enquanto dragões crescem e o inverno chega."
+		},
+		{
+			"id": "et",
+			"category": "filmes-series",
+			"answer": "E.T.",
+			"accept": [
+				"E.T. o Extraterrestre"
+			],
+			"clue": "Menino esconde alienígena enrugado de dedo luminoso no quarto e foge de bicicleta voadora diante da lua."
+		},
+		{
+			"id": "frozen",
+			"category": "filmes-series",
+			"answer": "Frozen",
+			"clue": "Rainha de tranças loiras congela o reino sem querer e canta sozinha na montanha construindo castelo de gelo."
+		},
+		{
+			"id": "procurando-nemo",
+			"category": "filmes-series",
+			"answer": "Procurando Nemo",
+			"clue": "Pai superprotetor de listras laranja cruza o oceano com amiga esquecida atrás do filhote levado por mergulhador."
+		},
+		{
+			"id": "cebolinha",
+			"category": "personagens",
+			"answer": "Cebolinha",
+			"clue": "Garoto de cinco fios espetados que troca letras ao falar e bola planos infalíveis contra a vizinha forte."
+		},
+		{
+			"id": "pinoquio",
+			"category": "personagens",
+			"answer": "Pinóquio",
+			"clue": "Boneco de madeira esculpido por Gepeto que sonha virar menino e cujo nariz cresce a cada mentira."
+		},
+		{
+			"id": "chapolin",
+			"category": "personagens",
+			"answer": "Chapolin",
+			"accept": [
+				"Chapolin Colorado",
+				"Polegar Vermelho"
+			],
+			"clue": "Herói atrapalhado de uniforme vermelho, anteninhas de vinil e marreta biônica que conta com a própria astúcia."
+		},
+		{
+			"id": "hulk",
+			"category": "personagens",
+			"answer": "Hulk",
+			"clue": "Cientista tímido exposto à radiação gama que fica verde, gigante e rasga a camisa quando sente raiva."
+		},
+		{
+			"id": "lasanha",
+			"category": "comidas",
+			"answer": "Lasanha",
+			"clue": "Camadas de massa larga intercaladas com molho, presunto e muito queijo gratinado no forno aos domingos."
+		},
+		{
+			"id": "pamonha",
+			"category": "comidas",
+			"answer": "Pamonha",
+			"clue": "Massa doce ou salgada de milho verde cozida na própria palha e anunciada por carro de som."
+		},
+		{
+			"id": "cachorro-quente",
+			"category": "comidas",
+			"answer": "Cachorro-quente",
+			"accept": [
+				"Hot dog"
+			],
+			"clue": "Pão comprido com salsicha, molho, milho, batata palha e até purê, vendido em carrinho na rua."
+		},
+		{
+			"id": "sorvete",
+			"category": "comidas",
+			"answer": "Sorvete",
+			"clue": "Sobremesa gelada servida em bola na casquinha que derrete na mão durante passeios de verão."
+		},
+		{
+			"id": "veneza",
+			"category": "lugares",
+			"answer": "Veneza",
+			"clue": "Cidade italiana sem carros onde gondoleiros cantam em canais estreitos e turistas usam máscaras de carnaval."
+		},
+		{
+			"id": "pao-de-acucar",
+			"category": "lugares",
+			"answer": "Pão de Açúcar",
+			"clue": "Morro carioca de granito na entrada da baía onde turistas sobem de bondinho para ver o pôr do sol."
+		},
+		{
+			"id": "las-vegas",
+			"category": "lugares",
+			"answer": "Las Vegas",
+			"clue": "Cidade americana no deserto cheia de cassinos, letreiros de neon, casamentos relâmpago e segredos que ficam por lá."
+		},
+		{
+			"id": "pantanal",
+			"category": "lugares",
+			"answer": "Pantanal",
+			"clue": "Maior planície alagada do mundo, lar de onças, jacarés e tuiuiús, que virou cenário de novela rural."
+		},
+		{
+			"id": "gisele-bundchen",
+			"category": "famosos",
+			"answer": "Gisele Bündchen",
+			"accept": [
+				"Gisele"
+			],
+			"clue": "Modelo gaúcha de cabelos ondulados que dominou passarelas do mundo e foi casada com astro do futebol americano."
+		},
+		{
+			"id": "marta",
+			"category": "famosos",
+			"answer": "Marta",
+			"clue": "Alagoana canhota da camisa dez, eleita seis vezes melhor do mundo nos gramados pela seleção feminina."
+		},
+		{
+			"id": "charles-chaplin",
+			"category": "famosos",
+			"answer": "Charles Chaplin",
+			"accept": [
+				"Carlitos",
+				"Chaplin"
+			],
+			"clue": "Gênio do cinema mudo de bigodinho, chapéu-coco e bengala que interpretou um vagabundo adorável."
+		},
+		{
+			"id": "tiradentes",
+			"category": "famosos",
+			"answer": "Tiradentes",
+			"clue": "Alferes mineiro barbudo enforcado por conspirar contra a Coroa portuguesa que virou feriado em abril."
+		},
+		{
+			"id": "raul-seixas",
+			"category": "musica",
+			"answer": "Raul Seixas",
+			"accept": [
+				"Raul",
+				"Raulzito"
+			],
+			"clue": "Roqueiro baiano de barba e óculos escuros, autoproclamado maluco beleza, cujo nome a plateia grita em qualquer show."
+		},
+		{
+			"id": "madonna",
+			"category": "musica",
+			"answer": "Madonna",
+			"clue": "Rainha do pop de sutiã de cone que provocou a Igreja e lotou Copacabana num show gratuito."
+		},
+		{
+			"id": "luiz-gonzaga",
+			"category": "musica",
+			"answer": "Luiz Gonzaga",
+			"accept": [
+				"Gonzagão"
+			],
+			"clue": "Sanfoneiro pernambucano de chapéu de couro, rei do baião, que cantou a seca e a saudade do sertão."
+		},
+		{
+			"id": "rita-lee",
+			"category": "musica",
+			"answer": "Rita Lee",
+			"clue": "Roqueira paulistana de franja ruiva e óculos coloridos que saiu dos Mutantes e cantou sobre lança-perfume."
+		},
+		{
+			"id": "boliche",
+			"category": "esportes-jogos",
+			"answer": "Boliche",
+			"clue": "Esporte de sapato alugado em que se arremessa bola pesada com três furos para derrubar dez pinos."
+		},
+		{
+			"id": "sudoku",
+			"category": "esportes-jogos",
+			"answer": "Sudoku",
+			"clue": "Passatempo de lógica numa grade de nove por nove em que nenhum número repete na linha ou coluna."
+		},
+		{
+			"id": "pebolim",
+			"category": "esportes-jogos",
+			"answer": "Pebolim",
+			"accept": [
+				"Totó",
+				"Futebol de mesa",
+				"Fla-Flu"
+			],
+			"clue": "Mesa de bar com bonequinhos presos em barras giratórias que chutam uma bolinha até o gol adversário."
+		},
+		{
+			"id": "surfe",
+			"category": "esportes-jogos",
+			"answer": "Surfe",
+			"clue": "Esporte de praia em que atletas de parafina e prancha entram no tubo antes que a onda quebre."
+		},
+		{
+			"id": "elevador",
+			"category": "cotidiano",
+			"answer": "Elevador",
+			"clue": "Caixa de metal com espelho onde vizinhos sobem calados, comentam o clima e apertam botões repetidas vezes."
+		},
+		{
+			"id": "despertador",
+			"category": "cotidiano",
+			"answer": "Despertador",
+			"accept": [
+				"Alarme"
+			],
+			"clue": "Inimigo barulhento das manhãs que todo mundo adia por mais cinco minutos antes de sair atrasado."
+		},
+		{
+			"id": "guarda-chuva",
+			"category": "cotidiano",
+			"answer": "Guarda-chuva",
+			"accept": [
+				"Sombrinha"
+			],
+			"clue": "Objeto dobrável que vira do avesso no vento, some em ônibus e nunca está na bolsa durante o temporal."
+		},
+		{
+			"id": "horoscopo",
+			"category": "cotidiano",
+			"answer": "Horóscopo",
+			"accept": [
+				"Signo"
+			],
+			"clue": "Previsão diária que culpa Mercúrio retrógrado pelos problemas e muda conforme a data do seu nascimento."
 		}
 	]
 }

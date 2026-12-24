@@ -95,6 +95,485 @@
 			"question": "Qual é a montanha mais alta do mundo acima do nível do mar?",
 			"options": ["K2", "Everest", "Aconcágua", "Kilimanjaro"],
 			"answer": 1
+		},
+		{
+			"category": "Geografia",
+			"question": "Qual é a capital do Canadá?",
+			"options": ["Toronto", "Ottawa", "Montreal", "Vancouver"],
+			"answer": 1
+		},
+		{
+			"category": "Geografia",
+			"question": "Qual destes países não faz fronteira com o Brasil?",
+			"options": [
+				"Chile",
+				"Peru",
+				"Suriname",
+				"Bolívia"
+			],
+			"answer": 0
+		},
+		{
+			"category": "Geografia",
+			"question": "Em que país fica Machu Picchu?",
+			"options": [
+				"Bolívia",
+				"Equador",
+				"Peru",
+				"Colômbia"
+			],
+			"answer": 2
+		},
+		{
+			"category": "Geografia",
+			"question": "Qual é o maior país do mundo em área?",
+			"options": [
+				"China",
+				"Canadá",
+				"Estados Unidos",
+				"Rússia"
+			],
+			"answer": 3
+		},
+		{
+			"category": "Geografia",
+			"question": "Qual é a capital da Turquia?",
+			"options": [
+				"Ancara",
+				"Istambul",
+				"Izmir",
+				"Antália"
+			],
+			"answer": 0
+		},
+		{
+			"category": "Geografia",
+			"question": "Qual é o maior deserto quente do mundo?",
+			"options": [
+				"Atacama",
+				"Saara",
+				"Gobi",
+				"Kalahari"
+			],
+			"answer": 1
+		},
+		{
+			"category": "Brasil",
+			"question": "Qual é a capital do Acre?",
+			"options": [
+				"Porto Velho",
+				"Macapá",
+				"Rio Branco",
+				"Boa Vista"
+			],
+			"answer": 2
+		},
+		{
+			"category": "Brasil",
+			"question": "Qual foi a primeira capital do Brasil?",
+			"options": [
+				"Rio de Janeiro",
+				"Salvador",
+				"São Paulo",
+				"Olinda"
+			],
+			"answer": 1
+		},
+		{
+			"category": "Brasil",
+			"question": "Em que estado ficam os Lençóis Maranhenses?",
+			"options": [
+				"Maranhão",
+				"Ceará",
+				"Piauí",
+				"Bahia"
+			],
+			"answer": 0
+		},
+		{
+			"category": "Brasil",
+			"question": "Qual é o menor estado do Brasil em área?",
+			"options": [
+				"Alagoas",
+				"Rio de Janeiro",
+				"Sergipe",
+				"Espírito Santo"
+			],
+			"answer": 2
+		},
+		{
+			"category": "Brasil",
+			"question": "Quem proclamou a República no Brasil?",
+			"options": [
+				"Dom Pedro I",
+				"Marechal Deodoro",
+				"Getúlio Vargas",
+				"Rui Barbosa"
+			],
+			"answer": 1
+		},
+		{
+			"category": "Brasil",
+			"question": "Em que cidade fica o Pelourinho, com seu casario colorido?",
+			"options": [
+				"Recife",
+				"Olinda",
+				"Ouro Preto",
+				"Salvador"
+			],
+			"answer": 3
+		},
+		{
+			"category": "História",
+			"question": "Quem foi o primeiro presidente dos Estados Unidos?",
+			"options": [
+				"Abraham Lincoln",
+				"Thomas Jefferson",
+				"George Washington",
+				"Benjamin Franklin"
+			],
+			"answer": 2
+		},
+		{
+			"category": "História",
+			"question": "Em que ano começou a Segunda Guerra Mundial?",
+			"options": [
+				"1914",
+				"1936",
+				"1939",
+				"1941"
+			],
+			"answer": 2
+		},
+		{
+			"category": "História",
+			"question": "Quem era o líder da União Soviética no fim da Segunda Guerra?",
+			"options": [
+				"Lênin",
+				"Stalin",
+				"Gorbachev",
+				"Kruschev"
+			],
+			"answer": 1
+		},
+		{
+			"category": "História",
+			"question": "Em que país começou a Revolução Industrial?",
+			"options": [
+				"Inglaterra",
+				"França",
+				"Alemanha",
+				"Estados Unidos"
+			],
+			"answer": 0
+		},
+		{
+			"category": "História",
+			"question": "Que povo construiu a cidade de Tenochtitlán?",
+			"options": [
+				"Incas",
+				"Maias",
+				"Astecas",
+				"Olmecas"
+			],
+			"answer": 2
+		},
+		{
+			"category": "História",
+			"question": "De que país Nelson Mandela foi presidente?",
+			"options": [
+				"Nigéria",
+				"África do Sul",
+				"Quênia",
+				"Angola"
+			],
+			"answer": 1
+		},
+		{
+			"category": "Ciência",
+			"question": "Qual planeta é conhecido como Planeta Vermelho?",
+			"options": [
+				"Vênus",
+				"Mercúrio",
+				"Marte",
+				"Júpiter"
+			],
+			"answer": 2
+		},
+		{
+			"category": "Ciência",
+			"question": "Qual é o elemento químico mais abundante do Universo?",
+			"options": [
+				"Oxigênio",
+				"Hidrogênio",
+				"Hélio",
+				"Carbono"
+			],
+			"answer": 1
+		},
+		{
+			"category": "Ciência",
+			"question": "Qual é a fórmula química do sal de cozinha?",
+			"options": [
+				"NaCl",
+				"H2O",
+				"CO2",
+				"KCl"
+			],
+			"answer": 0
+		},
+		{
+			"category": "Ciência",
+			"question": "Quem propôs a teoria da evolução pela seleção natural, em \"A Origem das Espécies\"?",
+			"options": [
+				"Isaac Newton",
+				"Gregor Mendel",
+				"Charles Darwin",
+				"Louis Pasteur"
+			],
+			"answer": 2
+		},
+		{
+			"category": "Ciência",
+			"question": "Qual gás é o mais abundante na atmosfera da Terra?",
+			"options": [
+				"Oxigênio",
+				"Nitrogênio",
+				"Gás carbônico",
+				"Argônio"
+			],
+			"answer": 1
+		},
+		{
+			"category": "Corpo humano",
+			"question": "Qual é o maior órgão do corpo humano?",
+			"options": [
+				"Fígado",
+				"Pulmão",
+				"Intestino",
+				"Pele"
+			],
+			"answer": 3
+		},
+		{
+			"category": "Corpo humano",
+			"question": "Que órgão produz a insulina?",
+			"options": [
+				"Fígado",
+				"Pâncreas",
+				"Rim",
+				"Baço"
+			],
+			"answer": 1
+		},
+		{
+			"category": "Corpo humano",
+			"question": "Qual tipo sanguíneo é o doador universal de hemácias?",
+			"options": [
+				"AB positivo",
+				"A negativo",
+				"O negativo",
+				"B positivo"
+			],
+			"answer": 2
+		},
+		{
+			"category": "Corpo humano",
+			"question": "Onde fica o menor osso do corpo humano?",
+			"options": [
+				"Na orelha",
+				"No nariz",
+				"No dedinho do pé",
+				"Na mão"
+			],
+			"answer": 0
+		},
+		{
+			"category": "Animais",
+			"question": "Qual é o maior animal do mundo?",
+			"options": [
+				"Elefante-africano",
+				"Baleia-azul",
+				"Tubarão-baleia",
+				"Lula-gigante"
+			],
+			"answer": 1
+		},
+		{
+			"category": "Animais",
+			"question": "Qual destes animais é um mamífero?",
+			"options": [
+				"Tubarão",
+				"Pinguim",
+				"Golfinho",
+				"Tartaruga"
+			],
+			"answer": 2
+		},
+		{
+			"category": "Animais",
+			"question": "Qual é a maior ave do mundo?",
+			"options": [
+				"Avestruz",
+				"Ema",
+				"Condor-dos-andes",
+				"Pinguim-imperador"
+			],
+			"answer": 0
+		},
+		{
+			"category": "Animais",
+			"question": "O que os coalas comem?",
+			"options": [
+				"Bambu",
+				"Folhas de eucalipto",
+				"Peixe",
+				"Formigas"
+			],
+			"answer": 1
+		},
+		{
+			"category": "Literatura",
+			"question": "Quem escreveu \"Romeu e Julieta\"?",
+			"options": [
+				"Charles Dickens",
+				"Victor Hugo",
+				"William Shakespeare",
+				"Oscar Wilde"
+			],
+			"answer": 2
+		},
+		{
+			"category": "Literatura",
+			"question": "Quem escreveu \"O Pequeno Príncipe\"?",
+			"options": [
+				"Antoine de Saint-Exupéry",
+				"Júlio Verne",
+				"Lewis Carroll",
+				"C. S. Lewis"
+			],
+			"answer": 0
+		},
+		{
+			"category": "Literatura",
+			"question": "Quem escreveu \"A Hora da Estrela\"?",
+			"options": [
+				"Cecília Meireles",
+				"Rachel de Queiroz",
+				"Lygia Fagundes Telles",
+				"Clarice Lispector"
+			],
+			"answer": 3
+		},
+		{
+			"category": "Arte",
+			"question": "Quem pintou \"A Noite Estrelada\"?",
+			"options": [
+				"Claude Monet",
+				"Vincent van Gogh",
+				"Pablo Picasso",
+				"Salvador Dalí"
+			],
+			"answer": 1
+		},
+		{
+			"category": "Arte",
+			"question": "Quem pintou o \"Abaporu\"?",
+			"options": [
+				"Anita Malfatti",
+				"Candido Portinari",
+				"Tarsila do Amaral",
+				"Di Cavalcanti"
+			],
+			"answer": 2
+		},
+		{
+			"category": "Arte",
+			"question": "Em que cidade fica o Museu do Louvre?",
+			"options": [
+				"Londres",
+				"Roma",
+				"Madri",
+				"Paris"
+			],
+			"answer": 3
+		},
+		{
+			"category": "Esporte",
+			"question": "Quantas Copas do Mundo a seleção brasileira masculina ganhou até 2022?",
+			"options": [
+				"4",
+				"5",
+				"6",
+				"7"
+			],
+			"answer": 1
+		},
+		{
+			"category": "Esporte",
+			"question": "Em que cidade foram as Olimpíadas de 2016?",
+			"options": [
+				"Londres",
+				"Pequim",
+				"Rio de Janeiro",
+				"Tóquio"
+			],
+			"answer": 2
+		},
+		{
+			"category": "Esporte",
+			"question": "Em que esporte Gustavo Kuerten foi número 1 do mundo?",
+			"options": [
+				"Tênis",
+				"Vôlei",
+				"Natação",
+				"Judô"
+			],
+			"answer": 0
+		},
+		{
+			"category": "Cinema e TV",
+			"question": "Quem dirigiu \"Titanic\" e \"Avatar\"?",
+			"options": [
+				"Steven Spielberg",
+				"James Cameron",
+				"Christopher Nolan",
+				"Martin Scorsese"
+			],
+			"answer": 1
+		},
+		{
+			"category": "Cinema e TV",
+			"question": "Qual filme brasileiro ganhou o Oscar de melhor filme internacional em 2025?",
+			"options": [
+				"Cidade de Deus",
+				"Central do Brasil",
+				"Ainda Estou Aqui",
+				"Tropa de Elite"
+			],
+			"answer": 2
+		},
+		{
+			"category": "Música",
+			"question": "Quantas cordas tem um violão comum?",
+			"options": [
+				"4",
+				"5",
+				"6",
+				"7"
+			],
+			"answer": 2
+		},
+		{
+			"category": "Mundo",
+			"question": "Qual é a língua com mais falantes nativos no mundo?",
+			"options": [
+				"Inglês",
+				"Espanhol",
+				"Hindi",
+				"Mandarim"
+			],
+			"answer": 3
 		}
 	]
 }

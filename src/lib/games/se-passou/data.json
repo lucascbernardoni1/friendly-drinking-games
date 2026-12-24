@@ -1092,6 +1092,281 @@
 			"question": "Qual a altura da Torre Eiffel, contando as antenas, em metros?",
 			"answer": 330,
 			"unit": "m"
+		},
+		{
+			"id": "baralho-cartas",
+			"category": "cotidiano",
+			"question": "Quantas cartas tem um baralho completo, sem contar os curingas?",
+			"answer": 52,
+			"unit": "cartas"
+		},
+		{
+			"id": "dado-pontos",
+			"category": "cotidiano",
+			"question": "Quantos pontinhos tem um dado comum, somando as seis faces?",
+			"answer": 21,
+			"unit": "pontinhos"
+		},
+		{
+			"id": "moeda-1-real-diametro",
+			"category": "cotidiano",
+			"question": "Qual o diâmetro de uma moeda de R$ 1, em milímetros?",
+			"answer": 27,
+			"unit": "mm"
+		},
+		{
+			"id": "chassi-caracteres",
+			"category": "cotidiano",
+			"question": "Quantos caracteres tem o número do chassi de um carro?",
+			"answer": 17,
+			"unit": "caracteres"
+		},
+		{
+			"id": "mega-sena-combinacoes",
+			"category": "cotidiano",
+			"question": "Quantas apostas diferentes de 6 números existem na Mega-Sena?",
+			"answer": 50063860,
+			"unit": "apostas"
+		},
+		{
+			"id": "coluna-vertebras-bebe",
+			"category": "corpo",
+			"question": "Quantas vértebras tem a coluna de um bebê, antes de algumas se fundirem?",
+			"answer": 33,
+			"unit": "vértebras"
+		},
+		{
+			"id": "cromossomos",
+			"category": "corpo",
+			"question": "Quantos cromossomos tem uma célula humana comum?",
+			"answer": 46,
+			"unit": "cromossomos"
+		},
+		{
+			"id": "gravidez-dias",
+			"category": "corpo",
+			"question": "Quantos dias dura uma gravidez, contando da última menstruação?",
+			"answer": 280,
+			"unit": "dias"
+		},
+		{
+			"id": "homem-mais-alto",
+			"category": "corpo",
+			"question": "Quantos centímetros media Robert Wadlow, o homem mais alto já registrado?",
+			"answer": 272,
+			"unit": "cm"
+		},
+		{
+			"id": "pessoa-mais-velha",
+			"category": "corpo",
+			"question": "Com quantos anos morreu Jeanne Calment, a pessoa que mais viveu com idade comprovada?",
+			"answer": 122,
+			"unit": "anos"
+		},
+		{
+			"id": "abelha-olhos",
+			"category": "natureza",
+			"question": "Quantos olhos tem uma abelha?",
+			"answer": 5,
+			"unit": "olhos"
+		},
+		{
+			"id": "cachorro-dentes",
+			"category": "natureza",
+			"question": "Quantos dentes tem um cachorro adulto?",
+			"answer": 42,
+			"unit": "dentes"
+		},
+		{
+			"id": "ovo-galinha-chocar",
+			"category": "natureza",
+			"question": "Quantos dias um ovo de galinha leva para chocar?",
+			"answer": 21,
+			"unit": "dias"
+		},
+		{
+			"id": "canguru-gestacao",
+			"category": "natureza",
+			"question": "Quantos dias dura a gestação de um canguru-vermelho, antes de o filhote ir para a bolsa?",
+			"answer": 33,
+			"unit": "dias"
+		},
+		{
+			"id": "tartaruga-jonathan",
+			"category": "natureza",
+			"question": "Em que ano nasceu, segundo a estimativa, a tartaruga Jonathan, famosa por passar dos 190 anos?",
+			"answer": 1832
+		},
+		{
+			"id": "minas-gerais-municipios",
+			"category": "geografia",
+			"question": "Quantos municípios tem Minas Gerais?",
+			"answer": 853,
+			"unit": "municípios"
+		},
+		{
+			"id": "salto-angel-altura",
+			"category": "geografia",
+			"question": "Qual a altura do Salto Ángel, na Venezuela, a cachoeira mais alta do mundo, em metros?",
+			"answer": 979,
+			"unit": "m"
+		},
+		{
+			"id": "lago-baikal-profundidade",
+			"category": "geografia",
+			"question": "Qual a profundidade máxima do Lago Baikal, na Rússia, o mais fundo do mundo, em metros?",
+			"answer": 1642,
+			"unit": "m"
+		},
+		{
+			"id": "canal-panama-comprimento",
+			"category": "geografia",
+			"question": "Qual o comprimento do Canal do Panamá, em quilômetros?",
+			"answer": 82,
+			"unit": "km"
+		},
+		{
+			"id": "franca-fusos",
+			"category": "geografia",
+			"question": "Quantos fusos horários a França usa, contando os territórios fora da Europa?",
+			"answer": 12,
+			"unit": "fusos"
+		},
+		{
+			"id": "brasilia-inauguracao",
+			"category": "historia",
+			"question": "Em que ano Brasília foi inaugurada?",
+			"answer": 1960
+		},
+		{
+			"id": "voto-feminino-brasil",
+			"category": "historia",
+			"question": "Em que ano o voto feminino passou a valer em todo o Brasil?",
+			"answer": 1932
+		},
+		{
+			"id": "chernobyl-ano",
+			"category": "historia",
+			"question": "Em que ano explodiu o reator da usina de Chernobyl?",
+			"answer": 1986
+		},
+		{
+			"id": "magalhaes-sobreviventes",
+			"category": "historia",
+			"question": "Dos cerca de 270 homens que partiram com Fernão de Magalhães, quantos completaram a volta ao mundo no navio Victoria?",
+			"answer": 18,
+			"unit": "homens"
+		},
+		{
+			"id": "pedro-ii-maioridade",
+			"category": "historia",
+			"question": "Com quantos anos Dom Pedro II foi declarado maior de idade para assumir o trono?",
+			"answer": 14,
+			"unit": "anos"
+		},
+		{
+			"id": "copa-2026-jogos",
+			"category": "esporte",
+			"question": "Quantos jogos teve a Copa do Mundo de 2026?",
+			"answer": 104,
+			"unit": "jogos"
+		},
+		{
+			"id": "fontaine-gols-1958",
+			"category": "esporte",
+			"question": "Quantos gols o francês Just Fontaine marcou na Copa de 1958, recorde numa única edição?",
+			"answer": 13,
+			"unit": "gols"
+		},
+		{
+			"id": "salto-distancia-recorde",
+			"category": "esporte",
+			"question": "Qual o recorde mundial do salto em distância masculino, em metros?",
+			"answer": 8.95,
+			"unit": "m"
+		},
+		{
+			"id": "boliche-perfeito",
+			"category": "esporte",
+			"question": "Quantos pontos vale uma partida perfeita de boliche?",
+			"answer": 300,
+			"unit": "pontos"
+		},
+		{
+			"id": "paris-2024-medalhas",
+			"category": "esporte",
+			"question": "Quantas medalhas o Brasil ganhou nas Olimpíadas de Paris, em 2024?",
+			"answer": 20,
+			"unit": "medalhas"
+		},
+		{
+			"id": "venus-temperatura",
+			"category": "ciencia",
+			"question": "Qual a temperatura média da superfície de Vênus, em °C?",
+			"answer": 464,
+			"unit": "°C"
+		},
+		{
+			"id": "proxima-centauri-distancia",
+			"category": "ciencia",
+			"question": "A quantos anos-luz fica Proxima Centauri, a estrela mais próxima do Sol?",
+			"answer": 4.25,
+			"unit": "anos-luz"
+		},
+		{
+			"id": "cometa-halley",
+			"category": "ciencia",
+			"question": "De quantos em quantos anos o cometa Halley passa perto da Terra, mais ou menos?",
+			"answer": 76,
+			"unit": "anos"
+		},
+		{
+			"id": "netuno-ano",
+			"category": "ciencia",
+			"question": "Quantos anos da Terra Netuno leva para dar uma volta no Sol?",
+			"answer": 164.8,
+			"unit": "anos"
+		},
+		{
+			"id": "terra-agua",
+			"category": "ciencia",
+			"question": "Quantos por cento da superfície da Terra são cobertos por água, mais ou menos?",
+			"answer": 71,
+			"unit": "%"
+		},
+		{
+			"id": "game-of-thrones-episodios",
+			"category": "cultura",
+			"question": "Quantos episódios tem Game of Thrones, somando todas as temporadas?",
+			"answer": 73,
+			"unit": "episódios"
+		},
+		{
+			"id": "mona-lisa-altura",
+			"category": "cultura",
+			"question": "Qual a altura do quadro da Mona Lisa, em centímetros?",
+			"answer": 77,
+			"unit": "cm"
+		},
+		{
+			"id": "round-6-participantes",
+			"category": "cultura",
+			"question": "Quantos participantes entram no jogo na primeira temporada de Round 6?",
+			"answer": 456,
+			"unit": "participantes"
+		},
+		{
+			"id": "youtube-fundacao",
+			"category": "cultura",
+			"question": "Em que ano o YouTube foi criado?",
+			"answer": 2005
+		},
+		{
+			"id": "bohemian-rhapsody-segundos",
+			"category": "cultura",
+			"question": "Quantos segundos dura Bohemian Rhapsody, do Queen, na versão original?",
+			"answer": 355,
+			"unit": "segundos"
 		}
 	]
 }

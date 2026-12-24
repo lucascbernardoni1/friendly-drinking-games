@@ -8,7 +8,7 @@ import type { TarjaPretaData } from '#lib/games/tarja-preta/types.ts';
 test('tarja-preta/data.json passa na validação completa sem vazamentos nem variantes redundantes', () => {
 	const validated = validateTarjaPretaData(data as TarjaPretaData);
 	assert.equal(validated.categories.length, 8);
-	assert.equal(validated.items.length, 120);
+	assert.equal(validated.items.length, 152);
 
 	// Todas as categorias têm a mesma quantidade de itens e ids ASCII em kebab-case.
 	const counts = new Map<string, number>();
@@ -18,7 +18,7 @@ test('tarja-preta/data.json passa na validação completa sem vazamentos nem var
 		counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
 	}
 	for (const cat of validated.categories) {
-		assert.equal(counts.get(cat.id), 15, `categoria ${cat.id} deveria ter 15 itens`);
+		assert.equal(counts.get(cat.id), 19, `categoria ${cat.id} deveria ter 19 itens`);
 	}
 });
 

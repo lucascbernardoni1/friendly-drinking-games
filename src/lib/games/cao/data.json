@@ -527,6 +527,246 @@
 			"answer": "Churrasco / carne grelhada",
 			"aliases": ["churrasco", "carne", "bife", "carne queimada", "metal quente", "polvora"],
 			"note": "O aroma vem de partículas ionizadas que reagem com o oxigênio ao entrar na estação."
+		},
+		{
+			"id": "pinguim-pedrinha",
+			"category": "animais",
+			"prompt": "Na época do namoro, o macho do pinguim-gentoo costuma levar para a fêmea ____.",
+			"answer": "Uma pedrinha",
+			"aliases": ["pedra", "pedras", "pedrinhas", "uma pedra bonita", "pedra pro ninho"],
+			"note": "As pedras viram ninho e são tão disputadas que os pinguins roubam as dos vizinhos."
+		},
+		{
+			"id": "flamingo-cor",
+			"category": "animais",
+			"prompt": "Os flamingos só ficam cor-de-rosa por causa da comida. Quando nascem, eles são ____.",
+			"answer": "Cinza",
+			"aliases": [
+				"cinzas",
+				"cinzentos",
+				"acinzentados"
+			],
+			"note": "O rosa vem dos carotenoides das algas e dos crustáceos que eles comem."
+		},
+		{
+			"id": "preguica-chao",
+			"category": "animais",
+			"prompt": "Cerca de uma vez por semana, a preguiça desce da árvore até o chão para ____.",
+			"answer": "Fazer cocô",
+			"aliases": [
+				"cagar",
+				"defecar",
+				"coco",
+				"ir ao banheiro",
+				"fazer as necessidades",
+				"fazer coco no chao"
+			],
+			"note": "Os cientistas ainda discutem por que ela se arrisca tanto só para isso."
+		},
+		{
+			"id": "finlandia-esposas",
+			"category": "bizarro",
+			"prompt": "A Finlândia criou um campeonato mundial de corrida em que os homens carregam ____.",
+			"answer": "A esposa",
+			"aliases": [
+				"esposas",
+				"mulher",
+				"mulheres",
+				"a propria esposa",
+				"a mulher",
+				"a propria mulher"
+			],
+			"note": "O prêmio tradicional é o peso da mulher em cerveja."
+		},
+		{
+			"id": "dinamarca-canela",
+			"category": "bizarro",
+			"prompt": "Na Dinamarca, quem faz 25 anos solteiro pode levar dos amigos um banho de ____.",
+			"answer": "Canela",
+			"aliases": [
+				"canela em po",
+				"po de canela"
+			],
+			"note": "Aos 30, se continuar solteiro, a canela vira pimenta."
+		},
+		{
+			"id": "corrida-queijo",
+			"category": "bizarro",
+			"prompt": "Todo ano, em Cooper's Hill, na Inglaterra, uma multidão despenca morro abaixo correndo atrás de ____.",
+			"answer": "Um queijo",
+			"aliases": [
+				"queijo",
+				"um queijo rolando",
+				"queijos",
+				"roda de queijo",
+				"uma roda de queijo"
+			],
+			"note": "Quem chega primeiro lá embaixo leva o queijo para casa."
+		},
+		{
+			"id": "defenestrar",
+			"category": "dicionario",
+			"prompt": "No dicionário, 'defenestrar' significa ____.",
+			"answer": "Jogar pela janela",
+			"aliases": [
+				"atirar pela janela",
+				"jogar alguem pela janela",
+				"jogar algo pela janela",
+				"lancar pela janela",
+				"arremessar pela janela"
+			],
+			"note": "Vem do latim 'fenestra', janela. Em Praga, um caso desses em 1618 ajudou a começar uma guerra."
+		},
+		{
+			"id": "onicofagia",
+			"category": "dicionario",
+			"prompt": "Na medicina, 'onicofagia' é o nome do hábito de ____.",
+			"answer": "Roer as unhas",
+			"aliases": [
+				"roer unha",
+				"roer unhas",
+				"roer a unha",
+				"comer unha",
+				"comer as unhas"
+			],
+			"note": "Vem do grego 'ónyx', unha, e 'phagein', comer."
+		},
+		{
+			"id": "singulto",
+			"category": "dicionario",
+			"prompt": "Nos livros de medicina, 'singulto' é o nome do ____.",
+			"answer": "Soluço",
+			"aliases": [
+				"solucos",
+				"solucar"
+			],
+			"note": "O caso mais longo já registrado durou 68 anos."
+		},
+		{
+			"id": "brigadeiro-candidato",
+			"category": "brasil",
+			"prompt": "O doce brigadeiro ganhou esse nome por causa de ____.",
+			"answer": "Um candidato a presidente",
+			"aliases": [
+				"eduardo gomes",
+				"brigadeiro eduardo gomes",
+				"candidato a presidente",
+				"uma eleicao",
+				"um militar",
+				"um politico",
+				"uma campanha eleitoral"
+			],
+			"note": "O brigadeiro Eduardo Gomes disputou a eleição de 1945, e o doce ajudou na campanha."
+		},
+		{
+			"id": "guerra-da-lagosta",
+			"category": "brasil",
+			"prompt": "Nos anos 1960, Brasil e França mandaram navios de guerra para o mar por causa de uma briga por ____.",
+			"answer": "Lagosta",
+			"aliases": [
+				"lagostas",
+				"pesca de lagosta",
+				"a pesca da lagosta"
+			],
+			"note": "A Guerra da Lagosta terminou sem nenhum tiro."
+		},
+		{
+			"id": "ilha-das-cobras",
+			"category": "brasil",
+			"prompt": "No litoral de São Paulo, a visita à Ilha da Queimada Grande é proibida por causa das ____.",
+			"answer": "Cobras venenosas",
+			"aliases": [
+				"cobras",
+				"serpentes",
+				"cobra",
+				"jararacas",
+				"jararaca ilhoa",
+				"viboras"
+			],
+			"note": "É o único lugar do mundo onde vive a jararaca-ilhoa."
+		},
+		{
+			"id": "estrasburgo-danca",
+			"category": "historia",
+			"prompt": "Em 1518, em Estrasburgo, uma multidão passou semanas sem conseguir parar de ____.",
+			"answer": "Dançar",
+			"aliases": [
+				"dancar sem parar",
+				"danca"
+			],
+			"note": "Até hoje ninguém sabe direito o motivo da 'praga da dança'."
+		},
+		{
+			"id": "boston-melaco",
+			"category": "historia",
+			"prompt": "Em 1919, um tanque estourou e uma onda gigante matou 21 pessoas em Boston. Era uma onda de ____.",
+			"answer": "Melaço",
+			"aliases": [
+				"melado",
+				"melaco de cana",
+				"melado de cana"
+			],
+			"note": "A onda chegou a uns 56 km/h, e dizem que o cheiro doce ficou por décadas."
+		},
+		{
+			"id": "holanda-tulipa",
+			"category": "historia",
+			"prompt": "Na Holanda do século 17, dava para trocar uma casa por um único bulbo de ____.",
+			"answer": "Tulipa",
+			"aliases": [
+				"tulipas",
+				"flor",
+				"flores"
+			],
+			"note": "A febre das tulipas acabou de repente em 1637, quando os compradores sumiram."
+		},
+		{
+			"id": "viagra-angina",
+			"category": "cultura",
+			"prompt": "Os cientistas que criaram o Viagra estavam tentando tratar ____.",
+			"answer": "Problemas no coração",
+			"aliases": [
+				"angina",
+				"dor no peito",
+				"coracao",
+				"doenca do coracao",
+				"problema no coracao",
+				"problemas cardiacos",
+				"pressao alta",
+				"hipertensao"
+			],
+			"note": "O efeito colateral dos testes virou o produto."
+		},
+		{
+			"id": "bluetooth-rei",
+			"category": "cultura",
+			"prompt": "A tecnologia Bluetooth tem esse nome em homenagem a ____.",
+			"answer": "Um rei viking",
+			"aliases": [
+				"rei",
+				"rei viking",
+				"um rei",
+				"um viking",
+				"viking",
+				"rei da dinamarca",
+				"harald bluetooth"
+			],
+			"note": "Harald 'Dente Azul' uniu povos da Dinamarca, e a tecnologia queria unir aparelhos."
+		},
+		{
+			"id": "pringles-cinzas",
+			"category": "cultura",
+			"prompt": "Parte das cinzas de Fredric Baur, criador da embalagem da Pringles, foi enterrada em ____.",
+			"answer": "Uma lata de Pringles",
+			"aliases": [
+				"lata de pringles",
+				"pringles",
+				"lata de batata",
+				"um tubo de pringles",
+				"tubo de pringles",
+				"embalagem de pringles"
+			],
+			"note": "Foi um pedido dele, e os filhos pararam para comprar a lata a caminho do enterro."
 		}
 	]
 }

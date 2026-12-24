@@ -1041,6 +1041,286 @@
 			"id": "comida-de-vo",
 			"category": "infancia",
 			"text": "Uma comida de vó"
+		},
+		{
+			"id": "comida-mexicana",
+			"category": "comida",
+			"text": "Uma comida mexicana"
+		},
+		{
+			"id": "recheio-de-tapioca",
+			"category": "comida",
+			"text": "Um recheio de tapioca"
+		},
+		{
+			"id": "fruta-com-caroco",
+			"category": "comida",
+			"text": "Uma fruta com caroço"
+		},
+		{
+			"id": "sabor-de-bolo",
+			"category": "comida",
+			"text": "Um sabor de bolo"
+		},
+		{
+			"id": "coisa-da-salada",
+			"category": "comida",
+			"text": "Algo que vai em toda salada"
+		},
+		{
+			"id": "cobertura-de-sorvete",
+			"category": "comida",
+			"text": "Uma cobertura de sorvete"
+		},
+		{
+			"id": "comida-com-a-mao",
+			"category": "comida",
+			"text": "Uma comida que se come com a mão"
+		},
+		{
+			"id": "coisa-da-geladeira",
+			"category": "casa",
+			"text": "Algo que tem em toda geladeira"
+		},
+		{
+			"id": "debaixo-da-cama",
+			"category": "casa",
+			"text": "Algo que se acha debaixo da cama"
+		},
+		{
+			"id": "coisa-da-varanda",
+			"category": "casa",
+			"text": "Algo que fica na varanda"
+		},
+		{
+			"id": "usa-pilha",
+			"category": "casa",
+			"text": "Algo que usa pilha"
+		},
+		{
+			"id": "dentro-do-guarda-roupa",
+			"category": "casa",
+			"text": "Algo que fica no guarda-roupa"
+		},
+		{
+			"id": "motivo-de-briga-em-casa",
+			"category": "casa",
+			"text": "Um motivo de briga em casa"
+		},
+		{
+			"id": "esquece-ligado",
+			"category": "casa",
+			"text": "Algo que se esquece ligado"
+		},
+		{
+			"id": "bicho-que-bota-ovo",
+			"category": "bichos",
+			"text": "Um bicho que bota ovo"
+		},
+		{
+			"id": "bicho-com-casco",
+			"category": "bichos",
+			"text": "Um bicho com casco"
+		},
+		{
+			"id": "bicho-do-pantanal",
+			"category": "bichos",
+			"text": "Um bicho do Pantanal"
+		},
+		{
+			"id": "bicho-esperto",
+			"category": "bichos",
+			"text": "Um bicho esperto"
+		},
+		{
+			"id": "bicho-que-dorme-muito",
+			"category": "bichos",
+			"text": "Um bicho que dorme muito"
+		},
+		{
+			"id": "bicho-de-desenho-animado",
+			"category": "bichos",
+			"text": "Um bicho famoso de desenho animado"
+		},
+		{
+			"id": "som-de-bicho",
+			"category": "bichos",
+			"text": "Um barulho de bicho"
+		},
+		{
+			"id": "praia-do-nordeste",
+			"category": "brasil",
+			"text": "Uma praia do Nordeste"
+		},
+		{
+			"id": "cidade-de-sao-paulo",
+			"category": "brasil",
+			"text": "Uma cidade do estado de São Paulo"
+		},
+		{
+			"id": "estado-do-norte",
+			"category": "brasil",
+			"text": "Um estado do Norte"
+		},
+		{
+			"id": "prato-mineiro",
+			"category": "brasil",
+			"text": "Uma comida mineira"
+		},
+		{
+			"id": "comida-baiana",
+			"category": "brasil",
+			"text": "Uma comida baiana"
+		},
+		{
+			"id": "coisa-de-festa-junina",
+			"category": "brasil",
+			"text": "Algo que tem em toda festa junina"
+		},
+		{
+			"id": "personagem-do-sitio",
+			"category": "brasil",
+			"text": "Um personagem do Sítio do Picapau Amarelo"
+		},
+		{
+			"id": "cantor-de-pagode",
+			"category": "famosos",
+			"text": "Um cantor ou grupo de pagode"
+		},
+		{
+			"id": "funkeiro",
+			"category": "famosos",
+			"text": "Um funkeiro ou funkeira"
+		},
+		{
+			"id": "tecnico-de-futebol",
+			"category": "famosos",
+			"text": "Um técnico de futebol"
+		},
+		{
+			"id": "ator-de-hollywood",
+			"category": "famosos",
+			"text": "Um ator de Hollywood"
+		},
+		{
+			"id": "banda-de-rock",
+			"category": "famosos",
+			"text": "Uma banda de rock internacional"
+		},
+		{
+			"id": "jogador-estrangeiro",
+			"category": "famosos",
+			"text": "Um jogador de futebol estrangeiro"
+		},
+		{
+			"id": "personagem-de-novela",
+			"category": "famosos",
+			"text": "Um vilão ou vilã de novela"
+		},
+		{
+			"id": "sabor-de-caipirinha",
+			"category": "role",
+			"text": "Um sabor de caipirinha"
+		},
+		{
+			"id": "carne-de-churrasco",
+			"category": "role",
+			"text": "Uma carne de churrasco"
+		},
+		{
+			"id": "role-de-chuva",
+			"category": "role",
+			"text": "Um rolê pra dia de chuva"
+		},
+		{
+			"id": "presente-de-amigo-secreto",
+			"category": "role",
+			"text": "Um presente de amigo secreto"
+		},
+		{
+			"id": "coisa-de-boteco",
+			"category": "role",
+			"text": "Algo que tem em todo boteco"
+		},
+		{
+			"id": "mico-de-festa",
+			"category": "role",
+			"text": "Um mico de festa"
+		},
+		{
+			"id": "cura-de-ressaca",
+			"category": "role",
+			"text": "Algo que se jura na ressaca"
+		},
+		{
+			"id": "compra-de-madrugada",
+			"category": "vida-adulta",
+			"text": "Algo que se compra pela internet"
+		},
+		{
+			"id": "promessa-de-ano-novo",
+			"category": "vida-adulta",
+			"text": "Uma promessa de Ano-Novo"
+		},
+		{
+			"id": "motivo-de-termino",
+			"category": "vida-adulta",
+			"text": "Um motivo pra terminar o namoro"
+		},
+		{
+			"id": "materia-de-faculdade",
+			"category": "vida-adulta",
+			"text": "Um curso de faculdade"
+		},
+		{
+			"id": "gasto-com-salario",
+			"category": "vida-adulta",
+			"text": "A primeira coisa que se faz quando cai o salário"
+		},
+		{
+			"id": "marca-de-carro",
+			"category": "vida-adulta",
+			"text": "Uma marca de carro"
+		},
+		{
+			"id": "desculpa-pra-academia",
+			"category": "vida-adulta",
+			"text": "Uma desculpa pra não ir à academia"
+		},
+		{
+			"id": "sabor-de-chiclete",
+			"category": "infancia",
+			"text": "Um sabor de chiclete ou bala"
+		},
+		{
+			"id": "heroi-de-crianca",
+			"category": "infancia",
+			"text": "Um herói de desenho animado"
+		},
+		{
+			"id": "machucado-de-crianca",
+			"category": "infancia",
+			"text": "Um machucado de infância"
+		},
+		{
+			"id": "chocolate-de-crianca",
+			"category": "infancia",
+			"text": "Um chocolate que toda criança ama"
+		},
+		{
+			"id": "coisa-do-parquinho",
+			"category": "infancia",
+			"text": "Um brinquedo de parquinho"
+		},
+		{
+			"id": "festa-do-pijama",
+			"category": "infancia",
+			"text": "Algo que se faz na festa do pijama"
+		},
+		{
+			"id": "mentira-pros-pais",
+			"category": "infancia",
+			"text": "Uma mentira que criança conta pros pais"
 		}
 	]
 }
