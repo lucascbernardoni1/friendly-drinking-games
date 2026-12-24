@@ -89,6 +89,7 @@ src/
     components/
       Button.svelte           # botão ou link com cara de botão (pink | yellow | blue | teal | white)
       Card.svelte             # bloco com borda, sombra e cor de fundo
+      CategoryCard.svelte     # card de pergunta: fundo do tema da categoria, etiqueta e texto numa caixa lisa
       Chip.svelte             # etiqueta pequena ("2–8 pessoas", "Rodada 1/5")
       GameHeader.svelte       # cabeçalho do jogo: voltar + nome na cor do jogo
       PlayerSetup.svelte      # cadastro de jogadores (min/max)
@@ -110,6 +111,13 @@ src/
       format.ts               # números, datas e segundos em pt-BR
       text.ts                 # normalizeText() (sem acento, maiúscula nem pontuação) e editDistance(), para comparar respostas
       wakeLock.ts             # keepScreenOn(): tela acesa (Paleta e salas)
+    categorias/
+      temas.ts                # lista de temas de categoria e validação (puro, o servidor também usa)
+      fundos.ts               # cor e desenhos SVG de cada tema, espalhados por sorteio com semente (só do site)
+    novidades/
+      types.ts                # tipos de novidade (jogo | novidade | conteudo | correcao) com etiqueta e cor
+      data.json               # novidades por dia, da mais nova para a mais antiga; `game` é opcional
+      logic.ts                # validação em build do data.json e data da última novidade (link da home)
     home/
       GameCard.svelte         # card de jogo da home: Vitrine (≥ 40rem) e Sanfona (celular) na mesma marcação
     sala/                     # sala genérica do servidor (todo jogo de sala usa)
@@ -238,6 +246,7 @@ src/
     +layout.svelte            # importa app.css, contêiner da página
     +page.svelte              # home: cabeçalho + cards com prévia (Vitrine no computador, Sanfona no celular)
     +error.svelte             # 404 / erro
+    novidades/+page.svelte    # novidades do site (patch notes), por dia
     quiz/+page.svelte         # página do Quiz
     paleta/+page.svelte       # página do Paleta: monta PaletaSala ou PaletaSolo
     chutometro/+page.svelte   # página do Chutômetro (sala no servidor)
@@ -327,6 +336,11 @@ Exemplo com um jogo de id `mimica`.
 
 5. **Verifique**: `npm run check && npm run build && npm run previews:test` e confirme que existe `build/mimica/index.html`.
 
+## Novidades
+
+Mudança que o jogador percebe (jogo novo, opção nova, conteúdo, correção) ganha um item no dia em
+`src/lib/novidades/data.json`, com texto para jogador, não de commit. Refactor, docs e servidor ficam de fora.
+
 ## Como adicionar um jogo de sala
 
 Jogo em que cada um joga no próprio celular, com o estado no servidor. Modelo: o Chutômetro.
@@ -387,6 +401,7 @@ Neo-brutalismo claro e colorido: blocos de cor chapada, bordas pretas grossas e 
 | `--white` | `#FFFFFF` | cards e botões neutros, inputs |
 | `--pink` / `--yellow` / `--blue` / `--teal` / `--orange` | `#FF90E8` / `#FFC900` / `#90A8ED` / `#23A094` / `#FF7051` | cores de destaque |
 | `--lime` / `--tan` / `--cyan` / `--lilac` | `#B8F28B` / `#E3C08D` / `#7FDBEA` / `#C4A1FF` | cores extras de superfície (etiquetas de categoria, cards); não usar como cor de jogo nem de botão |
+| `--night` / `--velvet` / `--field` | `#24307A` / `#8E2B45` / `#4CBF82` | só fundo de categoria (`CategoryCard`); nunca texto direto em cima |
 | `--border` / `--border-thin` | `3px` / `2px solid var(--ink)` | contorno de tudo / chips e detalhes pequenos |
 | `--radius-sm` / `--radius` / `--radius-pill` | `4px` / `8px` / `999px` | badges / cards e botões / chips |
 | `--shadow-sm` / `--shadow-md` / `--shadow` / `--shadow-lg` | `2px` / `3px` / `4px` / `6px` deslocados, `0` de desfoque | botões / hover de botão / cards / destaque |
@@ -439,6 +454,18 @@ Um `GameCard` por jogo, mesma marcação nos dois layouts, trocados por CSS em `
 - `color`: `white` (padrão), uma cor de destaque ou uma cor extra (`lime | tan | cyan | lilac`). `padding`: `md` (linhas de lista), `lg` (padrão), `xl` (hero e telas cheias). `as`: tag HTML
 - O card é uma coluna flex com `gap`. Para outro layout, envolva o conteúdo num elemento seu dentro do card (estilos com escopo do pai não alcançam o elemento raiz do Card)
 - Cor cheia para telas de impacto (passar o celular, resultado de resposta); branco para conteúdo neutro (pergunta, linhas do placar)
+
+**CategoryCard** (`#lib/components/CategoryCard.svelte`): toda pergunta com categoria usa este card.
+
+```svelte
+<CategoryCard theme={v.question.categoryTheme} name={v.question.categoryName}>
+	{#snippet chips()}<Chip>Guia: {nome}</Chip>{/snippet}  <!-- opcional -->
+	<h2>{v.question.text}</h2>
+</CategoryCard>
+```
+
+- `theme` vem do campo `theme` da categoria no `data.json` (no Quiz, de `THEMES` em `logic.ts`). `color` pinta a caixa (ex.: `teal` na resposta certa); `bare` tira a caixa, para conteúdo que já tem borda
+- Tema novo: id em `temas.ts` e fundo em `fundos.ts` (o tipo exige). Desenho não pode entregar resposta. Categorias do mesmo jogo não repetem tema nem cor (`tests/categorias/`)
 
 **Chip** (`#lib/components/Chip.svelte`): etiqueta não interativa com `--border-thin`, ex.: `<Chip>2–8 pessoas</Chip>`, `<Chip color="blue">{categoria}</Chip>`.
 

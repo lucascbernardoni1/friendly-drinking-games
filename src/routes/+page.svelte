@@ -1,11 +1,15 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { MediaQuery } from 'svelte/reactivity';
 	import heroLogo from '#lib/assets/friendly-drinking-games.webp';
+	import Button from '#lib/components/Button.svelte';
 	import Chip from '#lib/components/Chip.svelte';
 	import { games, isAvailable, type GameId } from '#lib/games/index.ts';
 	import { previews } from '#lib/games/previews.ts';
 	import GameCard, { type PlayMode } from '#lib/home/GameCard.svelte';
+	import { latestNewsDate } from '#lib/novidades/logic.ts';
 	import { pageTitle } from '#lib/site.ts';
+	import { formatAsOf } from '#lib/utils/format.ts';
 
 	/** A grade tem 2 linhas de 3; o que sobrar depois dos jogos vira "Em breve". */
 	const GRID_SLOTS = 6;
@@ -43,6 +47,9 @@
 		<div class="chips">
 			<Chip>{gameCount}</Chip>
 			<Chip>Sem instalar nada</Chip>
+		</div>
+		<div class="news">
+			<Button href={resolve('novidades/')} variant="white">Novidades · {formatAsOf(latestNewsDate)}</Button>
 		</div>
 	</div>
 </header>
@@ -97,7 +104,8 @@
 	}
 
 	.lede,
-	.chips {
+	.chips,
+	.news {
 		grid-column: 1 / -1;
 	}
 
