@@ -5,6 +5,7 @@ import type { PreviewProps } from '#lib/types.ts';
 import type { GameId } from './index.ts';
 import CaoPreview from './cao/Preview.svelte';
 import ChutometroPreview from './chutometro/Preview.svelte';
+import DiferentaoPreview from './diferentao/Preview.svelte';
 import ImpostorPreview from './impostor/Preview.svelte';
 import MeiaPalavraPreview from './meia-palavra/Preview.svelte';
 import PaletaPreview from './paleta/Preview.svelte';
@@ -28,5 +29,6 @@ export const previews: Record<GameId, Component<PreviewProps>> = {
 	'quem-da-roda': QuemDaRodaPreview,
 	relampago: RelampagoPreview,
 	'vai-na-onda': VaiNaOndaPreview,
-	'tarja-preta': TarjaPretaPreview
+	'tarja-preta': TarjaPretaPreview,
+	diferentao: DiferentaoPreview
 };

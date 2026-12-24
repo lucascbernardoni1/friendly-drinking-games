@@ -19,7 +19,8 @@ export const ROOM_GAME_IDS = [
 	'vai-na-onda',
 	'relampago',
 	'tarja-preta',
-	'se-passou'
+	'se-passou',
+	'diferentao'
 ] as const;
 /** Jogos que rodam em sala no servidor. */
 export type RoomGameId = (typeof ROOM_GAME_IDS)[number];

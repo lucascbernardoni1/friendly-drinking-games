@@ -24,7 +24,7 @@ npm run check    # svelte-check (tipos + diagnósticos Svelte)
 npm run build    # gera build/
 npm run preview  # serve build/ localmente
 
-npm run sala:test     # testes da sala e dos módulos do Chutômetro, do Impostor, do Paleta, do Sintonia, do Caô, do Meia palavra, do Quem da roda?, do Vai na onda, do Relâmpago, do Tarja preta e do Se passou (node --test)
+npm run sala:test     # testes da sala e dos módulos do Chutômetro, do Impostor, do Paleta, do Sintonia, do Caô, do Meia palavra, do Quem da roda?, do Vai na onda, do Relâmpago, do Tarja preta, do Se passou e do Diferentão (node --test)
 npm run server:dev    # servidor de salas local (wrangler dev, porta 8787, aceita a rede de casa)
 npm run server:check  # tipos do servidor (tsc com server/tsconfig.json)
 npm run server:types  # regenera server/worker-configuration.d.ts depois de mudar wrangler.jsonc
@@ -96,8 +96,8 @@ src/
       PassDevice.svelte       # tela "passe o celular para <nome>"
       FinalScoreboard.svelte  # ranking final + jogar de novo
       ColorSlider.svelte      # barra deslizante acessível (cores e rodadas do Paleta)
-      TimerBar.svelte         # barra de tempo com os segundos (Paleta, Meia palavra, Vai na onda e Relâmpago)
-      OptionPicker.svelte     # escolha em botões (rodadas, voltas, tempo do Meia palavra, Vai na onda e Tarja preta)
+      TimerBar.svelte         # barra de tempo com os segundos (Paleta, Meia palavra, Vai na onda, Diferentão e Relâmpago)
+      OptionPicker.svelte     # escolha em botões (rodadas, voltas, tempo do Meia palavra, Vai na onda, Diferentão e Tarja preta)
       CheckField.svelte       # liga e desliga com cara de card (Paleta e Impostor)
       Lives.svelte            # vidas em copinhos (assets/shot.webp), apagados quando perdidas; ou copinho + número no placar
     utils/
@@ -236,6 +236,14 @@ src/
         logic.ts              # validação em build do data.json
         module.ts             # createVaiNaOndaModule(data): GameModule usado pelo servidor (relógio do Meia palavra)
         GroupList.svelte      # grupos da revelação, com Juntar/Separar da anfitriã
+      diferentao/             # jogo de sala, oposto do Vai na onda: só pontua (1) a resposta que ninguém repetiu; usa o
+                              #   agrupamento, as opções e a validação dele e o relógio do Meia palavra
+        types.ts              # estado, ações e visão (as perguntas têm o formato das do Vai na onda)
+        data.json             # temas com muitas respostas possíveis, em 8 categorias
+        rules.ts              # pontos da rodada e separação de grupos
+        logic.ts              # validação em build do data.json
+        module.ts             # createDiferentaoModule(data): GameModule usado pelo servidor
+        AnswerList.svelte     # respostas da revelação, com Invalidar/Aceitar/Juntar/Separar do anfitrião
       relampago/              # jogo de sala com tempo: provas de reflexo de poucos segundos; o pior perde um copinho
         types.ts              # provas, estado, ações e visão
         rules.ts              # tempos, faixas válidas, quem perde, rodízio das provas, placar e textos dos resultados
@@ -269,6 +277,7 @@ src/
     meia-palavra/+page.svelte # página do Meia palavra (sala no servidor)
     quem-da-roda/+page.svelte # página do Quem da roda? (sala no servidor)
     vai-na-onda/+page.svelte  # página do Vai na onda (sala no servidor)
+    diferentao/+page.svelte   # página do Diferentão (sala no servidor)
     relampago/+page.svelte    # página do Relâmpago (sala no servidor)
     tarja-preta/+page.svelte  # página do Tarja preta (sala no servidor)
 server/                       # Worker do servidor de salas
@@ -282,7 +291,7 @@ static/
   .nojekyll                   # GitHub Pages não processa com Jekyll
 tests/previews/               # roteiros das prévias e conteúdo conferido contra cada data.json (node --test)
 tests/sala/, tests/chutometro/, tests/impostor/, tests/sintonia/, tests/cao/, tests/meia-palavra/, tests/quem-da-roda/,
-tests/vai-na-onda/, tests/relampago/, tests/tarja-preta/, tests/se-passou/  # sala e módulos de jogo (npm run sala:test, com tests/utils/
+tests/vai-na-onda/, tests/relampago/, tests/tarja-preta/, tests/se-passou/, tests/diferentao/  # sala e módulos de jogo (npm run sala:test, com tests/utils/
                               #   e tests/paleta/module.test.ts)
 .github/workflows/deploy.yml  # servidor (Cloudflare) e depois site (Pages) a cada push na main
 ```

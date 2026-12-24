@@ -3,6 +3,7 @@
 		{
 			"date": "2026-12-24",
 			"items": [
+				{ "type": "jogo", "game": "diferentao", "text": "Escreva o que ninguém mais vai escrever. Repetiu, não pontua." },
 				{ "type": "novidade", "text": "Cada categoria de pergunta agora tem um card com a cara dela." },
 				{ "type": "novidade", "game": "impostor", "text": "Agora dá pra escolher se o impostor sabe que é o impostor." },
 				{ "type": "novidade", "game": "se-passou", "text": "Dá pra jogar em sala, cada um no próprio celular." },

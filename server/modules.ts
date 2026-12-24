@@ -2,6 +2,8 @@
 import { caoData } from '#lib/games/cao/logic.ts';
 import { createCaoModule } from '#lib/games/cao/module.ts';
 import { createChutometroModule } from '#lib/games/chutometro/module.ts';
+import { diferentaoData } from '#lib/games/diferentao/logic.ts';
+import { createDiferentaoModule } from '#lib/games/diferentao/module.ts';
 import { impostorData } from '#lib/games/impostor/logic.ts';
 import { createImpostorModule } from '#lib/games/impostor/module.ts';
 import { meiaPalavraData } from '#lib/games/meia-palavra/logic.ts';
@@ -33,5 +35,6 @@ export const MODULES: Record<RoomGameId, AnyGameModule> = {
 	'vai-na-onda': createVaiNaOndaModule(vaiNaOndaData),
 	relampago: createRelampagoModule(),
 	'tarja-preta': createTarjaPretaModule(tarjaPretaData),
-	'se-passou': createSePassouModule(sePassouData)
+	'se-passou': createSePassouModule(sePassouData),
+	diferentao: createDiferentaoModule(diferentaoData)
 };

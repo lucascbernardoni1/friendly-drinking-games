@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { BACKGROUNDS, backgroundSvg } from '#lib/categorias/fundos.ts';
 import { CATEGORY_THEMES, parseCategoryTheme, type CategoryTheme } from '#lib/categorias/temas.ts';
 
-const GAMES = ['cao', 'meia-palavra', 'se-passou', 'sintonia', 'tarja-preta', 'vai-na-onda'];
+const GAMES = ['cao', 'diferentao', 'meia-palavra', 'se-passou', 'sintonia', 'tarja-preta', 'vai-na-onda'];
 
 test('todo tema tem cor que existe em app.css e algum desenho', () => {
 	const css = readFileSync(new URL('../../src/app.css', import.meta.url), 'utf8');

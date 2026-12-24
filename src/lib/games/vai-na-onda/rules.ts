@@ -33,15 +33,15 @@ const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /**
  * Garante em tempo de build que o data.json é consistente. O tipo do parâmetro faz o TypeScript validar a
- * estrutura; aqui checamos o que o tipo não cobre.
+ * estrutura; aqui checamos o que o tipo não cobre. `file` entra nas mensagens de erro (o Diferentão usa a mesma).
  */
-export function validateVaiNaOndaData(data: VaiNaOndaRawData): VaiNaOndaData {
-	if (data.prompts.length === 0) throw new Error('vai-na-onda/data.json: nenhuma pergunta.');
+export function validatePrompts(file: string, data: VaiNaOndaRawData): VaiNaOndaData {
+	if (data.prompts.length === 0) throw new Error(`${file}: nenhuma pergunta.`);
 
 	const categories: VaiNaOndaCategory[] = [];
 	const usedThemes = new Set<CategoryTheme>();
 	for (const c of data.categories) {
-		const where = `vai-na-onda/data.json: categoria "${c.id}"`;
+		const where = `${file}: categoria "${c.id}"`;
 		if (!KEBAB_CASE.test(c.id)) throw new Error(`${where} tem id fora do formato kebab-case.`);
 		if (categories.some((other) => other.id === c.id)) throw new Error(`${where} está repetida.`);
 		if (c.name.trim() === '') throw new Error(`${where} está sem nome.`);
@@ -52,7 +52,7 @@ export function validateVaiNaOndaData(data: VaiNaOndaRawData): VaiNaOndaData {
 	const ids = new Set<string>();
 	const texts = new Set<string>();
 	data.prompts.forEach((p, i) => {
-		const where = `vai-na-onda/data.json: pergunta ${i + 1} ("${p.id}")`;
+		const where = `${file}: pergunta ${i + 1} ("${p.id}")`;
 		if (!KEBAB_CASE.test(p.id)) throw new Error(`${where} tem id fora do formato kebab-case.`);
 		if (ids.has(p.id)) throw new Error(`${where} tem id repetido.`);
 		ids.add(p.id);
@@ -67,3 +67,6 @@ export function validateVaiNaOndaData(data: VaiNaOndaRawData): VaiNaOndaData {
 
 	return { categories, prompts: data.prompts };
 }
+
+export const validateVaiNaOndaData = (data: VaiNaOndaRawData): VaiNaOndaData =>
+	validatePrompts('vai-na-onda/data.json', data);

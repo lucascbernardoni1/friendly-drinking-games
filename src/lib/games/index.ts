@@ -2,6 +2,7 @@ import type { Path } from '$app/types';
 import type { AccentColor } from '#lib/types.ts';
 import caoIcon from './cao/icon.webp';
 import chutometroIcon from './chutometro/icon.webp';
+import diferentaoIcon from './diferentao/icon.webp';
 import impostorIcon from './impostor/icon.webp';
 import meiaPalavraIcon from './meia-palavra/icon.webp';
 import paletaIcon from './paleta/icon.webp';
@@ -37,6 +38,17 @@ export interface GameInfo {
 
 /** Registro central de jogos. A home lista exatamente esta ordem. */
 export const games = [
+	{
+		id: 'diferentao',
+		name: 'Diferentão',
+		description: 'Escreva o que ninguém mais vai escrever. Repetiu, não pontua.',
+		icon: diferentaoIcon,
+		color: 'pink',
+		minPlayers: 3,
+		maxPlayers: 12,
+		route: 'diferentao/',
+		isNew: true
+	},
 	{
 		id: 'tarja-preta',
 		name: 'Tarja preta',
