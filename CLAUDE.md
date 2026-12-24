@@ -110,6 +110,10 @@ src/
       format.ts               # números, datas e segundos em pt-BR
       text.ts                 # normalizeText() (sem acento, maiúscula nem pontuação) e editDistance(), para comparar respostas
       wakeLock.ts             # keepScreenOn(): tela acesa (Paleta e salas)
+    novidades/
+      types.ts                # tipos de novidade (jogo | novidade | conteudo | correcao) com etiqueta e cor
+      data.json               # novidades por dia, da mais nova para a mais antiga; `game` é opcional
+      logic.ts                # validação em build do data.json e data da última novidade (link da home)
     home/
       GameCard.svelte         # card de jogo da home: Vitrine (≥ 40rem) e Sanfona (celular) na mesma marcação
     sala/                     # sala genérica do servidor (todo jogo de sala usa)
@@ -238,6 +242,7 @@ src/
     +layout.svelte            # importa app.css, contêiner da página
     +page.svelte              # home: cabeçalho + cards com prévia (Vitrine no computador, Sanfona no celular)
     +error.svelte             # 404 / erro
+    novidades/+page.svelte    # novidades do site (patch notes), por dia
     quiz/+page.svelte         # página do Quiz
     paleta/+page.svelte       # página do Paleta: monta PaletaSala ou PaletaSolo
     chutometro/+page.svelte   # página do Chutômetro (sala no servidor)
@@ -326,6 +331,11 @@ Exemplo com um jogo de id `mimica`.
    - Entrada em `src/lib/games/previews.ts`: o tipo exige uma por jogo do registro, então o `npm run check` falha sem ela
 
 5. **Verifique**: `npm run check && npm run build && npm run previews:test` e confirme que existe `build/mimica/index.html`.
+
+## Novidades
+
+Mudança que o jogador percebe (jogo novo, opção nova, conteúdo, correção) ganha um item no dia em
+`src/lib/novidades/data.json`, com texto para jogador, não de commit. Refactor, docs e servidor ficam de fora.
 
 ## Como adicionar um jogo de sala
 

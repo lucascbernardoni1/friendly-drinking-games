@@ -1,0 +1,76 @@
+{
+	"days": [
+		{
+			"date": "2026-12-24",
+			"items": [
+				{ "type": "novidade", "text": "Cada categoria de pergunta agora tem um card com a cara dela." },
+				{ "type": "novidade", "game": "impostor", "text": "Agora dá pra escolher se o impostor sabe que é o impostor." },
+				{ "type": "novidade", "game": "se-passou", "text": "Dá pra jogar em sala, cada um no próprio celular." },
+				{ "type": "conteudo", "text": "Mais perguntas, frases e palavras em quase todos os jogos." },
+				{ "type": "conteudo", "game": "quiz", "text": "De 16 pra 60 perguntas." },
+				{ "type": "conteudo", "game": "paleta", "text": "13 marcas novas no modo Marcas." }
+			]
+		},
+		{
+			"date": "2026-12-22",
+			"items": [
+				{ "type": "jogo", "game": "tarja-preta", "text": "Censure a pista com tarjas pretas e mande pro Detetive." }
+			]
+		},
+		{
+			"date": "2026-12-21",
+			"items": [
+				{ "type": "jogo", "game": "vai-na-onda", "text": "Escreva o que a galera vai escrever. Pensou igual, pontua." },
+				{ "type": "jogo", "game": "relampago", "text": "Provas de reflexo de poucos segundos." },
+				{ "type": "novidade", "game": "paleta", "text": "Na sala, a nota de cada um aparece a cada rodada, e o placar final destaca a melhor e a pior." },
+				{ "type": "novidade", "text": "Se passou, Sintonia e Caô agora funcionam com 2 pessoas." },
+				{ "type": "correcao", "game": "relampago", "text": "Os primeiros toques da prova não se perdem mais." }
+			]
+		},
+		{
+			"date": "2026-12-20",
+			"items": [
+				{ "type": "conteudo", "game": "paleta", "text": "Modo Pokémon, com 50 deles pra pintar de cabeça." },
+				{ "type": "novidade", "game": "sintonia", "text": "A dica agora é escrita no app, não falada." }
+			]
+		},
+		{
+			"date": "2026-12-19",
+			"items": [
+				{ "type": "novidade", "text": "Dá pra trocar de jogo sem sair da sala." }
+			]
+		},
+		{
+			"date": "2026-12-18",
+			"items": [
+				{ "type": "jogo", "game": "chutometro", "text": "Todo mundo chuta um número. Quem ficar mais longe perde vida." },
+				{ "type": "jogo", "game": "sintonia", "text": "Um dá a dica, o resto tenta acertar o ponto." },
+				{ "type": "jogo", "game": "cao", "text": "Invente uma mentira e descubra a verdade." },
+				{ "type": "jogo", "game": "meia-palavra", "text": "A frase começa, você termina." },
+				{ "type": "jogo", "game": "quem-da-roda", "text": "Aponte alguém em segredo e fique com a maioria." },
+				{ "type": "novidade", "game": "impostor", "text": "Dá pra jogar em sala, com votação no app." },
+				{ "type": "novidade", "game": "paleta", "text": "Dá pra jogar em sala, cada um no próprio celular." },
+				{ "type": "conteudo", "game": "paleta", "text": "Modo Bandeiras, com 50 países." }
+			]
+		},
+		{
+			"date": "2026-12-17",
+			"items": [
+				{ "type": "jogo", "game": "paleta", "text": "Decore a cor e pinte de cabeça, com os modos Clássico, Brasileirão e Marcas." }
+			]
+		},
+		{
+			"date": "2026-12-14",
+			"items": [
+				{ "type": "conteudo", "game": "se-passou", "text": "102 perguntas novas, agora divididas em categorias." }
+			]
+		},
+		{
+			"date": "2026-11-30",
+			"items": [
+				{ "type": "jogo", "game": "se-passou", "text": "Chute mais alto que o anterior, sem passar da conta." },
+				{ "type": "jogo", "game": "impostor", "text": "Todo mundo tem a mesma palavra. Menos um." }
+			]
+		}
+	]
+}
