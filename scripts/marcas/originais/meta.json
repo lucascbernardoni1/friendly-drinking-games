@@ -53,6 +53,15 @@
 		"license": "Public domain",
 		"author": "Original: Baskin-Robbins Vector: Goo16"
 	},
+	"bobs": {
+		"file": "File:Logotipo do Bob's.svg",
+		"url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Logotipo_do_Bob%27s.svg",
+		"pageUrl": "https://commons.wikimedia.org/wiki/File:Logotipo_do_Bob%27s.svg",
+		"sha1": "f1fd120963eab553d0b4304871d138030bda4f3e",
+		"timestamp": "2026-07-01T15:13:03Z",
+		"license": "Public domain",
+		"author": "Bob's"
+	},
 	"burger-king": {
 		"file": "File:Burger King 2020.svg",
 		"url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Burger_King_2020.svg",
@@ -70,6 +79,15 @@
 		"timestamp": "2025-01-21T16:48:50Z",
 		"license": "Public domain",
 		"author": "Caixa Econômica Federal"
+	},
+	"chupa-chups": {
+		"file": "File:Chupa Chups logo.svg",
+		"url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Chupa_Chups_logo.svg",
+		"pageUrl": "https://commons.wikimedia.org/wiki/File:Chupa_Chups_logo.svg",
+		"sha1": "525254dd70642a91ebf7e78dc1170195413aedf3",
+		"timestamp": "2021-05-06T16:51:30Z",
+		"license": "Public domain",
+		"author": "Chupa Chups"
 	},
 	"claro": {
 		"file": "File:Logo de Claro.svg",
@@ -106,6 +124,15 @@
 		"timestamp": "2021-05-08T10:24:49Z",
 		"license": "Public domain",
 		"author": "™/®Discord Inc."
+	},
+	"dropbox": {
+		"file": "File:Dropbox Icon.svg",
+		"url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Dropbox_Icon.svg",
+		"pageUrl": "https://commons.wikimedia.org/wiki/File:Dropbox_Icon.svg",
+		"sha1": "d1687edf8b9ab6e5844f43c44e05835422457775",
+		"timestamp": "2015-12-10T15:02:56Z",
+		"license": "Public domain",
+		"author": "Dropbox"
 	},
 	"duolingo": {
 		"file": "File:Duolingo logo.svg",
@@ -152,6 +179,15 @@
 		"license": "Public domain",
 		"author": "Alpargatas"
 	},
+	"hp": {
+		"file": "File:HP logo 2012.svg",
+		"url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/HP_logo_2012.svg",
+		"pageUrl": "https://commons.wikimedia.org/wiki/File:HP_logo_2012.svg",
+		"sha1": "a8a4d2ba1745f85e70b23212fada5e49c9418c39",
+		"timestamp": "2016-02-15T05:18:33Z",
+		"license": "Public domain",
+		"author": "HP Inc."
+	},
 	"ifood": {
 		"file": "File:IFood logo.svg",
 		"url": "https://upload.wikimedia.org/wikipedia/commons/9/90/IFood_logo.svg",
@@ -161,6 +197,15 @@
 		"license": "Public domain",
 		"author": "iFood"
 	},
+	"ikea": {
+		"file": "File:Ikea logo.svg",
+		"url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Ikea_logo.svg",
+		"pageUrl": "https://commons.wikimedia.org/wiki/File:Ikea_logo.svg",
+		"sha1": "673857587466b71d397e128669011e553f43dadf",
+		"timestamp": "2026-04-25T21:16:35Z",
+		"license": "Public domain",
+		"author": "IKEA International Group"
+	},
 	"itau": {
 		"file": "File:Itaú Unibanco logo 2023.svg",
 		"url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Ita%C3%BA_Unibanco_logo_2023.svg",
@@ -169,6 +214,15 @@
 		"timestamp": "2023-12-07T14:28:28Z",
 		"license": "Public domain",
 		"author": "Itaú Unibanco"
+	},
+	"jbl": {
+		"file": "File:JBL logo.svg",
+		"url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/JBL_logo.svg",
+		"pageUrl": "https://commons.wikimedia.org/wiki/File:JBL_logo.svg",
+		"sha1": "fe4a303f1a62acfabfe92426386d8e2185b6976a",
+		"timestamp": "2018-08-26T22:27:35Z",
+		"license": "Public domain",
+		"author": "JBL"
 	},
 	"kibon": {
 		"file": "File:Kibon.svg",
@@ -224,6 +278,15 @@
 		"license": "Public domain",
 		"author": "Unknown authorUnknown author"
 	},
+	"nerf": {
+		"file": "File:Nerf logo.svg",
+		"url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Nerf_logo.svg",
+		"pageUrl": "https://commons.wikimedia.org/wiki/File:Nerf_logo.svg",
+		"sha1": "7161984fd9442bd0c36fa16cfad1f3be82b1c252",
+		"timestamp": "2024-10-02T08:14:29Z",
+		"license": "Public domain",
+		"author": "Hasbro"
+	},
 	"netflix": {
 		"file": "File:Netflix 2015 logo.svg",
 		"url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg",
@@ -268,6 +331,15 @@
 		"timestamp": "2021-06-24T09:43:48Z",
 		"license": "Public domain",
 		"author": "Nubank"
+	},
+	"nutella": {
+		"file": "File:Logo Nutella.svg",
+		"url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Logo_Nutella.svg",
+		"pageUrl": "https://commons.wikimedia.org/wiki/File:Logo_Nutella.svg",
+		"sha1": "d384a0376b0935a16041a27dd7e002ec53ac0ede",
+		"timestamp": "2022-10-12T13:53:05Z",
+		"license": "Public domain",
+		"author": "Ferrero"
 	},
 	"paypal": {
 		"file": "File:PayPal logo.svg",
@@ -359,6 +431,15 @@
 		"license": "Public domain",
 		"author": "Ambev"
 	},
+	"skype": {
+		"file": "File:Skype logo (fully transparent).svg",
+		"url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Skype_logo_%28fully_transparent%29.svg",
+		"pageUrl": "https://commons.wikimedia.org/wiki/File:Skype_logo_(fully_transparent).svg",
+		"sha1": "2a9d921f06dc1f8e3bd23c57c9ac1c46eb137da0",
+		"timestamp": "2016-05-01T12:13:36Z",
+		"license": "Public domain",
+		"author": "Unknown authorUnknown author"
+	},
 	"spotify": {
 		"file": "File:Spotify logo without text.svg",
 		"url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg",
@@ -404,6 +485,24 @@
 		"license": "Public domain",
 		"author": "Twitch Interactive, Inc."
 	},
+	"twitter": {
+		"file": "File:Logo of Twitter.svg",
+		"url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg",
+		"pageUrl": "https://commons.wikimedia.org/wiki/File:Logo_of_Twitter.svg",
+		"sha1": "17b603378c3c1c9dbd8d8ecd8b6dc9b98aee07de",
+		"timestamp": "2022-08-21T12:55:53Z",
+		"license": "Apache License 2.0",
+		"author": "Martin Grasser, per source"
+	},
+	"uber-eats": {
+		"file": "File:Uber Eats 2020 logo.svg",
+		"url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Uber_Eats_2020_logo.svg",
+		"pageUrl": "https://commons.wikimedia.org/wiki/File:Uber_Eats_2020_logo.svg",
+		"sha1": "3b122b19a8afa097e116d3c2da5a8852c008dfa5",
+		"timestamp": "2020-05-29T18:18:53Z",
+		"license": "Public domain",
+		"author": "Uber Eats"
+	},
 	"visa": {
 		"file": "File:Visa.svg",
 		"url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Visa_acceptance_logo_%282015_onwards%29.svg",
@@ -422,6 +521,15 @@
 		"license": "Public domain",
 		"author": "Telefónica"
 	},
+	"volkswagen": {
+		"file": "File:Volkswagen logo 2019.svg",
+		"url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Volkswagen_logo_2019.svg",
+		"pageUrl": "https://commons.wikimedia.org/wiki/File:Volkswagen_logo_2019.svg",
+		"sha1": "32d0787c042ae9e1178419a7fe0b1072bc43d13c",
+		"timestamp": "2025-01-19T01:21:18Z",
+		"license": "Public domain",
+		"author": "Volkswagen"
+	},
 	"whatsapp": {
 		"file": "File:WhatsApp Logo green.svg",
 		"url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/WhatsApp_Logo_green.svg",
@@ -430,6 +538,15 @@
 		"timestamp": "2025-02-28T03:43:09Z",
 		"license": "Public domain",
 		"author": "WhatsApp"
+	},
+	"xbox": {
+		"file": "File:Xbox one logo.svg",
+		"url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Xbox_one_logo.svg",
+		"pageUrl": "https://commons.wikimedia.org/wiki/File:Xbox_one_logo.svg",
+		"sha1": "b99433a21f047fee9f0da25a5a8e9e14ad0bd044",
+		"timestamp": "2017-05-27T20:31:34Z",
+		"license": "Public domain",
+		"author": "Microsoft"
 	},
 	"yahoo": {
 		"file": "File:Yahoo! logo.svg",

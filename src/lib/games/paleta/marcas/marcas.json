@@ -66,6 +66,17 @@
 		}
 	},
 	{
+		"id": "bobs",
+		"name": "Bob's",
+		"target": "#c12a21",
+		"source": {
+			"file": "File:Logotipo do Bob's.svg",
+			"url": "https://commons.wikimedia.org/wiki/File:Logotipo_do_Bob%27s.svg",
+			"license": "Public domain",
+			"author": "Bob's"
+		}
+	},
+	{
 		"id": "burger-king",
 		"name": "Burger King",
 		"target": "#ff8732",
@@ -85,6 +96,17 @@
 			"url": "https://commons.wikimedia.org/wiki/File:Caixa_Econ%C3%B4mica_Federal_logo_1997.svg",
 			"license": "Public domain",
 			"author": "Caixa Econômica Federal"
+		}
+	},
+	{
+		"id": "chupa-chups",
+		"name": "Chupa Chups",
+		"target": "#fff200",
+		"source": {
+			"file": "File:Chupa Chups logo.svg",
+			"url": "https://commons.wikimedia.org/wiki/File:Chupa_Chups_logo.svg",
+			"license": "Public domain",
+			"author": "Chupa Chups"
 		}
 	},
 	{
@@ -129,6 +151,17 @@
 			"url": "https://commons.wikimedia.org/wiki/File:Discord_Color_Text_Logo_(2015-2021).svg",
 			"license": "Public domain",
 			"author": "™/®Discord Inc."
+		}
+	},
+	{
+		"id": "dropbox",
+		"name": "Dropbox",
+		"target": "#0061fe",
+		"source": {
+			"file": "File:Dropbox Icon.svg",
+			"url": "https://commons.wikimedia.org/wiki/File:Dropbox_Icon.svg",
+			"license": "Public domain",
+			"author": "Dropbox"
 		}
 	},
 	{
@@ -187,6 +220,17 @@
 		}
 	},
 	{
+		"id": "hp",
+		"name": "HP",
+		"target": "#0096d6",
+		"source": {
+			"file": "File:HP logo 2012.svg",
+			"url": "https://commons.wikimedia.org/wiki/File:HP_logo_2012.svg",
+			"license": "Public domain",
+			"author": "HP Inc."
+		}
+	},
+	{
 		"id": "ifood",
 		"name": "iFood",
 		"target": "#ea1d2c",
@@ -198,6 +242,17 @@
 		}
 	},
 	{
+		"id": "ikea",
+		"name": "IKEA",
+		"target": "#ffdb00",
+		"source": {
+			"file": "File:Ikea logo.svg",
+			"url": "https://commons.wikimedia.org/wiki/File:Ikea_logo.svg",
+			"license": "Public domain",
+			"author": "IKEA International Group"
+		}
+	},
+	{
 		"id": "itau",
 		"name": "Itaú",
 		"target": "#ff6200",
@@ -206,6 +261,17 @@
 			"url": "https://commons.wikimedia.org/wiki/File:Ita%C3%BA_Unibanco_logo_2023.svg",
 			"license": "Public domain",
 			"author": "Itaú Unibanco"
+		}
+	},
+	{
+		"id": "jbl",
+		"name": "JBL",
+		"target": "#ff3300",
+		"source": {
+			"file": "File:JBL logo.svg",
+			"url": "https://commons.wikimedia.org/wiki/File:JBL_logo.svg",
+			"license": "Public domain",
+			"author": "JBL"
 		}
 	},
 	{
@@ -275,6 +341,17 @@
 		}
 	},
 	{
+		"id": "nerf",
+		"name": "Nerf",
+		"target": "#ffd51f",
+		"source": {
+			"file": "File:Nerf logo.svg",
+			"url": "https://commons.wikimedia.org/wiki/File:Nerf_logo.svg",
+			"license": "Public domain",
+			"author": "Hasbro"
+		}
+	},
+	{
 		"id": "netflix",
 		"name": "Netflix",
 		"target": "#e50914",
@@ -327,6 +404,17 @@
 			"url": "https://commons.wikimedia.org/wiki/File:Nubank_logo_2021.svg",
 			"license": "Public domain",
 			"author": "Nubank"
+		}
+	},
+	{
+		"id": "nutella",
+		"name": "Nutella",
+		"target": "#e2001a",
+		"source": {
+			"file": "File:Logo Nutella.svg",
+			"url": "https://commons.wikimedia.org/wiki/File:Logo_Nutella.svg",
+			"license": "Public domain",
+			"author": "Ferrero"
 		}
 	},
 	{
@@ -440,6 +528,17 @@
 		}
 	},
 	{
+		"id": "skype",
+		"name": "Skype",
+		"target": "#00aff0",
+		"source": {
+			"file": "File:Skype logo (fully transparent).svg",
+			"url": "https://commons.wikimedia.org/wiki/File:Skype_logo_(fully_transparent).svg",
+			"license": "Public domain",
+			"author": "Unknown authorUnknown author"
+		}
+	},
+	{
 		"id": "spotify",
 		"name": "Spotify",
 		"target": "#1ed760",
@@ -495,6 +594,28 @@
 		}
 	},
 	{
+		"id": "twitter",
+		"name": "Twitter",
+		"target": "#1d9bf0",
+		"source": {
+			"file": "File:Logo of Twitter.svg",
+			"url": "https://commons.wikimedia.org/wiki/File:Logo_of_Twitter.svg",
+			"license": "Apache License 2.0",
+			"author": "Martin Grasser, per source"
+		}
+	},
+	{
+		"id": "uber-eats",
+		"name": "Uber Eats",
+		"target": "#06c167",
+		"source": {
+			"file": "File:Uber Eats 2020 logo.svg",
+			"url": "https://commons.wikimedia.org/wiki/File:Uber_Eats_2020_logo.svg",
+			"license": "Public domain",
+			"author": "Uber Eats"
+		}
+	},
+	{
 		"id": "visa",
 		"name": "Visa",
 		"target": "#1a1f71",
@@ -517,6 +638,17 @@
 		}
 	},
 	{
+		"id": "volkswagen",
+		"name": "Volkswagen",
+		"target": "#001e50",
+		"source": {
+			"file": "File:Volkswagen logo 2019.svg",
+			"url": "https://commons.wikimedia.org/wiki/File:Volkswagen_logo_2019.svg",
+			"license": "Public domain",
+			"author": "Volkswagen"
+		}
+	},
+	{
 		"id": "whatsapp",
 		"name": "WhatsApp",
 		"target": "#25d366",
@@ -525,6 +657,17 @@
 			"url": "https://commons.wikimedia.org/wiki/File:WhatsApp_Logo_green.svg",
 			"license": "Public domain",
 			"author": "WhatsApp"
+		}
+	},
+	{
+		"id": "xbox",
+		"name": "Xbox",
+		"target": "#107c10",
+		"source": {
+			"file": "File:Xbox one logo.svg",
+			"url": "https://commons.wikimedia.org/wiki/File:Xbox_one_logo.svg",
+			"license": "Public domain",
+			"author": "Microsoft"
 		}
 	},
 	{

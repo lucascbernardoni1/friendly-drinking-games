@@ -49,6 +49,15 @@
 		]
 	},
 	{
+		"id": "bobs",
+		"name": "Bob's",
+		"file": "File:Logotipo do Bob's.svg",
+		"tones": [
+			"#c12a21",
+			"#941913"
+		]
+	},
+	{
 		"id": "burger-king",
 		"name": "Burger King",
 		"file": "File:Burger King 2020.svg",
@@ -62,6 +71,14 @@
 		"file": "File:Caixa Econômica Federal logo 1997.svg",
 		"tones": [
 			"#0066b3"
+		]
+	},
+	{
+		"id": "chupa-chups",
+		"name": "Chupa Chups",
+		"file": "File:Chupa Chups logo.svg",
+		"tones": [
+			"#fff200"
 		]
 	},
 	{
@@ -96,6 +113,15 @@
 			"#7289da"
 		],
 		"target": "#5865f2"
+	},
+	{
+		"id": "dropbox",
+		"name": "Dropbox",
+		"file": "File:Dropbox Icon.svg",
+		"tones": [
+			"#007ee5"
+		],
+		"target": "#0061fe"
 	},
 	{
 		"id": "duolingo",
@@ -140,6 +166,14 @@
 		]
 	},
 	{
+		"id": "hp",
+		"name": "HP",
+		"file": "File:HP logo 2012.svg",
+		"tones": [
+			"#0096d6"
+		]
+	},
+	{
 		"id": "ifood",
 		"name": "iFood",
 		"file": "File:IFood logo.svg",
@@ -148,11 +182,28 @@
 		]
 	},
 	{
+		"id": "ikea",
+		"name": "IKEA",
+		"file": "File:Ikea logo.svg",
+		"tones": [
+			"#fbd914"
+		],
+		"target": "#ffdb00"
+	},
+	{
 		"id": "itau",
 		"name": "Itaú",
 		"file": "File:Itaú Unibanco logo 2023.svg",
 		"tones": [
 			"#ff6200"
+		]
+	},
+	{
+		"id": "jbl",
+		"name": "JBL",
+		"file": "File:JBL logo.svg",
+		"tones": [
+			"#ff3300"
 		]
 	},
 	{
@@ -206,6 +257,14 @@
 		]
 	},
 	{
+		"id": "nerf",
+		"name": "Nerf",
+		"file": "File:Nerf logo.svg",
+		"tones": [
+			"#ffd51f"
+		]
+	},
+	{
 		"id": "netflix",
 		"name": "Netflix",
 		"file": "File:Netflix 2015 logo.svg",
@@ -244,6 +303,14 @@
 		"file": "File:Nubank logo 2021.svg",
 		"tones": [
 			"#820ad1"
+		]
+	},
+	{
+		"id": "nutella",
+		"name": "Nutella",
+		"file": "File:Logo Nutella.svg",
+		"tones": [
+			"#e2001a"
 		]
 	},
 	{
@@ -329,6 +396,14 @@
 		]
 	},
 	{
+		"id": "skype",
+		"name": "Skype",
+		"file": "File:Skype logo (fully transparent).svg",
+		"tones": [
+			"#00aff0"
+		]
+	},
+	{
 		"id": "spotify",
 		"name": "Spotify",
 		"file": "File:Spotify logo without text.svg",
@@ -370,6 +445,22 @@
 		]
 	},
 	{
+		"id": "twitter",
+		"name": "Twitter",
+		"file": "File:Logo of Twitter.svg",
+		"tones": [
+			"#1d9bf0"
+		]
+	},
+	{
+		"id": "uber-eats",
+		"name": "Uber Eats",
+		"file": "File:Uber Eats 2020 logo.svg",
+		"tones": [
+			"#06c167"
+		]
+	},
+	{
 		"id": "visa",
 		"name": "Visa",
 		"file": "File:Visa.svg",
@@ -386,11 +477,27 @@
 		]
 	},
 	{
+		"id": "volkswagen",
+		"name": "Volkswagen",
+		"file": "File:Volkswagen logo 2019.svg",
+		"tones": [
+			"#001e50"
+		]
+	},
+	{
 		"id": "whatsapp",
 		"name": "WhatsApp",
 		"file": "File:WhatsApp Logo green.svg",
 		"tones": [
 			"#25d366"
+		]
+	},
+	{
+		"id": "xbox",
+		"name": "Xbox",
+		"file": "File:Xbox one logo.svg",
+		"tones": [
+			"#107c10"
 		]
 	},
 	{
